@@ -71,7 +71,7 @@ export const PETS = {
     speed: 145,
     power: 3,
   },
-  "blip": {"name": "Blip", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Blip", "Blip II", "Blip III"], "hp": 6, "speed": 145, "power": 2},
+  "blip": {"name": "Blip", "species": "Lantern companion", "vi": "Bạn nhỏ đèn lồng", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Blip", "Beacon", "Beacon +"], "hp": 6, "speed": 145, "power": 2},
   "bot-3d-toy": {"name": "Sprocket Toy", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Sprocket Toy", "Sprocket Toy II", "Sprocket Toy III"], "hp": 6, "speed": 145, "power": 2},
   "bot-clay": {"name": "Sprocket Clay", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Sprocket Clay", "Sprocket Clay II", "Sprocket Clay III"], "hp": 6, "speed": 145, "power": 2},
   "bot-flat-vector": {"name": "Sprocket Vector", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Sprocket Vector", "Sprocket Vector II", "Sprocket Vector III"], "hp": 6, "speed": 145, "power": 2},

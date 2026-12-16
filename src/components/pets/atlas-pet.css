@@ -1,5 +1,6 @@
 .atlas-pet { display:block; width:100%; aspect-ratio:192 / 208; background-size:800% 1100%; background-repeat:no-repeat; background-position:0 0; image-rendering:auto; }
-.gracie-art.atlas-pet { height:auto; filter:drop-shadow(0 5px 5px #10284424); }
+.atlas-pet[data-pixel=true] { image-rendering:pixelated; }
+.gracie-art.atlas-pet { height:auto; }
 .pet-source-gallery { margin-top:56px; padding-top:32px; border-top:1px solid rgb(var(--border)); }
 .pet-source-gallery h2 { font-size:30px; margin:0 0 12px; }
 .pet-source-gallery p { line-height:1.8; color:rgb(var(--text-secondary)); }
