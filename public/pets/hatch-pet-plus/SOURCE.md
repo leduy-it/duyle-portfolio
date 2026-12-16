@@ -4,4 +4,4 @@ The original packs came from https://github.com/leduy-it/hatch-pet-plus at 08265
 
 The optional motion packs have their own source manifest in motion-source.json.
 
-Chat activity strips (`bunny/chat/thinking.webp`, `bunny/chat/writing.webp`): 4 frames of 96×104 each, generated in December 2026 with OpenAI image generation (through the Codex CLI on the owner's ChatGPT account) from the bunny spritesheet as a reference, then cleaned, cropped and aligned to a shared baseline.
+Small strips in `bunny/strips/` are cut unchanged from the bunny spritesheet (resized to 96x104 per frame): `thinking` row 8, `writing` row 7, `walk` row 1, `wave` row 3, `idle` row 0.
