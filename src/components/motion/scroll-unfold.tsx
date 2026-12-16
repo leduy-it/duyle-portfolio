@@ -27,7 +27,7 @@ export function ScrollUnfold() {
         el.dataset.unfoldState = 'shown'
         observer.unobserve(el)
       }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 })
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 })
 
     const scan = () => {
       const fold = window.innerHeight
@@ -40,6 +40,19 @@ export function ScrollUnfold() {
       })
     }
 
+    // A fast scroll or an anchor jump can carry an element from below the screen to above it between
+    // two observer checks, so it is never reported as visible. When scrolling settles, show those at once.
+    let settle: number | undefined
+    const sweep = () => {
+      window.clearTimeout(settle)
+      settle = window.setTimeout(() => {
+        document.querySelectorAll<HTMLElement>('[data-unfold-state="pending"]').forEach((el) => {
+          if (el.getBoundingClientRect().bottom < 0) { el.dataset.unfoldState = 'shown'; observer.unobserve(el) }
+        })
+      }, 160)
+    }
+    window.addEventListener('scroll', sweep, { passive: true })
+
     let frame = requestAnimationFrame(scan)
     const mutations = new MutationObserver(() => {
       cancelAnimationFrame(frame)
@@ -50,6 +63,8 @@ export function ScrollUnfold() {
 
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
+      window.removeEventListener('scroll', sweep)
       mutations.disconnect()
       observer.disconnect()
       // Anything still waiting is shown, so a fast route change can never leave it hidden.

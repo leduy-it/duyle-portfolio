@@ -70,7 +70,9 @@
 
 /* ---------- Scroll unfold ---------- */
 [data-unfold-state='pending'] { opacity: 0; transform: translateY(18px); }
-[data-unfold='frame'][data-unfold-state='pending'] { opacity: 1; transform: none; clip-path: inset(50% 0 50% 0); }
+/* A closed frame keeps a thin slit open: IntersectionObserver clips the target by its own clip-path,
+   so a fully closed frame (zero area) would never be reported as visible. */
+[data-unfold='frame'][data-unfold-state='pending'] { opacity: 1; transform: none; clip-path: inset(47% 0 47% 0); }
 [data-unfold='frame'][data-unfold-state='pending'] img { transform: scale(1.08); }
 [data-unfold-state='shown'] {
   opacity: 1; transform: none;
