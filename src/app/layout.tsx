@@ -8,6 +8,9 @@ import { VisitorTracker } from '@/components/visitor-tracker'
 import { SecretHint } from '@/components/secret-hint'
 import { MysteryBox } from '@/components/mystery-box'
 import { GracieCompanion } from '@/components/pets/gracie-companion'
+import { GracieBoot, GracieRouteBar } from '@/components/motion/gracie-loader'
+import { LivingBackground } from '@/components/motion/living-background'
+import { ScrollUnfold } from '@/components/motion/scroll-unfold'
 import { PetSaveProvider } from '@/lib/pets/pet-save-provider'
 import './globals.css'
 
@@ -38,6 +41,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <LocaleProvider>
             <PetSaveProvider>
+            <LivingBackground />
+            <GracieBoot />
+            <GracieRouteBar />
             <Header />
             <main className="min-h-screen">
               <PageTransition>{children}</PageTransition>
@@ -46,6 +52,7 @@ export default function RootLayout({
             <MysteryBox />
             <SecretHint />
             <GracieCompanion />
+            <ScrollUnfold />
           </PetSaveProvider>
           </LocaleProvider>
         </ThemeProvider>
