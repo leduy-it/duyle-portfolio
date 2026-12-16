@@ -4,4 +4,4 @@ The original packs came from https://github.com/leduy-it/hatch-pet-plus at 08265
 
 The optional motion packs have their own source manifest in motion-source.json.
 
-The terminal chat reuses rows 7 (laptop) and 8 (thinking) of the bunny spritesheet for its small Gracie.
+Small strips in `bunny/strips/` are cut unchanged from the bunny spritesheet (resized to 96x104 per frame): `thinking` row 8, `writing` row 7, `walk` row 1, `wave` row 3, `idle` row 0.

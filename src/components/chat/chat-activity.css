@@ -1,19 +1,19 @@
 /* Terminal chat activity: thinking line, streaming cursor, pixel Gracie. CSS only, no JS timers. */
-/* Gracie's own atlas (8 x 11 cells of 192x208), already loaded by the floating companion.
-   Row 8 = chin-on-paw "review" loop for thinking, row 7 = laptop loop for writing. 6 frames each. */
+/* Small strips cut from Gracie's own atlas (rows 8 and 7 of bunny/spritesheet.webp), 6 frames of 96x104.
+   About 16 KB each, so the chat never pulls the 1.6 MB sheet when the companion is hidden or swapped. */
 .chat-gracie {
   display: inline-block;
   flex-shrink: 0;
   width: 44px;
-  aspect-ratio: 192 / 208;
-  background: url('/pets/hatch-pet-plus/bunny/spritesheet.webp') no-repeat 0 80% / 800% 1100%;
+  aspect-ratio: 96 / 104;
+  background: url('/pets/hatch-pet-plus/bunny/strips/thinking.webp') no-repeat 0 0 / 600% 100%;
   image-rendering: auto;
   vertical-align: middle;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35));
   animation: chat-gracie-strip 1500ms steps(6) infinite, chat-rise 220ms ease-out both;
 }
-.chat-gracie[data-mode='writing'] { width: 40px; background-position-y: 70%; animation-duration: 840ms, 220ms; }
-@keyframes chat-gracie-strip { from { background-position-x: 0; } to { background-position-x: 85.7143%; } }
+.chat-gracie[data-mode='writing'] { width: 40px; background-image: url('/pets/hatch-pet-plus/bunny/strips/writing.webp'); animation-duration: 840ms, 220ms; }
+@keyframes chat-gracie-strip { from { background-position-x: 0; } to { background-position-x: 120%; } }
 @keyframes chat-rise { from { opacity: 0; transform: translateY(3px); } }
 
 .chat-thinking { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; animation: chat-rise 220ms ease-out both; }
