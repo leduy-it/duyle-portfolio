@@ -107,22 +107,6 @@ h1, h2, h3 {
   box-shadow: var(--shadow-elevated);
 }
 
-/* Pixel-styled scanline overlay (subtle) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 2px,
-    rgba(255, 255, 255, 0.012) 3px,
-    transparent 4px
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-instant: 0ms;

@@ -1,3 +1,4 @@
+import { validChatSources } from './sources'
 import type { ChatHandoff, ChatTurn } from './handoff'
 
 const KEY = 'leduy.chat.session.v1'
@@ -10,7 +11,7 @@ export function readChatSession(): ChatHandoff | null {
   const candidate = value as Partial<ChatHandoff>
   if (!Array.isArray(candidate.messages)) return null
   return {
-    messages: candidate.messages.filter((turn): turn is ChatTurn => !!turn && (turn.role === 'user' || turn.role === 'assistant') && typeof turn.content === 'string' && turn.content.length <= (turn.role === 'assistant' ? 6000 : 2000)).slice(-30),
+    messages: candidate.messages.filter((turn): turn is ChatTurn => !!turn && (turn.role === 'user' || turn.role === 'assistant') && typeof turn.content === 'string' && turn.content.length <= (turn.role === 'assistant' ? 6000 : 2000)).slice(-30).map(turn=>({...turn,sources:validChatSources(turn.sources)})),
     draft: typeof candidate.draft === 'string' ? candidate.draft.slice(0, 2000) : '',
   }
 }

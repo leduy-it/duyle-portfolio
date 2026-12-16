@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import {motion,useReducedMotion} from 'motion/react'
+import {entrancePose,settledPose,useMotionSeed,motionPattern} from '@/components/motion/entrance-patterns'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLocale } from '@/lib/i18n'
@@ -8,6 +11,8 @@ import { usePetSave } from '@/lib/pets/pet-save-provider'
 import { petAppearance } from '@/lib/pets/appearance'
 import { arcadeGames, type ArcadeCategory, type ArcadeGame } from '@/data/arcade-games'
 import './arcade.css'
+
+const JupiterCover=dynamic(()=>import('@/components/showcase/three-cover'),{ssr:false})
 
 const filters: { id: ArcadeCategory; en: string; vi: string }[] = [
   { id: 'all', en: 'Everything', vi: 'Tất cả' },
@@ -18,6 +23,8 @@ const filters: { id: ArcadeCategory; en: string; vi: string }[] = [
 ]
 
 export function ArcadeHub({initialGame}: {initialGame?:string}) {
+  const seed=useMotionSeed()
+  const reduced=useReducedMotion()
   const { locale } = useLocale()
   const vi = locale === 'vi'
   const { save } = usePetSave()
@@ -76,7 +83,7 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
         <Link href="/pets">{vi ? '← Về Pocket World' : '← Back to Pocket World'}</Link>
       </nav>
       <section className="arcade-hero">
-        <div className="arcade-hero-noise" aria-hidden="true" />
+        <div className="arcade-hero-sky" aria-hidden="true" />
         <div className="arcade-hero-inner">
           <div className="arcade-hero-copy">
             <p className="arcade-kicker"><span className="arcade-live" /> THE PLAYROOM <span>№ 001 — OPEN</span></p>
@@ -88,19 +95,12 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
             </p>
             <a className="arcade-hero-action" href="#games">{vi ? 'Chọn một trò' : 'Pick a game'} <span>↘</span></a>
           </div>
-          <div className="arcade-hero-scene" aria-hidden="true">
-            <div className="arcade-scene-orbit orbit-one" />
-            <div className="arcade-scene-orbit orbit-two" />
-            <div className="arcade-scene-ground" />
-            <div className="arcade-scene-sun" />
-            <div className="arcade-scene-flight flight-one">✧</div>
-            <div className="arcade-scene-flight flight-two">✦</div>
-            <span className="arcade-scene-label label-one">MOSSWING / 01</span>
-            <span className="arcade-scene-label label-two">SANDLINE / 02</span>
-            <span className="arcade-scene-coordinate">33° 06′ 12″ · PLAY FOREVER</span>
+          <div className="arcade-hero-scene" aria-hidden="true" data-arcade-jupiter>
+            <JupiterCover jupiter paused={!!active} />
+            <div className="arcade-scene-meta"><span>05 / JUPITER</span><span>{vi ? 'Một chút xa khỏi thường ngày' : 'A little farther from ordinary'}</span></div>
           </div>
         </div>
-        <div className="arcade-hero-foot"><span>{arcadeGames.length.toString().padStart(2, '0')} {vi ? 'THẾ GIỚI ĐỂ CHƠI' : 'WORLDS TO PLAY'}</span><span>{vi ? 'Không cần đăng nhập' : 'No account needed'} ↗</span></div>
+        <div className="arcade-hero-foot"><span>{arcadeGames.length.toString().padStart(2, '0')} {vi ? 'THẾ GIỚI ĐỂ CHƠI' : 'WORLDS TO PLAY'}</span><span>{vi ? 'Không cần đăng nhập' : 'No account needed'} ↗</span><a href="/textures/credits.json" target="_blank" rel="noopener noreferrer" aria-label="Space imagery credits">NASA · Solar System Scope ↗</a></div>
       </section>
 
       <section className="arcade-catalog" id="games">
@@ -113,7 +113,7 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
         </div>
         <div className="arcade-grid">
           {shown.map((game, index) => (
-            <article className={`arcade-card arcade-card-${game.category} ${game.local ? '' : 'has-preview'}`} key={game.id} style={{ '--game-accent': game.accent, '--card-index': index } as React.CSSProperties}>
+            <motion.article data-entrance-pattern={motionPattern(seed)} initial={reduced ? false : entrancePose(seed,index)} whileInView={settledPose} viewport={{once:true,amount:.12}} transition={{duration:.7,ease:[.16,1,.3,1],delay:reduced ? 0 : (index%6)*.035}} className={`arcade-card arcade-card-${game.category} ${game.local ? '' : 'has-preview'}`} key={game.id} style={{ '--game-accent': game.accent, '--card-index': index } as React.CSSProperties}>
               <div className="arcade-card-art" aria-hidden="true">{!game.local && <Image className="arcade-card-image" src={`/arcade/previews/${game.id}.${game.id === 'surge' || game.id === 'astra-floor' ? 'png' : 'jpg'}`} alt="" fill sizes="(max-width: 720px) 100vw, (max-width: 1020px) 50vw, 33vw" />}<span className="arcade-card-art-mark">{game.mark}</span><span className="arcade-card-art-ring" /><span className="arcade-card-art-index">{String(index + 1).padStart(2, '0')} / {String(shown.length).padStart(2, '0')}</span></div>
               <div className="arcade-card-body">
                 <div className="arcade-card-meta"><span>{game.category.toUpperCase()}</span><span>{game.device === 'desktop' ? (vi ? 'MÁY TÍNH' : 'DESKTOP') : (vi ? 'MỌI THIẾT BỊ' : 'DESKTOP + TOUCH')}</span></div>
@@ -121,7 +121,7 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
                 <p>{game.description[vi ? 'vi' : 'en']}</p>
                 <div className="arcade-card-bottom"><span>{vi ? 'Tác giả' : 'Created by'} <strong>{game.creator}</strong></span><button type="button" onClick={(event) => launch(game, event.currentTarget)} aria-label={`${vi ? 'Chơi' : 'Play'} ${game.title}`}>{vi ? 'Chơi ngay' : 'Play now'} <span>↗</span></button></div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </section>

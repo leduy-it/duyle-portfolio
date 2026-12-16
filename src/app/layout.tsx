@@ -3,7 +3,7 @@ import { JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LocaleProvider } from '@/lib/i18n'
 import { Header } from '@/components/header'
-import { CursorGlow, PageTransition } from '@/components/motion'
+import { PageTransition } from '@/components/motion'
 import { VisitorTracker } from '@/components/visitor-tracker'
 import { SecretHint } from '@/components/secret-hint'
 import { MysteryBox } from '@/components/mystery-box'
@@ -19,10 +19,10 @@ const jetbrainsMono = JetBrains_Mono({
 import { buildMetadataOg } from '@/lib/og-meta'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3008")),
+  metadataBase: new URL("https://duyle.me"),
   ...buildMetadataOg({
-  title: 'Duy Le — AI Engineer, OCR & agents',
-  description: 'Personal portfolio of Duy Le — AI Engineer working across OCR, Document AI, and LLM agents in Ho Chi Minh City.',
+  title: 'Duy Le — AI Engineer | Lê Văn Duy (duyle)',
+  description: 'Portfolio of Duy Le (Lê Văn Duy), also known as Michael Le and duyle: AI engineering, document understanding, OCR and LLM agents.',
   route: 'home',
   }),
 }
@@ -38,7 +38,6 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <LocaleProvider>
             <PetSaveProvider>
-            <CursorGlow />
             <Header />
             <main className="min-h-screen">
               <PageTransition>{children}</PageTransition>

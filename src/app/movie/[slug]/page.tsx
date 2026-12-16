@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${film.title} (${film.year}) — leduy.py / cinema`,
     description: film.tagline,
     route: 'cinema-detail',
+    url: `/movie/${encodeURIComponent(slug)}`,
   })
 }
 

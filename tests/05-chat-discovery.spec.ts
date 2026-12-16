@@ -18,7 +18,7 @@ test('rich terminal replies preview actual photos, reject unsafe links, preserve
   const window=page.locator('[data-terminal-window]')
   await expect(window.locator('[data-chat-card]')).toHaveCount(4)
   await expect(window.locator('a[href^="javascript:"]')).toHaveCount(0)
-  await window.getByRole('button',{name:'Preview image: Duy, in person'}).click()
+  await window.getByRole('button',{name:'Preview image: Michael, in person'}).click()
   await expect(page.locator('dialog[open].chat-media-dialog')).toBeVisible()
   await page.getByRole('button',{name:'Close preview'}).click()
   await input.fill('my unsent follow-up')
@@ -77,7 +77,7 @@ test('secret discovery and pet discovery remain separate; trigger needs the name
 })
 test('compose shows an honest free mail-app fallback while direct delivery is unconfigured',async({page})=>{
   await page.goto('/')
-  await page.getByRole('button',{name:/Send to Duy/}).first().click()
+  await page.getByRole('button',{name:/Send to Michael/}).first().click()
   await expect(page.getByRole('link',{name:'Open email app ↗'})).toBeVisible()
   await expect(page.getByRole('link',{name:'Open email app ↗'})).toHaveAttribute('href',/mailto:levduyit@gmail.com/)
 })

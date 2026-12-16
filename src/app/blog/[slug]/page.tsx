@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${post.title} — leduy.py / research`,
     description: post.excerpt,
     route: 'blog-detail',
+    url: `/blog/${encodeURIComponent(slug)}`,
   })
 }
 

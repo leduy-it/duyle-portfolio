@@ -35,6 +35,7 @@ const links = [
 
 export function SocialLinks() {
   return (
+    <div className="flex flex-col items-center gap-3">
     <div className="flex gap-6">
       {links.map(({ label, href, icon }) => (
         <Link
@@ -50,6 +51,12 @@ export function SocialLinks() {
           <span className="text-xs font-mono">{label}</span>
         </Link>
       ))}
+    </div>
+    <a href="mailto:levduyit@gmail.com" className="text-xs text-[rgb(var(--text-secondary))]">levduyit@gmail.com</a>
+    <div className="flex gap-5 text-xs text-[rgb(var(--text-secondary))]">
+      <a href="https://www.instagram.com/leduy.py/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/duyekko" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
     </div>
   )
 }

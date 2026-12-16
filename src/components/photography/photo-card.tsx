@@ -1,9 +1,8 @@
 'use client'
 
-import { type MouseEvent, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { motion, useReducedMotion } from 'motion/react'
 import { useLocale } from '@/lib/i18n'
 import { pickLocalized } from '@/lib/i18n'
@@ -14,6 +13,7 @@ import {
 } from './gallery-reveal'
 
 interface FilmData {
+  imdbUrl: string
   title: string
   title_vi?: string
   slug: string
@@ -39,10 +39,8 @@ interface PhotoCardProps {
 
 export default function PhotoCard({ film, index }: PhotoCardProps) {
   const { locale, t } = useLocale()
-  const router = useRouter()
   const prefersReducedMotion = useReducedMotion()
   const [isLoaded, setIsLoaded] = useState(false)
-  const navigationTimeoutRef = useRef<number | null>(null)
   const title = pickLocalized(film as unknown as Record<string, unknown>, 'title', locale)
   const tagline = pickLocalized(film as unknown as Record<string, unknown>, 'tagline', locale)
   const story = pickLocalized(film as unknown as Record<string, unknown>, 'story', locale)
@@ -51,78 +49,34 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
   const hasCaption = Boolean(tagline)
   const href = `/movie/${film.slug}`
 
-  useEffect(() => {
-    return () => {
-      if (navigationTimeoutRef.current !== null) {
-        window.clearTimeout(navigationTimeoutRef.current)
-      }
-    }
-  }, [])
-
-  const navigateToDetail = () => {
-    if (!prefersReducedMotion && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(() => {
-        router.push(href)
-      })
-      return
-    }
-
-    router.push(href)
-  }
-
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.currentTarget.target === '_blank'
-    ) {
-      return
-    }
-
-    event.preventDefault()
-
-    if (navigationTimeoutRef.current !== null) {
-      window.clearTimeout(navigationTimeoutRef.current)
-    }
-
-    navigationTimeoutRef.current = window.setTimeout(
-      navigateToDetail,
-      prefersReducedMotion ? 0 : 110
-    )
-  }
-
   return (
     <GalleryReveal
       className="h-full"
-      delay={Math.min(index * 0.07, 0.49)}
-      y={18}
+      delay={(index % 3) * .055}
+      index={index}
     >
-      <Link href={href} className="group block h-full" onClick={handleClick}>
+      <div className="group h-full">
         <motion.div
           className="flex h-full flex-col overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-card))] transition-[border-color,box-shadow] duration-300 hover:border-[rgb(var(--accent))] hover:shadow-lg"
           initial={false}
           whileHover={prefersReducedMotion ? undefined : 'hover'}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
         >
-          <div
-            className="relative aspect-[2/3] overflow-hidden border-b border-[rgb(var(--border))] bg-[rgb(var(--surface-page))]"
+          <Link href={href} aria-label={title}
+            className="relative block aspect-[2/3] overflow-hidden border-b border-[rgb(var(--border))] bg-[rgb(var(--surface-page))]"
             style={{ viewTransitionName: `cinema-${film.slug}` }}
           >
             <motion.div
               className="absolute inset-0"
               transition={{
-                duration: prefersReducedMotion ? 0 : 0.7,
+                duration: prefersReducedMotion ? 0 : 0.35,
                 ease: APPLE_EASE_OUT_QUART,
               }}
               variants={
                 prefersReducedMotion
                   ? undefined
                   : {
-                      hover: { scale: 1.04 },
+                      hover: { scale: 1.015 },
                     }
               }
             >
@@ -141,6 +95,7 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
               >
                 <Image
                   src={film.image}
+                  quality={90}
                   alt={alt}
                   fill
                   className="object-cover object-center"
@@ -167,7 +122,7 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
                 }
               />
             ) : null}
-          </div>
+          </Link>
 
           <article className="flex flex-1 flex-col p-5">
             <div className="mb-3 flex items-start justify-between gap-3">
@@ -176,7 +131,7 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
                   {film.director}
                 </p>
                 <h3 className="mt-1 text-xl font-semibold text-[rgb(var(--text-primary))] transition-colors duration-200 group-hover:text-[rgb(var(--accent))]">
-                  {title}
+                  <Link href={href}>{title}</Link>
                 </h3>
               </div>
               <span
@@ -212,13 +167,17 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
                   </span>
                 ))}
               </div>
-              <span className="font-mono text-[10px] text-[rgb(var(--accent))] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              <Link href={href} className="font-mono text-[10px] text-[rgb(var(--accent))] hover:underline">
                 {t('cinema.viewNotes')}
-              </span>
+              </Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[rgb(var(--border))] pt-3 font-mono text-[11px] text-[rgb(var(--text-muted))]">
+              <a href={film.imdbUrl} target="_blank" rel="noopener noreferrer" data-track={`cinema:imdb:${film.slug}`} aria-label={`${title} on IMDb`} className="hover:text-[rgb(var(--accent))]">IMDb ↗</a>
+              <a href={`${film.imdbUrl}#watchoptions`} target="_blank" rel="noopener noreferrer" data-track={`cinema:watch:${film.slug}`} className="hover:text-[rgb(var(--accent))]">{locale === 'vi' ? 'Nơi xem ↗' : 'Watch options ↗'}</a>
             </div>
           </article>
         </motion.div>
-      </Link>
+      </div>
     </GalleryReveal>
   )
 }

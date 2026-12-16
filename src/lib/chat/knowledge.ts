@@ -9,7 +9,7 @@ const careerKnowledge = experiences.map(item => `${item.company} — ${item.titl
 // Public portfolio facts. Unknown personal details must never be invented.
 export const PORTFOLIO_KNOWLEDGE = `Identity & contact
 
-- Full name: Le Van Duy. Display name: Duy Le. HCMC, Vietnam.
+- Full name: Le Van Duy. English display name: Michael Le; Vietnamese display name: Duy. Michael and Duy are the same person. HCMC, Vietnam.
 - Email: levduyit@gmail.com. LinkedIn: linkedin.com/in/leduy-it. GitHub: github.com/leduy-it.
 
 — Career and project facts from the current site —

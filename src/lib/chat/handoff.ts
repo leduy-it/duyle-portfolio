@@ -1,6 +1,8 @@
+import type { ChatSource } from './sources'
 export interface ChatTurn {
   role: 'user' | 'assistant'
   content: string
+  sources?: ChatSource[]
 }
 export interface ChatHandoff {
   messages: ChatTurn[]
@@ -56,7 +58,7 @@ export function chatRequestTurns(turns:ChatTurn[]):ChatTurn[] {
   for(const turn of [...turns].slice(-14).reverse()) {
     const content=turn.content.slice(0,turn.role==='assistant'?6000:2000)
     if(total+content.length>10000)break
-    selected.unshift({...turn,content});total+=content.length
+    selected.unshift({role:turn.role,content});total+=content.length
   }
   return selected
 }

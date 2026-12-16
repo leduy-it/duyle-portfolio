@@ -41,13 +41,13 @@ const MotionLink = motion.create(Link)
 const cardVariants = {
   rest: { y: 0, scale: 1 },
   hover: {
-    y: -3,
-    scale: 1.008,
+    y: -2,
+    scale: 1,
     transition: SPRING_SOFT,
   },
   tap: {
     y: -1,
-    scale: 0.99,
+    scale: 0.998,
     transition: {
       duration: 0.18,
       ease: EASE_OUT_QUART,
@@ -61,7 +61,7 @@ const logoVariants = {
     filter: 'brightness(1)',
   },
   hover: {
-    scale: 1.04,
+    scale: 1.015,
     filter: 'brightness(1.03)',
     transition: {
       duration: 0.5,

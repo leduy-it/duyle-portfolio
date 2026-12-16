@@ -8,7 +8,7 @@ export function ogImageForRoute(
     | 'blog-detail'
     | 'cinema-detail'
 ): string {
-  return `/og/${route}.svg`
+  return `/og/${route}.png`
 }
 
 export function buildMetadataOg(args: {
@@ -24,14 +24,17 @@ export function buildMetadataOg(args: {
     | 'cinema-detail'
   url?: string
 }) {
+  const defaultPaths: Partial<Record<typeof args.route, string>> = { home: '/', experience: '/experience', blog: '/blog', cinema: '/movie' }
+  const url = args.url ?? defaultPaths[args.route]
   return {
+    ...(url ? { alternates: { canonical: url } } : {}),
     title: args.title,
     description: args.description,
     openGraph: {
       title: args.title,
       description: args.description,
       type: 'website',
-      url: args.url,
+      url,
       images: [
         {
           url: ogImageForRoute(args.route),

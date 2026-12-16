@@ -1,6 +1,5 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
 import { useLocale } from '@/lib/i18n'
 
 interface SystemHeaderProps {
@@ -30,49 +29,22 @@ export function SystemHeader({
   className = '',
 }: SystemHeaderProps) {
   const { t } = useLocale()
-  const shouldReduceMotion = useReducedMotion()
 
   return (
     <div
       className={[
-        'flex w-full flex-col gap-3 rounded-[22px] border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.68)] px-4 py-4 shadow-[var(--shadow-card)] backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between',
+        'flex w-full flex-col gap-3 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.68)] px-4 py-4  sm:flex-row sm:items-center sm:justify-between',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-[rgb(var(--text-muted))]">
-        <motion.span
-          className="text-[color:var(--color-terminal-green)]"
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  opacity: [0.82, 1, 0.82],
-                  scale: [1, 1.04, 1],
-                  filter: [
-                    'drop-shadow(0 0 0 rgba(34, 197, 94, 0))',
-                    'drop-shadow(0 0 8px rgba(34, 197, 94, 0.35))',
-                    'drop-shadow(0 0 0 rgba(34, 197, 94, 0))',
-                  ],
-                }
-          }
-          transition={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  duration: 1.6,
-                  ease: 'easeInOut',
-                  repeat: Infinity,
-                }
-          }
-        >
-          ●
-        </motion.span>
+      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[rgb(var(--text-muted))]">
+        <span aria-hidden="true" className="text-[color:var(--color-terminal-green)]">●</span>
         <span>{t('experience.systemHeader')}</span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em]">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
         <Segment
           label={t('experience.systemCount')}
           value={String(count).padStart(2, '0')}

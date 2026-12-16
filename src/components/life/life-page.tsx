@@ -1,9 +1,10 @@
 'use client'
 
+import { facebookHighlightCollections } from '@/data/facebook-highlights'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { lifeHighlights, lifeStories, type LifeHighlight, type LifeStory } from '@/data/life-stories'
 import { trackLifeAction } from '@/lib/tracking/life-client'
 import { useLocale } from '@/lib/i18n'
@@ -23,7 +24,7 @@ const words = {
     storyNote: 'Saved here with its original sound.',
     highlights: 'THE HIGHLIGHTS',
     highlightsTitle: 'A few moments that stayed.',
-    highlightsBody: 'Short videos from Facebook and Instagram, saved here with their original sound. Swipe to explore.',
+    highlightsBody: 'Pinned moments and scenery stories. Photos and videos play here; original sound is kept when available. Choose a saved moment below.',
     sound: 'Sound on',
     social: 'More in the moment',
     socialBody: 'Follow along where the days happen first.',
@@ -43,7 +44,7 @@ const words = {
     storyNote: 'Đã lưu ở đây cùng âm thanh gốc.',
     highlights: 'HIGHLIGHT',
     highlightsTitle: 'Vài khoảnh khắc còn ở lại.',
-    highlightsBody: 'Video ngắn từ Facebook và Instagram, lưu cùng âm thanh gốc. Vuốt để xem tiếp.',
+    highlightsBody: 'Khoảnh khắc đã ghim và story cảnh. Xem ảnh, phát video ngay tại đây; giữ âm thanh gốc khi có. Chọn một khoảnh khắc đã lưu bên dưới.',
     sound: 'Bật tiếng',
     social: 'Theo dõi những ngày tiếp theo',
     socialBody: 'Gặp nhau ở nơi những khoảnh khắc xuất hiện đầu tiên.',
@@ -51,6 +52,23 @@ const words = {
     video: 'VIDEO STORY',
   },
 } as const
+
+function SavedVideo({ src, poster, label, targetId, className }: {
+  src: string; poster: string; label: string; targetId: string; className?: string
+}) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const { locale } = useLocale()
+  return <>
+    <video ref={video} className={className} src={src} poster={poster} controls playsInline preload="none" aria-label={label}
+      onPlay={() => { setStarted(true); setFailed(false); trackLifeAction('life_video_play', targetId) }}
+      onEnded={() => trackLifeAction('life_video_complete', targetId)} />
+    {!started && <button type="button" className={styles.videoStart} aria-label={`${locale === 'vi' ? 'Phát story' : 'Play story'}: ${label}`}
+      onClick={() => { setFailed(false); video.current?.play().catch(() => setFailed(true)) }}><span aria-hidden="true">▶</span></button>}
+    {failed && <span role="status" className={styles.videoError}>{locale === 'vi' ? 'Chưa phát được. Thử lại nhé.' : 'Unable to play. Please try again.'}</span>}
+  </>
+}
 
 function SlicedMedia({ story }: { story: LifeStory }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -68,7 +86,7 @@ function SlicedMedia({ story }: { story: LifeStory }) {
       <div className={styles.photoBackdrop} style={{ backgroundImage: `url(${story.image})` }} aria-hidden="true" />
       <div className={styles.photoFull}>
         {story.kind === 'video' && story.video ? (
-          <video className={styles.localVideo} src={story.video} poster={story.image} controls playsInline preload="metadata" aria-label={story.imageAlt} onPlay={() => trackLifeAction('life_video_play', story.id)} onEnded={() => trackLifeAction('life_video_complete', story.id)} />
+          <SavedVideo className={styles.localVideo} src={story.video} poster={story.image} label={story.imageAlt} targetId={story.id} />
         ) : (
           <Image src={story.image} alt={story.imageAlt} fill sizes="(max-width: 780px) 100vw, 58vw" />
         )}
@@ -143,16 +161,14 @@ function StoryRow({ story, index, locale }: { story: LifeStory; index: number; l
 
 function HighlightCard({ item, locale }: { item: LifeHighlight; locale: 'en' | 'vi' }) {
   return (
-    <article className={styles.highlightCard} data-highlight id={item.id}>
-      <div className={styles.highlightMedia}>
-        <video src={item.video} poster={item.poster} controls playsInline preload="none"
-          aria-label={`${item.title[locale]} — ${item.source}`}
-          onPlay={() => trackLifeAction('life_video_play', item.id)}
-          onEnded={() => trackLifeAction('life_video_complete', item.id)} />
+    <article className={styles.highlightCard} style={{maxWidth: item.width ? Math.min(300, item.width / 2) : undefined}} data-highlight id={item.id}>
+      <div className={styles.highlightMedia} style={item.width && item.height ? {aspectRatio: `${item.width} / ${item.height}`} : undefined}>
+        {item.video ? <SavedVideo src={item.video} poster={item.poster} label={`${item.title[locale]} — ${item.source}`} targetId={item.id} /> : <a href={item.poster} target="_blank" rel="noopener noreferrer" aria-label={item.title[locale]}><Image src={item.poster} alt={item.title[locale]} width={item.width || 480} height={item.height || 852} sizes="(max-width: 768px) 240px, 300px" /></a>}
       </div>
       <div className={styles.highlightInfo}>
-        <span>{item.source} / {item.date}</span>
+        <span>{item.source} / {item.collection || ''} / {item.date || (locale === 'vi' ? 'Chưa xác minh ngày' : 'Date unverified')}</span>
         <h3>{item.title[locale]}</h3>
+        {item.audio !== 'original' && <small>{locale === 'vi' ? 'Bản lưu hiện có không có âm thanh.' : 'The available archive has no audio.'}</small>}
       </div>
     </article>
   )
@@ -174,7 +190,12 @@ export function LifePage() {
           <p className={styles.eyebrow}><span aria-hidden="true">✳</span> {copy.eyebrow}</p>
           <h1 id="life-title">{copy.title}</h1>
           <p className={styles.heroIntro}>{copy.intro}</p>
-          <a className={styles.scrollLink} href="#timeline">{copy.start} <span aria-hidden="true">↓</span></a>
+          <nav className={styles.archiveNav} aria-label={locale === 'vi' ? 'Mở nhanh kho lưu trữ' : 'Archive shortcuts'}>
+            <a href="#timeline">{copy.start}</a>
+            <a href="#highlights">{locale === 'vi' ? 'Highlight đã lưu' : 'Saved highlights'} ↓</a>
+            <a href="#facebook-collections">Facebook · 3 {locale === 'vi' ? 'bộ' : 'collections'}</a>
+            <a href="#fb-laptop-2023">2023 · {locale === 'vi' ? 'Bên laptop' : 'At the laptop'}</a>
+          </nav>
         </div>
         <div className={styles.heroIndex} aria-hidden="true"><span>LEDUY.PY</span><span>01 / LIFE</span></div>
       </section>
@@ -190,7 +211,7 @@ export function LifePage() {
         </div>
       </section>
 
-      <section className={styles.highlightsSection} aria-labelledby="highlights-title">
+      <section id="highlights" className={styles.highlightsSection} aria-labelledby="highlights-title">
         <div className={styles.highlightsIntro}>
           <p className={styles.eyebrow}>{copy.highlights}</p>
           <h2 id="highlights-title">{copy.highlightsTitle}</h2>
@@ -199,6 +220,37 @@ export function LifePage() {
         </div>
         <div className={styles.highlightTrack}>
           {lifeHighlights.map(item => <HighlightCard item={item} locale={locale} key={item.id} />)}
+        </div>
+      </section>
+
+      <section className={styles.timelineSection} id="facebook-collections" aria-labelledby="facebook-collections-title">
+        <div className={styles.sectionIntro}>
+          <p className={styles.eyebrow}>FACEBOOK / HIGHLIGHTS</p>
+          <h2 id="facebook-collections-title">{locale === 'vi' ? 'Những bộ story đã ghim.' : 'The pinned collections.'}</h2>
+          <p>{locale === 'vi' ? 'Ba bộ, mười bốn khoảnh khắc. Mười ba thẻ đã lưu tại đây; story quán cà phê đang được bổ sung.' : 'Three collections, fourteen moments. Thirteen cards are saved here; the café story is being added.'}</p>
+        </div>
+        <div className="mx-auto max-w-6xl space-y-14 px-6">
+          {facebookHighlightCollections.map(collection=><article key={collection.id} className="border-t border-[rgb(var(--border))] pt-5" data-fb-collection={collection.id}>
+            <h3 className="mb-5 text-xl font-medium">{collection.title} <span className="text-xs text-[rgb(var(--text-muted))]">/ {collection.items.length}</span></h3>
+            <ol className={styles.collectionGrid}>{collection.items.map((item,index)=><li key={item.id} data-fb-highlight={item.id} id={item.id}>
+              {item.image ? <HighlightCard locale={locale} item={{id:`media-${item.id}`,date:item.date || '',source:'Facebook',sourceUrl:collection.sourceUrl,title:item.title,poster:item.image,video:item.video,width:item.width,height:item.height,audio:item.audio,collection:item.savedFrom === 'Instagram' ? `${collection.title} · IG archive` : collection.title}} /> : <p className="text-sm"><span className="mr-2 text-xs tabular-nums text-[rgb(var(--text-muted))]">{String(index+1).padStart(2,'0')}</span>{item.title[locale]}</p>}
+              {item.archiveStatus === 'needs-original' && <small className="text-[rgb(var(--text-muted))]">{locale === 'vi' ? 'Video sẽ được bổ sung' : 'Video coming to the archive'}</small>}
+            </li>)}</ol>
+          </article>)}
+        </div>
+      </section>
+
+      <section id="profile-archive" className={styles.timelineSection} aria-labelledby="profile-archive-title">
+        <div className={styles.sectionIntro}>
+          <p className={styles.eyebrow}>{locale === 'vi' ? 'ẢNH HỒ SƠ' : 'PROFILE ARCHIVE'}</p>
+          <h2 id="profile-archive-title">{locale === 'vi' ? 'Một vài phiên bản của mình.' : 'A few versions of me.'}</h2>
+          <p>{locale === 'vi' ? 'Những ảnh đại diện đã lưu, ngay cả khi ảnh trên mạng xã hội thay đổi.' : 'Profile photos kept here, even when the social avatar changes.'}</p>
+        </div>
+        <div className="mx-auto grid max-w-2xl grid-cols-2 gap-6 px-6">
+          {[{image:'/images/profile/telegram-leduyai-2026.jpg',source:'Telegram @leduyAI',size:320},{image:'/images/life/linkedin-portrait.jpeg',source:'LinkedIn',size:400}].map(item=><figure key={item.source} className="text-center">
+            <Image src={item.image} width={item.size} height={item.size} sizes="(max-width: 600px) 40vw, 256px" alt={`${locale === 'vi' ? 'Duy' : 'Michael Le'} — ${item.source}`} className="mx-auto aspect-square w-full max-w-40 rounded-2xl object-cover" />
+            <figcaption className="mt-3 text-xs text-[rgb(var(--text-muted))]">{item.source}</figcaption>
+          </figure>)}
         </div>
       </section>
 

@@ -92,7 +92,10 @@
 .highlightCard { flex: 0 0 clamp(220px, 24vw, 275px); scroll-snap-align: start; background: #161d20; border: 1px solid #ffffff20; transition: transform .3s, border-color .3s; }
 .highlightCard:hover { transform: translateY(-4px); border-color: #ffae6d88; }
 .highlightMedia { aspect-ratio: 9 / 16; background: #090d11; }
-.highlightMedia video { width: 100%; height: 100%; object-fit: contain; }
+.highlightMedia video, .highlightMedia img { width: 100%; height: 100%; object-fit: contain; }
+.highlightMedia a { display: block; width: 100%; height: 100%; }
+.highlightCard { margin-inline: auto; }
+.highlightInfo small { color: var(--life-muted); font-size: 11px; line-height: 1.5; }
 .highlightInfo { padding: 18px 18px 22px; }
 .highlightInfo span { color: var(--life-orange); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 .highlightInfo h3 { margin: 10px 0 18px; font-size: 20px; font-weight: 550; line-height: 1.15; }
@@ -143,3 +146,19 @@
   .photoSlice { display: none; }
   .scrollLink, .videoFrame, .videoPlay, .socials a, .highlightCard { transition: none; }
 }
+
+.archiveNav { display: flex; flex-wrap: wrap; gap: 10px; max-width: 600px; margin-top: 30px; }
+.archiveNav a { border: 1px solid #ffffff30; border-radius: 999px; padding: 10px 14px; background: #0b101580; color: #e5e7e7; font-size: 11px; transition: border-color .25s, background .25s; }
+.archiveNav a:hover, .archiveNav a:focus-visible { border-color: var(--life-orange); background: #0b1015; }
+.highlightTrack, .collectionGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 26px 18px; max-width: 1160px; margin: auto; padding: 0 24px; overflow: visible; }
+.collectionGrid { padding: 0; }
+.highlightCard { width: 100%; max-width: 300px; border-radius: 8px; overflow: hidden; }
+:where(.lifePage) [id] { scroll-margin-top: 100px; }
+@media (prefers-reduced-motion: reduce) { .archiveNav a { transition: none; } }
+
+.highlightMedia { position: relative; }
+.videoStart { position: absolute; z-index: 3; left: 50%; top: 50%; display: grid; place-items: center; width: 52px; height: 52px; transform: translate(-50%, -50%); border: 1px solid #ffffff85; border-radius: 50%; background: #0b1015b3; color: white; padding-left: 3px; backdrop-filter: blur(8px); transition: background .2s, border-color .2s; cursor: pointer; }
+.videoStart:hover { background: #0b1015e0; border-color: var(--life-orange); }
+.videoStart:focus-visible { outline: 2px solid var(--life-orange); outline-offset: 4px; }
+.videoError { position: absolute; inset: auto 8px 52px; padding: 8px; border-radius: 6px; background: #0b1015e0; color: white; font-size: 11px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .videoStart { transition: none; } }

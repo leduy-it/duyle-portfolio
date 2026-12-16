@@ -3,9 +3,9 @@
 import { SystemHeader } from '@/components/experience/system-header'
 import { ExperienceCard } from '@/components/experience/experience-card'
 import { ExperienceTimelineReveal } from '@/components/experience/experience-timeline-reveal'
-import { PixelDivider } from '@/components/pixel-divider'
 import { useLocale } from '@/lib/i18n'
 import experienceData from '@/data/experience.json'
+import styles from '@/components/experience/experience-page.module.css'
 
 const HERO_CHECKSUM = '0x7D3'
 const LAST_UPDATED = '2026-05'
@@ -56,34 +56,36 @@ export default function ExperiencePage() {
   return (
     <main className="min-h-screen bg-[rgb(var(--surface-page))]">
       {/* Full-bleed hero band — matches /blog and /photography rhythm */}
-      <section className="relative overflow-hidden border-b border-[rgb(var(--border))]">
+      <section className={`${styles.hero} relative overflow-hidden border-b border-[rgb(var(--border))]`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 14% 10%, rgb(var(--accent) / 0.13), transparent 38%), radial-gradient(circle at 88% 84%, rgb(var(--accent-warm) / 0.10), transparent 35%)',
+              'radial-gradient(circle at 14% 10%, rgb(var(--accent) / 0.07), transparent 48%), radial-gradient(circle at 88% 84%, rgb(var(--accent-warm) / 0.04), transparent 45%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25"
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
           style={{
             backgroundImage:
               'linear-gradient(90deg, rgb(var(--border)) 1px, transparent 1px), linear-gradient(rgb(var(--border)) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
+            backgroundSize: '40px 40px',
+            maskImage: 'linear-gradient(to bottom, #000, transparent)',
           }}
         />
 
         <div className="relative mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-12 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-[rgb(var(--accent))]">
-                experience · log
+              <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-[rgb(var(--text-muted))]">
+                <span aria-hidden="true" className="text-[rgb(var(--accent))]">~/</span>
+                experience.log
+                <span aria-hidden="true" className={styles.cursor} />
               </p>
               <h1
                 className="mt-4 max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-[rgb(var(--text-primary))] sm:text-5xl lg:text-6xl"
-                style={{ textShadow: '4px 4px 0 rgb(var(--accent) / 0.10)' }}
               >
                 {t('experience.heading')}
               </h1>
@@ -103,17 +105,18 @@ export default function ExperiencePage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.85)] p-5 shadow-[var(--shadow-card)] backdrop-blur-sm">
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[rgb(var(--text-muted))]">
-                archive ledger
+            <div className={`${styles.ledger} overflow-hidden rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.65)]`}>
+              <div className="flex items-center gap-3 border-b border-[rgb(var(--border)/0.7)] px-5 py-3 font-mono text-[10px] tracking-[0.08em] text-[rgb(var(--text-muted))]">
+                <span aria-hidden="true" className={styles.windowDots}><i /><i /><i /></span>
+                archive.log
               </div>
-              <div className="mt-4 space-y-3 font-mono text-xs text-[rgb(var(--text-secondary))]">
+              <div className="space-y-3 p-5 font-mono text-xs text-[rgb(var(--text-secondary))]">
                 <div className="flex items-center justify-between gap-4 border-b border-[rgb(var(--border)/0.8)] pb-3">
                   <span className="text-[rgb(var(--text-muted))]">primary log</span>
                   <span className="text-[rgb(var(--text-primary))]">#{featured?.id}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4 border-b border-[rgb(var(--border)/0.8)] pb-3">
-                  <span className="text-[rgb(var(--text-muted))]">verified entries</span>
+                  <span className="text-[rgb(var(--text-muted))]">entries</span>
                   <span className="text-[rgb(var(--text-primary))]">
                     {String(entryCount).padStart(2, '0')}
                   </span>
@@ -155,7 +158,7 @@ export default function ExperiencePage() {
             </div>
           </div>
 
-          <PixelDivider className="mt-8 opacity-85" />
+          <div aria-hidden="true" className={`${styles.rule} mt-8`} />
           <SystemHeader className="mt-5" count={entryCount} checksum={HERO_CHECKSUM} />
         </div>
       </section>
@@ -179,7 +182,7 @@ export default function ExperiencePage() {
               <ExperienceTimelineReveal
                 key={entry.id}
                 className={`min-w-0 ${layout.className}`}
-                delay={(index + 1) * 0.08}
+                delay={Math.min(index * 0.04, 0.12)}
                 direction={index % 2 === 0 ? 'left' : 'right'}
               >
                 <ExperienceCard
@@ -194,7 +197,7 @@ export default function ExperiencePage() {
 
         {whatsNext ? (
           <ExperienceTimelineReveal
-            delay={(grid.length + 1) * 0.08}
+            delay={0.08}
             direction="right"
           >
             <ExperienceCard entry={whatsNext} />

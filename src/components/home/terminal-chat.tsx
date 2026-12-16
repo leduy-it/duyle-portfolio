@@ -1,7 +1,14 @@
 'use client'
 
+import { submitBrowserRelay } from '@/lib/contact/relay'
+
+import type { ChatSource } from '@/lib/chat/sources'
+
+import { trackAction } from '@/lib/tracking/action-client'
+import { chatTrackingPayload, trackingHeaders } from '@/lib/tracking/chat-client'
 import { createPortal } from 'react-dom'
 import { ChatReplyText, ChatReplyCards } from '@/components/chat/rich-message'
+import { ChatGracie } from '@/components/chat/chat-gracie'
 import { readChatSession, saveChatSession } from '@/lib/chat/session'
 import './terminal-window.css'
 import { useEffect, useRef, useState } from 'react'
@@ -27,6 +34,7 @@ interface Message {
   text: string
   isUser?: boolean
   streaming?: boolean
+  sources?: ChatSource[]
 }
 
 type WindowState = 'open' | 'minimized' | 'maximized' | 'closed'
@@ -140,7 +148,7 @@ export function TerminalChat() {
     const session = readChatSession()
     if (session && (session.messages.length || session.draft)) {
       hasHandoffRef.current = true
-      setMessages(session.messages.map(turn => ({time: TIMESTAMP, text: turn.content, isUser: turn.role === 'user'})))
+      setMessages(session.messages.map(turn => ({time: TIMESTAMP, text: turn.content, isUser: turn.role === 'user', sources:turn.sources})))
       setInput(session.draft)
     }
     setHydrated(true)
@@ -170,6 +178,7 @@ export function TerminalChat() {
         transfer.messages.map((turn) => ({
           time: getCurrentTime(),
           text: turn.content,
+          sources: turn.sources,
           isUser: turn.role === 'user',
         }))
       )
@@ -187,7 +196,7 @@ export function TerminalChat() {
   function persistChat() {
     const firstUser = messages.findIndex(message => message.isUser)
     if (firstUser < 0 && !input.trim()) return
-    saveChatSession({ messages: firstUser < 0 ? [] : messages.slice(firstUser).filter(m => !m.streaming && m.text.trim()).map(m => ({role: m.isUser ? 'user' : 'assistant',content: m.text})), draft: input })
+    saveChatSession({ messages: firstUser < 0 ? [] : messages.slice(firstUser).filter(m => !m.streaming && m.text.trim()).map(m => ({role: m.isUser ? 'user' : 'assistant',content: m.text,sources:m.sources})), draft: input })
   }
   useEffect(() => { if (hydrated && !busy) persistChat() }, [messages, input, hydrated, busy]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -229,13 +238,16 @@ export function TerminalChat() {
     }
   }, [windowState, hydrated])
 
-  // Auto-scroll on new content
+  const lastMessage = messages[messages.length - 1]
+  const replyPhase: 'idle' | 'thinking' | 'streaming' = !busy || !lastMessage?.streaming ? 'idle' : lastMessage.text ? 'streaming' : 'thinking'
+
+  // Auto-scroll on new content; jump (not smooth) while tokens stream so scrolling never queues up.
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: prefersReducedMotion || replyPhase === 'streaming' ? 'auto' : 'smooth',
       block: 'end',
     })
-  }, [messages, prefersReducedMotion])
+  }, [messages, prefersReducedMotion, replyPhase])
 
   // Listen for "send-this" events from suggestion pills (and other emitters).
   useEffect(() => {
@@ -358,8 +370,8 @@ export function TerminalChat() {
 
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: chatRequestTurns(history), stream: true }),
+        headers: trackingHeaders(),
+        body: JSON.stringify({ ...chatTrackingPayload(), messages: chatRequestTurns(history), stream: true }),
         signal: chatRequest.current.signal,
       })
 
@@ -367,16 +379,31 @@ export function TerminalChat() {
         throw await chatResponseError(res)
       }
 
-      const acc = await consumeChatStream(res.body, (text) => {
-        if (generation !== chatGeneration.current) return
+      // Paint at most once per frame: tokens can arrive faster than the screen refreshes.
+      let pendingText: string | null = null
+      let frame = 0
+      const paint = () => {
+        frame = 0
+        const text = pendingText
+        pendingText = null
+        if (text === null || generation !== chatGeneration.current) return
         setMessages((prev) => {
           const next = [...prev]
           const last = next[next.length - 1]
           if (last?.streaming) next[next.length - 1] = { ...last, text }
           return next
         })
+      }
+      const acc = await consumeChatStream(res.body, (text) => {
+        if (generation !== chatGeneration.current) return
+        pendingText = text
+        if (!frame) frame = requestAnimationFrame(paint)
+      }, (sources) => {
+        if (generation !== chatGeneration.current) return
+        setMessages(prev => prev.map((message,index) => index === prev.length - 1 ? {...message,sources} : message))
       })
 
+      if (frame) cancelAnimationFrame(frame)
       if (generation !== chatGeneration.current) return
       setMessages((prev) => {
         const next = [...prev]
@@ -410,6 +437,7 @@ export function TerminalChat() {
   }
 
   async function openCompose() {
+    trackAction('contact_open','contact:compose')
     setCompose({
       subject: t('compose.subjectDefault'),
       body: '',
@@ -431,8 +459,8 @@ export function TerminalChat() {
 
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'compose', messages: history }),
+        headers: trackingHeaders(),
+        body: JSON.stringify({ ...chatTrackingPayload(), mode: 'compose', messages: history }),
       })
 
       if (!res.ok) throw await chatResponseError(res)
@@ -463,8 +491,9 @@ export function TerminalChat() {
 
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: trackingHeaders(),
         body: JSON.stringify({
+          ...chatTrackingPayload(),
           mode: 'refine',
           messages: history,
           body: currentBody,
@@ -486,14 +515,16 @@ export function TerminalChat() {
     }
   }
 
+  const [emailAvailable,setEmailAvailable]=useState<boolean | null>(null)
   const [deliveryAvailable, setDeliveryAvailable] = useState<boolean | null>(null)
   useEffect(() => {
     if (view !== 'compose') return
     let active = true
-    fetch('/api/contact', {cache:'no-store'}).then(res=>res.json()).then(data=>{if(active)setDeliveryAvailable(data.available === true)}).catch(()=>{if(active)setDeliveryAvailable(false)})
+    fetch('/api/contact', {cache:'no-store'}).then(res=>res.json()).then(data=>{if(active){setDeliveryAvailable(data.available === true);setEmailAvailable(data.deliveryAvailable === true)}}).catch(()=>{if(active){setDeliveryAvailable(false);setEmailAvailable(false)}})
     return () => {active=false}
   }, [view])
   const [deliveryError, setDeliveryError] = useState('')
+  const [deliveryStatus,setDeliveryStatus]=useState<'accepted'|'submitted'|'stored'>('accepted')
 
   async function sendContact() {
     if (
@@ -510,19 +541,13 @@ export function TerminalChat() {
       deliveryAttempt.current = { fingerprint, id: crypto.randomUUID() }
     setCompose((prev) => ({ ...prev, sending: true, error: null }))
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: compose.email.trim(),
-          subject: compose.subject,
-          message: compose.body,
-          requestId: deliveryAttempt.current.id,
-        }),
-        signal: AbortSignal.timeout(18_000),
-      })
-      const data = await res.json()
-      if (!res.ok || data.status !== 'accepted') throw new Error(data.error || 'delivery_failed')
+      const headers=trackingHeaders()
+      const submission={email:compose.email.trim(),subject:compose.subject.trim(),message:compose.body.trim(),requestId:deliveryAttempt.current.id,...chatTrackingPayload()}
+      const res=await fetch('/api/contact', {method:'POST',headers,body:JSON.stringify(submission),signal:AbortSignal.timeout(18_000)})
+      const data=await res.json()
+      if(!res.ok || !['accepted','submitted','stored','relay_required'].includes(data.status))throw new Error(data.error || 'delivery_failed')
+      const status=data.status==='relay_required' && typeof data.relayNonce==='string' ? await submitBrowserRelay(data.relayNonce,submission,headers) : data.status
+      setDeliveryStatus(status)
       setView('sent')
     } catch (error) {
       const code = error instanceof Error ? error.message : ''
@@ -605,7 +630,7 @@ export function TerminalChat() {
     ? {
         role: 'dialog' as const,
         'aria-modal': true,
-        'aria-label': "Duy's agent — maximized",
+        'aria-label': locale === 'vi' ? 'Trợ lí của Duy — mở rộng' : 'Michael’s agent — maximized',
       }
     : {}
 
@@ -695,9 +720,10 @@ export function TerminalChat() {
             </span>
             <span className="ml-auto flex items-center gap-1.5 text-[10px] font-mono text-[rgb(var(--text-muted))]">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${busy ? 'bg-[rgb(234,179,8)] animate-pulse' : 'bg-[rgb(34,197,94)]'}`}
+                className="chat-status-dot h-1.5 w-1.5 rounded-full bg-[rgb(34,197,94)]"
+                data-phase={busy ? (replyPhase === 'streaming' ? 'streaming' : 'thinking') : 'idle'}
               />
-              {busy ? t('chat.statusBusy') : t('chat.statusIdle')}
+              <span aria-live="polite">{!busy ? t('chat.statusIdle') : replyPhase === 'streaming' ? t('chat.statusStreaming') : t('chat.statusBusy')}</span>
             </span>
             <button type="button" onClick={resetPosition} className="terminal-restore" aria-label={locale === 'vi' ? 'Về kích thước ban đầu' : 'Reset window size'} title={locale === 'vi' ? 'Thu gọn về ban đầu' : 'Restore compact window'}>↙</button>
           </div>
@@ -713,7 +739,8 @@ export function TerminalChat() {
                 transition={viewTransition}
               >
                 <div
-                  className={`flex flex-col gap-3 overflow-y-auto px-4 py-4 font-mono text-sm terminal-log min-h-0 flex-1`}
+                  className={`flex flex-col gap-3 overflow-y-auto px-4 py-4 font-mono text-sm terminal-log min-h-0 flex-1${reducedMotion ? ' chat-activity-still' : ''}`}
+                  aria-busy={busy}
                 >
                   <AnimatePresence initial={!reducedMotion}>
                     {messages.map((msg, i) => {
@@ -727,7 +754,7 @@ export function TerminalChat() {
 
                       return (
                         <motion.div
-                          key={`${msg.time}-${i}-${msg.isUser ? 'user' : 'agent'}`}
+                          key={`${i}-${msg.isUser ? 'user' : 'agent'}`}
                           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
@@ -743,7 +770,16 @@ export function TerminalChat() {
                               <span className="mr-2 text-[rgb(var(--text-muted))]">
                                 [{msg.time}]
                               </span>
-                              {isStatus ? (
+                              {msg.streaming && !msg.text ? (
+                                <span className="chat-thinking" role="status">
+                                  <ChatGracie mode="thinking" still={reducedMotion} />
+                                  <span>
+                                    <span className="chat-thinking-label">{t('chat.thinkingLabel')}</span>{' '}
+                                    <span className="text-[rgb(var(--text-secondary))]">{t('chat.thinkingText')}</span>
+                                    <span className="chat-ellipsis text-[rgb(var(--text-secondary))]" />
+                                  </span>
+                                </span>
+                              ) : isStatus ? (
                                 <>
                                   <span className="font-semibold text-[rgb(var(--accent))]">
                                     STATUS:
@@ -752,9 +788,12 @@ export function TerminalChat() {
                                 </>
                               ) : (
                                 <>
-                                  <ChatReplyText text={msg.text} onNavigate={persistChat} />
+                                  <ChatReplyText text={msg.text} sources={msg.sources} onNavigate={persistChat} trailing={msg.streaming ? <span className="chat-cursor" aria-hidden="true" /> : null} />
                                   {msg.streaming && (
-                                    <span className="ml-1 inline-block h-3 w-1.5 animate-pulse align-middle bg-[rgb(var(--accent))]" />
+                                    <span className="chat-trace" aria-hidden="true">
+                                      <ChatGracie mode="writing" still={reducedMotion} />
+                                      <b>{t('chat.streamingTrace')}</b>
+                                    </span>
                                   )}
                                 </>
                               )}
@@ -772,7 +811,7 @@ export function TerminalChat() {
                                 {t('compose.button')}
                               </MagneticButton>
                               <span className="opacity-70">
-                                — relay this thread to Duy&apos;s inbox
+                                {locale === 'vi' ? '— gửi cuộc trò chuyện này đến Duy' : '— relay this thread to Michael’s inbox'}
                               </span>
                             </div>
                           )}
@@ -783,6 +822,9 @@ export function TerminalChat() {
                   <div ref={messagesEndRef} />
                 </div>
 
+                <p className="px-4 py-1.5 text-[10px] leading-relaxed text-[rgb(var(--text-muted))]" data-chat-storage-notice>
+                  {locale === 'vi' ? 'Hội thoại được lưu để Duy xem lại và cải thiện trợ lý. Đừng gửi mật khẩu hay thông tin nhạy cảm.' : 'Conversations are saved for Michael to review and improve the assistant. Please avoid passwords or sensitive information.'}
+                </p>
                 <motion.div
                   className="flex items-center gap-2 border-t px-4 py-3"
                   style={{
@@ -796,35 +838,7 @@ export function TerminalChat() {
                   }
                   transition={microTransition}
                 >
-                  <motion.span
-                    className="font-mono text-sm text-[rgb(var(--accent))]"
-                    animate={
-                      inputFocused && !reducedMotion
-                        ? {
-                            opacity: [1, 0.35, 1],
-                            textShadow: [
-                              '0 0 0 rgba(102,252,241,0)',
-                              '0 0 12px rgba(102,252,241,0.45)',
-                              '0 0 0 rgba(102,252,241,0)',
-                            ],
-                          }
-                        : {
-                            opacity: 1,
-                            textShadow: '0 0 0 rgba(102,252,241,0)',
-                          }
-                    }
-                    transition={
-                      inputFocused && !reducedMotion
-                        ? {
-                            duration: 1.1,
-                            ease: 'easeInOut',
-                            repeat: Number.POSITIVE_INFINITY,
-                          }
-                        : microTransition
-                    }
-                  >
-                    &gt;
-                  </motion.span>
+                  <span className="font-mono text-sm text-[rgb(var(--accent))]" aria-hidden="true">&gt;</span>
                   <input
                     type="text"
                     id="terminal-chat-input"
@@ -843,6 +857,7 @@ export function TerminalChat() {
                   />
                   <button
                     type="button"
+                    data-track="chat:send"
                     onClick={() => sendMessage(input)}
                     disabled={busy || !input.trim()}
                     aria-label="Send chat"
@@ -890,7 +905,7 @@ export function TerminalChat() {
                       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                       <polyline points="22,6 12,13 2,6" />
                     </svg>
-                    Want Duy himself? Send him an email →
+                    Want Michael himself? Send him an email →
                   </span>
                   <MagneticButton
                     onClick={openCompose}
@@ -1030,7 +1045,7 @@ export function TerminalChat() {
                   <p className="font-mono text-xs text-[rgb(var(--text-secondary))]">
                     {deliveryError}{' '}
                     <motion.a
-                      href={compose.error}
+                      href={compose.error} data-track="contact:mailapp" onClick={() => trackAction('mailapp_open','contact:mailapp')}
                       className="text-[rgb(var(--accent))] underline transition-colors duration-200 hover:text-[rgb(var(--accent-hover))]"
                       whileHover={reducedMotion ? undefined : { y: -1 }}
                       whileTap={reducedMotion ? undefined : { scale: 0.98 }}
@@ -1042,7 +1057,7 @@ export function TerminalChat() {
                 )}
 
                 <p className="font-mono text-[10px] leading-relaxed text-[rgb(var(--text-muted))]">
-                  {deliveryAvailable === false ? (locale === 'vi' ? 'Gửi trực tiếp chưa được cấu hình. Mở ứng dụng email với bản nháp này để gửi đến Duy.' : 'Direct delivery is not configured. Open your email app with this draft to send it to Duy.') : t('compose.confirmNote')}
+                  {emailAvailable === false ? (locale === 'vi' ? 'Tin nhắn sẽ được lưu vào hộp thư của Duy trên website. Gửi email chưa được cấu hình; bạn cũng có thể mở ứng dụng mail.' : 'Your message can be saved in Michael’s website inbox. Email delivery is not configured; you can also open your mail app.') : t('compose.confirmNote')}
                 </p>
 
                 {/* Refine instruction (optional) — guides the next LLM polish pass */}
@@ -1079,14 +1094,14 @@ export function TerminalChat() {
                   >
                     {t('compose.refine')}
                   </MagneticButton>
-                  {deliveryAvailable === false ? <a className="rounded-full bg-[rgb(var(--accent))] px-4 py-1.5 text-[11px] font-mono text-[rgb(var(--surface-card))]" href={`mailto:levduyit@gmail.com?subject=${encodeURIComponent(compose.subject)}&body=${encodeURIComponent(compose.body)}`}>{locale === 'vi' ? 'Mở ứng dụng email ↗' : 'Open email app ↗'}</a> : <MagneticButton
-                    onClick={sendContact}
+                  {emailAvailable === false && <a data-track="contact:mailapp" onClick={() => trackAction('mailapp_open','contact:mailapp')} className="rounded-full bg-[rgb(var(--accent))] px-4 py-1.5 text-[11px] font-mono text-[rgb(var(--surface-card))]" href={`mailto:levduyit@gmail.com?subject=${encodeURIComponent(compose.subject)}&body=${encodeURIComponent(compose.body)}`}>{locale === 'vi' ? 'Mở ứng dụng email ↗' : 'Open email app ↗'}</a>}<MagneticButton
+                    data-track="contact:send" onClick={sendContact}
                     disabled={deliveryAvailable !== true || !compose.email.trim() || compose.composing || compose.sending}
                     pull={5}
                     className="rounded-full bg-[rgb(var(--accent))] px-4 py-1.5 text-[11px] font-mono text-[rgb(var(--surface-card))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {compose.sending ? 'Sending...' : t('compose.send')}
-                  </MagneticButton>}
+                  </MagneticButton>
                   <MagneticButton
                     onClick={() => {
                       setView('chat')
@@ -1112,7 +1127,8 @@ export function TerminalChat() {
                 transition={viewTransition}
               >
                 <p className="font-mono text-sm text-[rgb(var(--text-primary))]">
-                  {t('compose.sentTitle')}
+                  {deliveryStatus === 'submitted' ? (locale === 'vi' ? 'Đã nhận tin nhắn của bạn. Duy có thể trả lời qua email bạn cung cấp.' : 'Your message has been received. Michael can reply using the email you provided.') : deliveryStatus === 'stored' ? (locale === 'vi' ? 'Tin nhắn đã được lưu vào hộp thư của Duy trên website. Bạn cũng có thể liên hệ trực tiếp qua email.' : 'Your message is saved in Michael’s website inbox. You can also contact him directly by email.') : t('compose.sentTitle')}
+                  {deliveryStatus === 'stored' && <a className="block mt-3 underline text-[rgb(var(--accent))]" data-track="contact:mailapp" onClick={() => trackAction('mailapp_open','contact:mailapp')} href={`mailto:levduyit@gmail.com?subject=${encodeURIComponent(compose.subject)}&body=${encodeURIComponent(compose.body)}`}>{locale === 'vi' ? 'Mở ứng dụng email ↗' : 'Open email app ↗'}</a>}
                 </p>
                 <MagneticButton
                   onClick={() => {
