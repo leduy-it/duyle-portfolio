@@ -772,12 +772,12 @@ export function TerminalChat() {
                               </span>
                               {msg.streaming && !msg.text ? (
                                 <span className="chat-thinking" role="status">
+                                  <ChatGracie mode="thinking" still={reducedMotion} />
                                   <span>
                                     <span className="chat-thinking-label">{t('chat.thinkingLabel')}</span>{' '}
                                     <span className="text-[rgb(var(--text-secondary))]">{t('chat.thinkingText')}</span>
                                     <span className="chat-ellipsis text-[rgb(var(--text-secondary))]" />
                                   </span>
-                                  <ChatGracie mode="thinking" still={reducedMotion} />
                                 </span>
                               ) : isStatus ? (
                                 <>

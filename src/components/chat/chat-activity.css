@@ -15,7 +15,8 @@
 .chat-gracie[data-mode='writing'] { background-image: url('/pets/hatch-pet-plus/bunny/chat/writing.webp'); width: 32px; animation-duration: 560ms; }
 @keyframes chat-gracie-strip { to { background-position: 133.333% 0; } }
 
-.chat-thinking { display: inline-flex; align-items: center; gap: 10px; }
+.chat-thinking { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+@media (max-width: 600px) { .chat-thinking { display: flex; margin-top: 4px; } }
 .chat-thinking-label { font-weight: 600; letter-spacing: .02em; color: rgb(234 179 8); }
 .chat-ellipsis::after { content: '...'; clip-path: inset(0 100% 0 0); animation: chat-ellipsis 1.2s steps(4, jump-none) infinite; }
 @keyframes chat-ellipsis { to { clip-path: inset(0 0 0 0); } }
