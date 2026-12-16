@@ -1,21 +1,22 @@
 /* Terminal chat activity: thinking line, streaming cursor, pixel Gracie. CSS only, no JS timers. */
+/* Gracie's own atlas (8 x 11 cells of 192x208), already loaded by the floating companion.
+   Row 8 = chin-on-paw "review" loop for thinking, row 7 = laptop loop for writing. 6 frames each. */
 .chat-gracie {
   display: inline-block;
   flex-shrink: 0;
-  width: 40px;
-  aspect-ratio: 96 / 104;
-  background-repeat: no-repeat;
-  background-size: 400% 100%;
-  background-position: 0 0;
-  image-rendering: pixelated;
+  width: 44px;
+  aspect-ratio: 192 / 208;
+  background: url('/pets/hatch-pet-plus/bunny/spritesheet.webp') no-repeat 0 80% / 800% 1100%;
+  image-rendering: auto;
   vertical-align: middle;
-  animation: chat-gracie-strip 900ms steps(4) infinite;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35));
+  animation: chat-gracie-strip 1500ms steps(6) infinite, chat-rise 220ms ease-out both;
 }
-.chat-gracie[data-mode='thinking'] { background-image: url('/pets/hatch-pet-plus/bunny/chat/thinking.webp'); animation-duration: 1400ms; }
-.chat-gracie[data-mode='writing'] { background-image: url('/pets/hatch-pet-plus/bunny/chat/writing.webp'); width: 32px; animation-duration: 560ms; }
-@keyframes chat-gracie-strip { to { background-position: 133.333% 0; } }
+.chat-gracie[data-mode='writing'] { width: 40px; background-position-y: 70%; animation-duration: 840ms, 220ms; }
+@keyframes chat-gracie-strip { from { background-position-x: 0; } to { background-position-x: 85.7143%; } }
+@keyframes chat-rise { from { opacity: 0; transform: translateY(3px); } }
 
-.chat-thinking { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.chat-thinking { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; animation: chat-rise 220ms ease-out both; }
 @media (max-width: 600px) { .chat-thinking { display: flex; margin-top: 4px; } }
 .chat-thinking-label { font-weight: 600; letter-spacing: .02em; color: rgb(234 179 8); }
 .chat-ellipsis::after { content: '...'; clip-path: inset(0 100% 0 0); animation: chat-ellipsis 1.2s steps(4, jump-none) infinite; }
@@ -33,7 +34,7 @@
 }
 @keyframes chat-cursor-blink { to { visibility: hidden; } }
 
-.chat-trace { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-muted)); }
+.chat-trace { animation: chat-rise 220ms ease-out both; display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-muted)); }
 .chat-trace b { color: rgb(var(--accent)); font-weight: 600; }
 
 .chat-status-dot { transition: background-color .25s ease, box-shadow .25s ease; }
@@ -45,9 +46,11 @@
 .chat-gracie[data-still='true'],
 .chat-activity-still .chat-cursor,
 .chat-activity-still .chat-ellipsis::after,
-.chat-activity-still .chat-status-dot { animation: none !important; }
+.chat-activity-still .chat-status-dot,
+.chat-activity-still .chat-thinking,
+.chat-activity-still .chat-trace { animation: none !important; }
 .chat-activity-still .chat-ellipsis::after { clip-path: none; }
 @media (prefers-reduced-motion: reduce) {
-  .chat-gracie, .chat-cursor, .chat-ellipsis::after, .chat-status-dot { animation: none !important; }
+  .chat-gracie, .chat-cursor, .chat-ellipsis::after, .chat-status-dot, .chat-thinking, .chat-trace { animation: none !important; }
   .chat-ellipsis::after { clip-path: none; }
 }
