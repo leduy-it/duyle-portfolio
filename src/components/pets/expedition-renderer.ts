@@ -14,6 +14,7 @@ import {
 } from "@/lib/pets/expedition/world";
 import type { Enemy, Expedition } from "@/lib/pets/expedition/engine";
 import { petAppearance } from "@/lib/pets/appearance";
+import { LANES, atlasFrameTimes, frameAt, type PetLane } from "@/lib/pets/motion";
 import { motionCatalog } from "./motion-pet";
 
 type Ctx = CanvasRenderingContext2D;
@@ -271,13 +272,17 @@ export class ExpeditionRenderer {
   private trees = Array.from({ length: 15 }, (_, i) => tree(i));
   private atlas = new Image();
   private paintedTrees = new Image();
-  private walks = new Map<string, HTMLImageElement>();
+  private walks = new Map<string, { image: HTMLImageElement; frames: number; frameMs: number }>();
+  private frameTimes: Record<PetLane, number[]>;
   private camera = { x: CAMP.x, y: CAMP.y };
   private appearance: ReturnType<typeof petAppearance>;
   constructor(s: Expedition) {
     this.paintedTrees.src =
       "/_next/image?url=%2Fpets%2Fwildwood%2Ftrees.png&w=1920&q=90";
     this.appearance = petAppearance(s.species, s.stage);
+    this.frameTimes = Object.fromEntries(
+      LANES.map((lane) => [lane, atlasFrameTimes(this.appearance.pet, lane, this.appearance.file)]),
+    ) as Record<PetLane, number[]>;
     this.atlas.src = `/pets/hatch-pet-plus/${this.appearance.pet}/${this.appearance.file}`;
     for (const [name, clip] of Object.entries(
       motionCatalog[this.appearance.pet] || {},
@@ -285,7 +290,7 @@ export class ExpeditionRenderer {
       if (name.startsWith("walk-")) {
         const img = new Image();
         img.src = `/pets/hatch-pet-plus/${this.appearance.pet}/motion/${clip.file}`;
-        this.walks.set(name, img);
+        this.walks.set(name, { image: img, frames: clip.frames, frameMs: clip.frameMs });
       }
   }
   draw(
@@ -726,19 +731,30 @@ export class ExpeditionRenderer {
     const direction = ["s", "sw", "w", "nw", "n", "ne", "e", "se"][
       (Math.round((p.facing - Math.PI / 2) / (Math.PI / 4)) + 16) % 8
     ];
-    const walk = this.walks.get(`walk-${direction}`),
-      sprite =
-        p.moving && walk?.complete && walk.naturalWidth ? walk : this.atlas;
+    const moving = s.status === "running" && p.moving && p.slash <= 0;
+    const travel = moving ? this.walks.get(`walk-${direction}`) : undefined;
+    const walk = travel?.image.complete && travel.image.naturalWidth ? travel : undefined;
+    const sprite = walk?.image ?? this.atlas;
     if (sprite.complete && sprite.naturalWidth) {
+      const facingLeft = direction === "w" || direction === "nw" || direction === "sw";
       const lane =
-          sprite === walk ? 0 : p.slash > 0 ? 4 : s.status === "lost" ? 5 : 0,
-        frames = sprite === walk ? 8 : lane === 4 ? 5 : lane === 5 ? 8 : 6,
-        frame = still ? 0 : Math.floor(s.time * (p.moving ? 9 : 6)) % frames;
+        s.status === "lost" ? "failed"
+          : s.status === "won" ? "waving"
+          : p.slash > 0 ? "jumping"
+          : moving ? facingLeft ? "running-left" : "running-right"
+          : "idle";
+      const elapsed = s.time * 1000;
+      let frame = 0;
+      if (!still) {
+        if (walk) frame = Math.floor(elapsed / walk.frameMs) % walk.frames;
+        else if (lane === "jumping") frame = Math.min(4, Math.floor((1 - p.slash / 0.23) * 5));
+        else frame = frameAt(this.frameTimes[lane], elapsed);
+      }
       c.imageSmoothingEnabled = false;
       c.drawImage(
         sprite,
         frame * 192,
-        lane * 208,
+        (walk ? 0 : LANES.indexOf(lane)) * 208,
         192,
         208,
         p.x - 39,

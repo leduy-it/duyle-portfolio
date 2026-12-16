@@ -1,31 +1,10 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import catalog from '@/data/pets/atlas-catalog.json'
+import { LANES, atlasFrameTimes, lookSector, type PetLane } from '@/lib/pets/motion'
 import './atlas-pet.css'
 
-export const LANES = [
-  'idle',
-  'running-right',
-  'running-left',
-  'waving',
-  'jumping',
-  'failed',
-  'waiting',
-  'running',
-  'review',
-] as const
-export type PetLane = (typeof LANES)[number]
-const durations = [
-  [280, 110, 110, 140, 140, 320],
-  [120, 120, 120, 120, 120, 120, 120, 220],
-  [120, 120, 120, 120, 120, 120, 120, 220],
-  [140, 140, 140, 280],
-  [140, 140, 140, 140, 280],
-  [140, 140, 140, 140, 140, 140, 140, 240],
-  [150, 150, 150, 150, 150, 260],
-  [120, 120, 120, 120, 120, 220],
-  [150, 150, 150, 150, 150, 280],
-]
+export { LANES, type PetLane }
 const pixelPets = new Set(catalog.filter((pet) => 'pixelArt' in pet && pet.pixelArt).map(({ id }) => id))
 
 export function AtlasPet({
@@ -47,60 +26,98 @@ export function AtlasPet({
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    let frame = 0,
-      timer = 0,
-      hover = false,
-      direction: number | null = null,
-      lookUntil = 0,
-      visible = false
+    const baseRow = LANES.indexOf(lane)
+    const waveRow = LANES.indexOf('waving')
+    const baseTimes = atlasFrameTimes(pet, lane, file)
+    const waveTimes = atlasFrameTimes(pet, 'waving', file)
     const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const active = () => visible && !document.hidden && !reducedMotion && !media.matches
+    let visible = false
+    let hover = el.matches(':hover')
+    let frame = 0
+    let waveFrame: number | null = null
+    let direction: number | null = null
+    let frameTimer = 0
+    let lookTimer = 0
+    let pointerTick = 0
+    let pointerX = 0
+    let pointerY = 0
+
     const paint = (row: number, col: number) => {
+      if (el.dataset.frame === `${row}:${col}`) return
       el.style.backgroundPosition = `${(col / 7) * 100}% ${(row / 10) * 100}%`
       el.dataset.frame = `${row}:${col}`
     }
     const tick = () => {
-      const still = reducedMotion || media.matches
-      let row = LANES.indexOf(lane)
-      if (!still && hover && lane === 'idle' && frame < durations[3].length) row = 3
-      if (
-        !still &&
-        follow &&
-        !hover &&
-        lane === 'idle' &&
-        direction !== null &&
-        performance.now() < lookUntil
-      ) {
-        paint(9 + Math.floor(direction / 8), direction % 8)
-      } else paint(row, still ? 0 : frame % durations[row].length)
-      const delay = durations[row][frame % durations[row].length]
-      frame++
-      if (visible && !document.hidden) timer = window.setTimeout(tick, delay)
+      if (!active() || direction !== null) return
+      if (waveFrame !== null && waveFrame < waveTimes.length) {
+        paint(waveRow, waveFrame)
+        frameTimer = window.setTimeout(tick, waveTimes[waveFrame++])
+        return
+      }
+      waveFrame = null
+      paint(baseRow, frame)
+      frameTimer = window.setTimeout(tick, baseTimes[frame])
+      frame = (frame + 1) % baseTimes.length
+    }
+    const clearLook = () => {
+      cancelAnimationFrame(pointerTick)
+      pointerTick = 0
+      clearTimeout(lookTimer)
+      direction = null
     }
     const restart = () => {
-      clearTimeout(timer)
+      clearTimeout(frameTimer)
+      clearLook()
       frame = 0
-      if (visible && !document.hidden) tick()
+      waveFrame = null
+      paint(baseRow, 0)
+      tick()
     }
-    const enter = () => {
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || hover) return
       hover = true
-      restart()
+      if (!active() || lane !== 'idle') return
+      clearTimeout(frameTimer)
+      clearLook()
+      frame = 0
+      waveFrame = 0
+      tick()
     }
     const leave = () => {
       hover = false
-      restart()
+      if (waveFrame !== null) restart()
     }
-    const pointer = (e: PointerEvent) => {
-      if (!follow || e.pointerType === 'touch') return
-      const r = el.getBoundingClientRect(),
-        dx = e.clientX - r.x - r.width / 2,
-        dy = e.clientY - r.y - r.height / 2
-      if (Math.hypot(dx, dy) < Math.min(r.width, r.height) * 0.14) {
-        direction = null
+    const endLook = () => {
+      if (direction === null) return
+      clearLook()
+      frame = 0
+      tick()
+    }
+    const updateLook = () => {
+      pointerTick = 0
+      const rect = el.getBoundingClientRect()
+      const next = lookSector(
+        pointerX - rect.x - rect.width / 2,
+        pointerY - rect.y - rect.height / 2,
+        Math.min(rect.width, rect.height),
+        direction,
+      )
+      if (next === null) {
+        endLook()
         return
       }
-      direction =
-        Math.round(((Math.atan2(dx, -dy) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16
-      lookUntil = performance.now() + 650
+      direction = next
+      clearTimeout(frameTimer)
+      paint(9 + Math.floor(next / 8), next % 8)
+      clearTimeout(lookTimer)
+      lookTimer = window.setTimeout(endLook, 760)
+    }
+    const pointer = (event: PointerEvent) => {
+      if (!active() || lane !== 'idle' || hover || event.pointerType === 'touch') return
+      pointerX = event.clientX
+      pointerY = event.clientY
+      if (!pointerTick) pointerTick = requestAnimationFrame(updateLook)
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -108,14 +125,17 @@ export function AtlasPet({
       restart()
     })
     observer.observe(el)
-    el.addEventListener('pointerenter', enter)
-    el.addEventListener('pointerleave', leave)
-    if (follow) window.addEventListener('pointermove', pointer, { passive: true })
+    if (lane === 'idle') {
+      el.addEventListener('pointerenter', enter)
+      el.addEventListener('pointerleave', leave)
+      if (follow) window.addEventListener('pointermove', pointer, { passive: true })
+    }
     document.addEventListener('visibilitychange', restart)
     media.addEventListener('change', restart)
-    tick()
+    restart()
     return () => {
-      clearTimeout(timer)
+      clearTimeout(frameTimer)
+      clearLook()
       observer.disconnect()
       el.removeEventListener('pointerenter', enter)
       el.removeEventListener('pointerleave', leave)
