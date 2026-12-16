@@ -10,7 +10,7 @@ import { APPLE_EASE_OUT_EXPO, APPLE_EASE_OUT_QUART, useHomeMotionPreferences } f
 export function HomeView() {
   const { prefersReducedMotion } = useHomeMotionPreferences()
 
-  const revealInitial = prefersReducedMotion ? false : { opacity: 0, y: 12 }
+  const revealInitial = prefersReducedMotion ? false : { opacity: 0, y: 6 }
   const revealAnimate = { opacity: 1, y: 0 }
 
   return (
@@ -25,16 +25,9 @@ export function HomeView() {
         style={{ zIndex: 10 }}
       >
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:gap-8">
-          <motion.div
-            className="flex w-full flex-col items-center lg:w-1/3"
-            initial={revealInitial}
-            animate={revealAnimate}
-            transition={
-              prefersReducedMotion ? { duration: 0 } : { duration: 0.6, ease: APPLE_EASE_OUT_EXPO }
-            }
-          >
+          <div className="flex w-full flex-col items-center lg:w-1/3">
             <HeroSection />
-          </motion.div>
+          </div>
 
           <motion.div
             id="terminal-chat"
@@ -44,7 +37,7 @@ export function HomeView() {
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { duration: 0.5, delay: 0.08, ease: APPLE_EASE_OUT_EXPO }
+                : { duration: 0.4, delay: 0.04, ease: APPLE_EASE_OUT_EXPO }
             }
           >
             <TerminalChat />
@@ -70,6 +63,12 @@ export function HomeView() {
             </motion.div>
           </motion.div>
         </div>
+        <section aria-labelledby="publication-heading" className="mx-auto mt-14 max-w-3xl border-t border-[rgb(var(--border))] pt-7">
+          <h2 id="publication-heading" className="text-sm font-semibold text-[rgb(var(--text-primary))]">Publication</h2>
+          <p className="mt-3 text-sm leading-relaxed text-[rgb(var(--text-primary))]">Human–AI Collaboration: A Multidisciplinary Meta-Analysis <span className="text-xs text-[rgb(var(--text-secondary))]">(English translation)</span></p>
+          <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--text-secondary))]">Original title: <a className="text-[rgb(var(--accent))] hover:underline" href="https://jabes.ueh.edu.vn/Home/SearchArticle?article_Id=6b00591d-9202-4832-8977-507b4968814d" target="_blank" rel="noopener noreferrer">Cộng tác giữa con người và trí tuệ nhân tạo: Phân tích tổng hợp đa ngành</a></p>
+          <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--text-secondary))]">Ngô Minh Vũ, Lê Văn Duy, Nguyễn Thế Huy &amp; Vương Thúy Ngọc · Journal of Asian Business and Economic Studies (JABES), UEH · 37(9), September 2026</p>
+        </section>
       </div>
     </div>
   )

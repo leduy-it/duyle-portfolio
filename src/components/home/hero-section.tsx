@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { motion, useSpring } from 'motion/react'
+import { motion } from 'motion/react'
 import Image from 'next/image'
 import { SocialLinks } from '@/components/social-links'
 import { NOW_STATUS } from '@/data/now'
@@ -9,17 +8,12 @@ import { useLocale } from '@/lib/i18n'
 import {
   APPLE_EASE_OUT_EXPO,
   APPLE_EASE_OUT_QUART,
-  SOFT_SPRING,
   useHomeMotionPreferences,
 } from './home-motion'
 
 export function HeroSection() {
   const { locale, t } = useLocale()
-  const { isCoarsePointer, prefersReducedMotion } = useHomeMotionPreferences()
-  const portraitX = useSpring(0, SOFT_SPRING)
-  const portraitY = useSpring(0, SOFT_SPRING)
-  const socialLinksRef = useRef<HTMLDivElement | null>(null)
-
+  const { prefersReducedMotion } = useHomeMotionPreferences()
   function pickField<K extends string>(
     obj: Record<string, unknown>,
     key: K,
@@ -34,57 +28,6 @@ export function HeroSection() {
     return typeof val === 'string' ? val : ''
   }
 
-  useEffect(() => {
-    const root = socialLinksRef.current
-    if (!root || prefersReducedMotion || isCoarsePointer) return
-
-    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a'))
-    const cleanups = links.map((link) => {
-      const handlePointerMove = (event: PointerEvent) => {
-        const rect = link.getBoundingClientRect()
-        const offsetX = (event.clientX - rect.left) / rect.width - 0.5
-        const offsetY = (event.clientY - rect.top) / rect.height - 0.5
-        const pullX = Math.max(-5, Math.min(5, offsetX * 10))
-        const pullY = Math.max(-5, Math.min(5, offsetY * 10))
-
-        link.style.transform = `translate3d(${pullX}px, ${pullY}px, 0)`
-      }
-
-      const handlePointerLeave = () => {
-        link.style.transform = 'translate3d(0px, 0px, 0)'
-      }
-
-      link.addEventListener('pointermove', handlePointerMove)
-      link.addEventListener('pointerleave', handlePointerLeave)
-
-      return () => {
-        link.removeEventListener('pointermove', handlePointerMove)
-        link.removeEventListener('pointerleave', handlePointerLeave)
-        link.style.transform = 'translate3d(0px, 0px, 0)'
-      }
-    })
-
-    return () => {
-      cleanups.forEach((cleanup) => cleanup())
-    }
-  }, [isCoarsePointer, prefersReducedMotion])
-
-  function handlePortraitMove(event: React.PointerEvent<HTMLDivElement>) {
-    if (prefersReducedMotion || isCoarsePointer) return
-
-    const rect = event.currentTarget.getBoundingClientRect()
-    const offsetX = (event.clientX - rect.left) / rect.width - 0.5
-    const offsetY = (event.clientY - rect.top) / rect.height - 0.5
-
-    portraitX.set(Math.max(-4, Math.min(4, offsetX * 8)))
-    portraitY.set(Math.max(-4, Math.min(4, offsetY * 8)))
-  }
-
-  function resetPortraitOffset() {
-    portraitX.set(0)
-    portraitY.set(0)
-  }
-
   const heroStackVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -96,13 +39,13 @@ export function HeroSection() {
   }
 
   const heroItemVariants = {
-    hidden: prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
+    hidden: prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 },
     visible: {
       opacity: 1,
       y: 0,
       transition: prefersReducedMotion
         ? { duration: 0.12 }
-        : { duration: 0.6, ease: APPLE_EASE_OUT_EXPO },
+        : { duration: 0.4, ease: APPLE_EASE_OUT_EXPO },
     },
   }
 
@@ -116,23 +59,19 @@ export function HeroSection() {
       {/* Profile image — pixel-art portrait */}
       <motion.div className="mb-1 flex flex-col items-center" variants={heroItemVariants}>
         <div
-          onPointerMove={handlePortraitMove}
-          onPointerLeave={resetPortraitOffset}
-          className="relative h-28 w-28 overflow-hidden rounded-3xl border border-[rgb(var(--accent))] bg-[rgb(var(--surface-overlay))] md:h-36 md:w-36 lg:h-40 lg:w-40"
+          className="relative h-28 w-28 overflow-hidden rounded-3xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay))] md:h-36 md:w-36 lg:h-40 lg:w-40"
           style={{
             boxShadow:
-              '0 0 0 6px rgb(var(--surface-page)), 0 0 0 7px rgb(var(--accent) / .25), 0 12px 45px rgb(var(--accent) / .08)',
+              '0 8px 24px rgb(0 0 0 / .06)',
           }}
         >
           <motion.div
             className="absolute inset-0"
-            style={
-              prefersReducedMotion || isCoarsePointer ? undefined : { x: portraitX, y: portraitY }
-            }
+
           >
             <Image
               src="/images/profile/duy-camera.png"
-              alt="Duy Le — pixel-art self-portrait holding a camera"
+              alt={locale === 'vi' ? 'Chân dung pixel của Duy cầm máy ảnh' : 'Duy Le — pixel-art self-portrait holding a camera'}
               fill
               quality={90}
               sizes="(max-width: 768px) 112px, (max-width: 1024px) 144px, 160px"
@@ -157,6 +96,7 @@ export function HeroSection() {
         <h1 className="text-4xl font-semibold tracking-[-.06em] text-[rgb(var(--text-primary))] lg:text-5xl">
           Duy Le<span className="text-[rgb(var(--accent))]">.</span>
         </h1>
+        <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--text-secondary))]">Lê Văn Duy (Le Van Duy), also known as Michael Le and duyle.</p>
         <p className="mt-3 max-w-xs text-xs leading-relaxed text-[rgb(var(--text-secondary))]">
           {locale === 'vi'
             ? 'Biến tài liệu và ý tưởng thành những hệ thống chạy được.'
@@ -166,7 +106,6 @@ export function HeroSection() {
 
       {/* Social links */}
       <motion.div
-        ref={socialLinksRef}
         variants={heroItemVariants}
         className={[
           '[&_a]:will-change-transform',

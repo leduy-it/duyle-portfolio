@@ -1,5 +1,8 @@
 'use client'
 
+import { formatEventTime as fmtTs } from '@/lib/tracking/presentation'
+
+import { ConversationBrowser } from './conversation-browser'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { Summary, RangeKey } from '@/lib/tracking/aggregate'
@@ -13,29 +16,6 @@ const RANGES: { key: RangeKey; label: string }[] = [
   { key: '30d', label: '30 days' },
   { key: 'all', label: 'all history' },
 ]
-
-function fmtTs(ts: string): string {
-  const d = new Date(ts)
-  if (Number.isNaN(d.getTime())) return ts
-  return d.toLocaleString(undefined, {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  })
-}
-
-function fmtRelative(ts: string): string {
-  const d = new Date(ts).getTime()
-  if (!Number.isFinite(d)) return ts
-  const diff = Date.now() - d
-  if (diff < 60_000) return `${Math.max(1, Math.floor(diff / 1000))}s ago`
-  if (diff < 3_600_000) return `${Math.floor(diff / 60_000)}m ago`
-  if (diff < 86_400_000) return `${Math.floor(diff / 3_600_000)}h ago`
-  return `${Math.floor(diff / 86_400_000)}d ago`
-}
 
 function StatCard({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
   return (
@@ -183,6 +163,7 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
   const [eventPage, setEventPage] = useState(initialEventPage)
   const [range, setRange] = useState<RangeKey>(initialSummary.range)
   const [pathFilter, setPathFilter] = useState(initialSummary.pathContains || '')
+  const [sessionFilter,setSessionFilter] = useState('')
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [selfTrack, setSelfTrack] = useState(true)
@@ -221,15 +202,15 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
     }
   }, [])
 
-  const fetchEventPage = useCallback(async (page: number, anchor?: number) => {
+  const fetchEventPage = useCallback(async (page: number, anchor?: number, session = sessionFilter) => {
     try {
-      const res = await fetch(`/api/admin/events?page=${page}${anchor === undefined ? '' : `&anchor=${anchor}`}`, { cache: 'no-store' })
+      const res = await fetch(`/api/admin/events?page=${page}${anchor === undefined ? '' : `&anchor=${anchor}`}${session ? `&session=${encodeURIComponent(session)}` : ''}`, { cache: 'no-store' })
       if (!res.ok) throw new Error('Could not load event history.')
       setEventPage(await res.json())
     } catch (error) {
       setErr(error instanceof Error ? error.message : 'Could not load event history.')
     }
-  }, [])
+  }, [sessionFilter])
 
   useEffect(() => {
     if (debounceRef.current) window.clearTimeout(debounceRef.current)
@@ -291,7 +272,7 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
             <span>tracking</span>
           </h1>
           <p className="text-xs text-[rgb(var(--text-muted))] mt-1">
-            owner-only · {summary.totalEventsAllTime.toLocaleString()} recorded events ·{' '}
+            owner-only · {summary.totalEventsAllTime.toLocaleString('en-US')} recorded events ·{' '}
             {storageKind}
           </p>
         </div>
@@ -325,7 +306,7 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
       </header>
 
       <p className="mb-5 text-[11px] leading-relaxed text-[rgb(var(--text-muted))]">
-        Recorded events are kept without an automatic age or count limit. Daily charts use UTC. Countries are approximate; direct
+        Recorded events are kept without an automatic age or count limit. Daily charts use UTC; event timestamps use Vietnam time (UTC+7). Countries are approximate; direct
         traffic has no referrer header. Visitors are estimates based on a hashed network address and
         browser signature: shared networks can merge people, and changing networks can split them.
         Owner visits are excluded when “log my own visits” is off. DNT and detected bots are excluded.
@@ -367,6 +348,20 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
         {err && <span className="text-[11px] text-[rgb(var(--terminal-red))]">{err}</span>}
       </div>
 
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        <StatCard label="button / link clicks" value={summary.interactions.clicks} />
+        <StatCard label="chat questions" value={summary.interactions.chatQuestions} />
+        <StatCard label="completed chat replies" value={summary.interactions.chatReplies} sub={`${summary.interactions.chatErrors} failed / interrupted`} />
+        <StatCard label="email submissions" value={summary.interactions.contactSubmissions} sub={`${summary.interactions.contactAccepted} provider accepted · ${summary.interactions.contactErrors} failed`} />
+      </div>
+      <div className="grid lg:grid-cols-2 gap-4 mb-6">
+        <Section title="most used buttons / links"><HorizontalBars data={summary.interactions.topButtons} /></Section>
+        <Section title="contact funnel · same session">
+          <HorizontalBars data={summary.interactions.funnel} />
+          <p className="mt-3 text-[11px] leading-relaxed">{summary.interactions.contactOpens} form opens · {summary.interactions.mailAppOpens} mail app opens. Provider acceptance does not confirm inbox delivery. Earlier clicks and conversations were not collected.</p>
+        </Section>
+      </div>
+      <Section title="interaction activity per day"><BarChart data={summary.interactions.perDay} label="interaction events per day" secondaryLabel="visitors" /></Section>
       {empty ? (
         <div
           className="rounded-lg border p-10 text-center"
@@ -381,16 +376,16 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
-            <StatCard label="pageviews" value={totals.pageviews.toLocaleString()} />
-            <StatCard label="estimated visitors" value={totals.uniqueVisitors.toLocaleString()} />
-            <StatCard label="sessions" value={totals.sessions.toLocaleString()} />
+            <StatCard label="pageviews" value={totals.pageviews.toLocaleString('en-US')} />
+            <StatCard label="estimated visitors" value={totals.uniqueVisitors.toLocaleString('en-US')} />
+            <StatCard label="sessions" value={totals.sessions.toLocaleString('en-US')} />
             <StatCard
               label="pages / session"
               value={totals.avgPagesPerSession.toFixed(2)}
               sub="avg in range"
             />
-            <StatCard label="today views" value={totals.todayPageviews.toLocaleString()} />
-            <StatCard label="today uniques" value={totals.todayUniques.toLocaleString()} />
+            <StatCard label="today views" value={totals.todayPageviews.toLocaleString('en-US')} />
+            <StatCard label="today uniques" value={totals.todayUniques.toLocaleString('en-US')} />
           </div>
 
           <div className="grid grid-cols-2 gap-3 mb-6">
@@ -411,10 +406,10 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-            <StatCard label="life story views" value={summary.life.storyViews.toLocaleString()} />
-            <StatCard label="video plays" value={summary.life.videoPlays.toLocaleString()} />
-            <StatCard label="video completions" value={summary.life.videoCompletions.toLocaleString()} />
-            <StatCard label="photo post clicks" value={summary.life.sourceClicks.toLocaleString()} />
+            <StatCard label="life story views" value={summary.life.storyViews.toLocaleString('en-US')} />
+            <StatCard label="video plays" value={summary.life.videoPlays.toLocaleString('en-US')} />
+            <StatCard label="video completions" value={summary.life.videoCompletions.toLocaleString('en-US')} />
+            <StatCard label="photo post clicks" value={summary.life.sourceClicks.toLocaleString('en-US')} />
           </div>
           <div className="grid lg:grid-cols-2 gap-4 mb-6">
             <Section title="traffic sources · pageviews">
@@ -463,7 +458,7 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
                         {p.uniques}
                       </td>
                       <td className="py-1.5 text-right text-[rgb(var(--text-muted))]">
-                        {fmtRelative(p.lastSeen)}
+                        {fmtTs(p.lastSeen)}
                       </td>
                     </tr>
                   ))}
@@ -533,10 +528,16 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
         </>
       )}
 
+      <ConversationBrowser />
       <Section
         title="event history"
         right={<span className="text-[10px] text-[rgb(var(--text-muted))]">50 records per page · newest first</span>}
       >
+        <form className="flex flex-wrap gap-2 mb-4" onSubmit={event => {event.preventDefault();void fetchEventPage(1,undefined,sessionFilter)}}>
+          <input aria-label="Session ID" value={sessionFilter} onChange={event => setSessionFilter(event.target.value)} placeholder="Filter by session ID" className="border rounded bg-transparent px-3 py-2 text-xs" />
+          <button className="border rounded px-3 py-2 text-xs" type="submit">Show journey</button>
+          <button className="border rounded px-3 py-2 text-xs" type="button" onClick={() => {setSessionFilter('');void fetchEventPage(1,undefined,'')}}>All sessions</button>
+        </form>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="text-[rgb(var(--text-muted))]">
@@ -572,9 +573,9 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
                     <td className="py-1.5 pr-3 truncate max-w-[200px]" title={e.path}>
                       {e.path}
                     </td>
-                    <td className="py-1.5 pr-3 whitespace-nowrap">{e.kind || 'pageview'}{e.targetId ? ` · ${e.targetId}` : ''}</td>
+                    <td className="py-1.5 pr-3 max-w-[300px] break-words">{e.kind || 'pageview'}{e.targetId ? ` · ${e.targetId}` : ''}{e.details && <details className="mt-1 text-[10px]"><summary>Details</summary><pre className="whitespace-pre-wrap">{JSON.stringify(e.details,null,2)}</pre></details>}</td>
                     <td className="py-1.5 pr-3 font-mono text-[rgb(var(--text-muted))]">
-                      {e.visitorId.slice(0, 8)}
+                      {e.visitorId.slice(0, 8)}<br /><button type="button" className="text-[10px] underline" title={e.sessionId} onClick={() => {setSessionFilter(e.sessionId);void fetchEventPage(1,undefined,e.sessionId)}}>{e.sessionId.slice(0,8)} · journey</button>
                     </td>
                     <td className="py-1.5 pr-3">
                       {flagFor(e.country) || ''} {[e.city, e.region, e.country].filter(Boolean).join(', ') || '—'}
@@ -595,7 +596,7 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
           </table>
         </div>
         <div className="mt-4 flex items-center justify-between text-xs">
-          <span>Page {eventPage.page} · {eventPage.total.toLocaleString()} total records</span>
+          <span>Page {eventPage.page} · {eventPage.total.toLocaleString('en-US')} total records</span>
           <div className="flex gap-2">
             <button type="button" disabled={eventPage.page <= 1} onClick={() => void fetchEventPage(eventPage.page - 1, eventPage.anchor)} className="rounded border px-3 py-1.5 disabled:opacity-40" style={{ borderColor: 'rgb(var(--border-muted))' }}>Previous</button>
             <button type="button" disabled={!eventPage.hasNext} onClick={() => void fetchEventPage(eventPage.page + 1, eventPage.anchor)} className="rounded border px-3 py-1.5 disabled:opacity-40" style={{ borderColor: 'rgb(var(--border-muted))' }}>Next</button>

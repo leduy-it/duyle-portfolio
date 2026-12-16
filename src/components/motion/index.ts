@@ -1,4 +1,3 @@
-export { CursorGlow } from './cursor-glow'
 export { easeInOutQuart, easeOutExpo, easeSpringSoft, motionDurations } from './easings'
 export { Magnetic } from './magnetic'
 export { PageTransition } from './page-transition'

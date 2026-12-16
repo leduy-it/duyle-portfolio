@@ -31,8 +31,8 @@ export function MagneticButton({
     const offsetX = (event.clientX - rect.left) / rect.width - 0.5
     const offsetY = (event.clientY - rect.top) / rect.height - 0.5
 
-    x.set(Math.max(-pull, Math.min(pull, offsetX * pull * 2)))
-    y.set(Math.max(-pull, Math.min(pull, offsetY * pull * 2)))
+    x.set(Math.max(-1, Math.min(1, offsetX * Math.min(pull,1) * 2)))
+    y.set(Math.max(-1, Math.min(1, offsetY * Math.min(pull,1) * 2)))
   }
 
   const handlePointerLeave: PointerEventHandler<HTMLButtonElement> = (event) => {
@@ -49,7 +49,7 @@ export function MagneticButton({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={magneticDisabled ? undefined : { x, y }}
-      whileTap={magneticDisabled ? undefined : { scale: 0.96 }}
+      whileTap={magneticDisabled ? undefined : { scale: 0.99 }}
       transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', ...SOFT_SPRING }}
     >
       {children}

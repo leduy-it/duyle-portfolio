@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { ArcadeHub } from '@/components/arcade/arcade-hub'
 
 export const metadata: Metadata = {
-  title: 'Arcade — Duy Le',
+  alternates: { canonical: '/arcade' },
+  title: 'Arcade — Michael Le',
   description: 'A collection of playable worlds, from quiet flights to tactical battles. Play inside the portfolio.',
 }
 

@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
     title: `${entry.title} @ ${entry.company} — leduy.py`,
     description: entry.quote || `${entry.title} at ${entry.company}.`,
     route: 'experience-detail',
+    url: `/experience/${encodeURIComponent(slug)}`,
   })
 }
 

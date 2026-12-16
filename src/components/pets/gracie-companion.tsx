@@ -1,9 +1,13 @@
 'use client'
 
+import type { ChatSource } from '@/lib/chat/sources'
+
 import { ChatReplyText, ChatReplyCards } from '@/components/chat/rich-message'
 import { readChatSession, saveChatSession } from '@/lib/chat/session'
 import { CompanionIcon } from './companion-icon'
 import Link from 'next/link'
+import { chatTrackingPayload, trackingHeaders } from '@/lib/tracking/chat-client'
+import { trackAction } from '@/lib/tracking/action-client'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '@/lib/i18n'
@@ -51,6 +55,7 @@ export function GracieCompanion() {
   const pendingText = useRef('')
   const requestId = useRef(0)
   const lastClick = useRef(0)
+  const previousPath = useRef(pathname)
 
   function updateTurns(next: ChatTurn[]) {
     turnsRef.current = next
@@ -116,6 +121,7 @@ export function GracieCompanion() {
   }, [open, busy, dragPose, visible, prefersReducedMotion])
 
   function fullChat() {
+    trackAction('chat_open','pet:full-chat')
     const latest = !open && !busy ? readChatSession() : null
     const draft = latest?.draft ?? (busy ? pendingText.current : input)
     const history = latest?.messages ?? (busy ? beforeRequest.current : turnsRef.current)
@@ -149,6 +155,7 @@ export function GracieCompanion() {
     }
     lastClick.current = now
     if (!open && !busy) { const latest = readChatSession(); if (latest) { updateTurns(latest.messages); setInput(latest.draft) } }
+    if (!open) trackAction('chat_open','pet:quick-chat')
     setOpen((value) => !value)
     if (!busy) setPose('greeting')
   }
@@ -170,15 +177,16 @@ export function GracieCompanion() {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: chatRequestTurns(history), stream: true }),
+        headers: trackingHeaders(),
+        body: JSON.stringify({ ...chatTrackingPayload(), messages: chatRequestTurns(history), stream: true }),
         signal: controller.current.signal,
       })
       if (!response.ok) throw await chatResponseError(response)
       if (!response.body) throw new Error('unavailable')
+      let replySources: ChatSource[] = []
       await consumeChatStream(response.body, (content) => {
-        if (requestId.current === id) updateTurns([...history, { role: 'assistant', content }])
-      })
+        if (requestId.current === id) updateTurns([...history, { role: 'assistant', content, sources:replySources }])
+      }, sources => { replySources = sources })
       if (requestId.current === id) setPose('ready')
     } catch (error) {
       if (requestId.current !== id) return
@@ -196,7 +204,10 @@ export function GracieCompanion() {
 
   useEffect(() => {
     setHasConversation(!!readChatSession()?.messages.length)
-    setOpen(false)
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname
+      setOpen(false)
+    }
   }, [pathname])
   useEffect(() => {
     if (open && !busy && (turns.length || input.trim())) {
@@ -242,7 +253,7 @@ export function GracieCompanion() {
                 launcher.current?.focus()
               }}
               aria-label={vi ? 'Đóng chat' : 'Close chat'}
-              className="gracie-close"
+              data-track="pet:close-chat" className="gracie-close"
             >
               ×
             </button>
@@ -260,7 +271,7 @@ export function GracieCompanion() {
                 <p>
                   {vi
                     ? `Mình là ${companion.name}, trợ lý kiêm đội hóng chuyện của Duy.`
-                    : `I’m ${companion.name}, Duy’s sidekick and unofficial gossip filter.`}
+                    : `I’m ${companion.name}, Michael’s sidekick and unofficial gossip filter.`}
                 </p>
                 <small>
                   {vi
@@ -270,7 +281,7 @@ export function GracieCompanion() {
                 <div className="gracie-suggestions">
                   {(vi
                     ? ['Duy làm gì?', 'Có mấy người yêu?']
-                    : ['What does Duy build?', 'Any dating lore?']
+                    : ['What does Michael build?', 'Any dating lore?']
                   ).map((text) => (
                     <button
                       type="button"
@@ -289,7 +300,7 @@ export function GracieCompanion() {
             {turns.map((turn, i) => (
               <div key={i} className={`gracie-message gracie-message-${turn.role}`}>
                 {turn.content ? (
-                  turn.role === 'user' ? turn.content : <><ChatReplyText text={turn.content.replace(/^\[(?:Duy's agent|trợ lí của Duy)\]\s*/i, '')} onNavigate={navigate} /><ChatReplyCards text={turn.content} question={turns.slice(0,i).reverse().find(t => t.role === 'user')?.content} vi={vi} streaming={busy && i === turns.length-1} onNavigate={navigate} /></>
+                  turn.role === 'user' ? turn.content : <><ChatReplyText sources={turn.sources} text={turn.content.replace(/^\[(?:Michael's agent|Duy's agent|trợ lí của Duy)\]\s*/i, '')} onNavigate={navigate} /><ChatReplyCards text={turn.content} question={turns.slice(0,i).reverse().find(t => t.role === 'user')?.content} vi={vi} streaming={busy && i === turns.length-1} onNavigate={navigate} /></>
                 ) : (
                   <span className="gracie-typing" aria-label={vi ? 'Đang nghĩ' : 'Thinking'}>
                     <i />
@@ -305,6 +316,7 @@ export function GracieCompanion() {
               {error}
             </p>
           )}
+          <p className="px-4 text-[10px] leading-relaxed opacity-70" data-chat-storage-notice>{vi ? 'Hội thoại được lưu để Duy xem lại. Đừng gửi thông tin nhạy cảm.' : 'Conversations are saved for Michael to review. Please avoid sensitive information.'}</p>
           <form
             className="gracie-form"
             onSubmit={(event) => {
@@ -332,7 +344,7 @@ export function GracieCompanion() {
               placeholder={vi ? 'Nói gì vui vui đi…' : 'Say something interesting…'}
             />
             <button
-              type="submit"
+              data-track="pet:send-chat" type="submit"
               disabled={busy || !input.trim()}
               aria-label={vi ? 'Gửi tin nhắn' : 'Send message'}
             >
@@ -352,7 +364,7 @@ export function GracieCompanion() {
       <div className="gracie-launcher-row">
         <button
           type="button"
-          className="gracie-hide"
+          data-track="pet:hide" className="gracie-hide"
           onClick={() => {
             setOpen(false)
             setVisible(false)
@@ -374,7 +386,7 @@ export function GracieCompanion() {
         <button
           ref={launcher}
           type="button"
-          className="gracie-launcher"
+          data-track="pet:launcher" className="gracie-launcher"
           onClick={activate}
           onPointerDown={(event) => {
             if (event.button !== 0) return

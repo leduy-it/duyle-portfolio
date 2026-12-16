@@ -1,0 +1,6 @@
+.hero { isolation: isolate; }
+.cursor { width: 5px; height: 12px; background: rgb(var(--accent) / .7); }
+.ledger { box-shadow: 0 1px 0 rgb(var(--foreground) / .025), 0 12px 40px -28px rgb(0 0 0 / .3); }
+.windowDots { display: flex; gap: 4px; }
+.windowDots i { width: 5px; height: 5px; border: 1px solid rgb(var(--text-muted) / .5); border-radius: 50%; }
+.rule { height: 1px; background: linear-gradient(90deg, rgb(var(--accent) / .4), rgb(var(--border)) 35%, transparent); }

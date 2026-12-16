@@ -1,19 +1,19 @@
 export const CANNED_RESPONSES_BY_LOCALE = {
   en: {
     "Hey! Who are you?":
-      "[Duy's agent]\n\nDuy Le — AI Engineer in Ho Chi Minh City. He works across OCR, Document AI, and LLM agents. This site is the version of him without the LinkedIn polish: technical work and the human side in the same frame.",
+      "[Michael's agent]\n\nMichael Le — AI Engineer in Ho Chi Minh City. He works across OCR, Document AI, and LLM agents. This site is the version of him without the LinkedIn polish: technical work and the human side in the same frame.",
     "Tell me about your work experience":
-      "[Duy's agent]\n\nDuy ships AI for two places in parallel: GMO-Z.com RUNSYSTEM, where he runs multilingual OCR + Document AI pipelines for banks across VN/JP, and GrowtricsAI, an edtech startup where he's the early-stage engineer building agentic crawl + observability backbone. Earlier: SmartPay JSC for real-time fraud detection. Hit the Send to Duy button if you want the long version directly from him.",
+      "[Michael's agent]\n\nMichael ships AI for two places in parallel: GMO-Z.com RUNSYSTEM, where he runs multilingual OCR + Document AI pipelines for banks across VN/JP, and GrowtricsAI, an edtech startup where he's the early-stage engineer building agentic crawl + observability backbone. Earlier: SmartPay JSC for real-time fraud detection. Hit the Send to Michael button if you want the long version directly from him.",
     "Show me your cinema wall":
-      "[Duy's agent]\n\nThe Cinema page is films Duy keeps returning to — Dune, Oppenheimer, Interstellar, Blade Runner 2049, Arrival, Project Hail Mary, Peaky Blinders, All Quiet on the Western Front. Less review log, more recurring weather system.",
+      "[Michael's agent]\n\nThe Cinema page is films Michael keeps returning to — Dune, Oppenheimer, Interstellar, Blade Runner 2049, Arrival, Project Hail Mary, Peaky Blinders, All Quiet on the Western Front. Less review log, more recurring weather system.",
     "Let's schedule a chat":
-      "[Duy's agent]\n\nHappy to set that up. Hit Send to Duy below — write a couple of lines about what you'd like to talk through (role, project, problem, just-curious) and Duy will reply from levduyit@gmail.com within a day or two.",
+      "[Michael's agent]\n\nHappy to set that up. Hit Send to Michael below — write a couple of lines about what you'd like to talk through (role, project, problem, just-curious) and Michael will reply from levduyit@gmail.com within a day or two.",
     "Any food recs in Saigon?":
-      "[Duy's agent]\n\nBún bò at Gánh, cơm tấm at Ba Ghiền, then cà phê sữa đá at The Workshop. That's a fairly honest Saigon evening. Bonus: bánh mì 37 Nguyễn Trãi if it's late and you skipped lunch.",
+      "[Michael's agent]\n\nBún bò at Gánh, cơm tấm at Ba Ghiền, then cà phê sữa đá at The Workshop. That's a fairly honest Saigon evening. Bonus: bánh mì 37 Nguyễn Trãi if it's late and you skipped lunch.",
     "What's your AI stack?":
-      "[Duy's agent]\n\nDay-to-day: PyTorch, Triton Inference Server, TensorRT/ONNX for serving; FastAPI + PostgreSQL + S3 for the document-parsing layer; LangGraph + LlamaIndex for agentic workflows; Weaviate for retrieval. Build harness while writing all of it: Claude, Codex, GLM Code.",
+      "[Michael's agent]\n\nDay-to-day: PyTorch, Triton Inference Server, TensorRT/ONNX for serving; FastAPI + PostgreSQL + S3 for the document-parsing layer; LangGraph + LlamaIndex for agentic workflows; Weaviate for retrieval. Build harness while writing all of it: Claude, Codex, GLM Code.",
     "Hardest thing you've shipped?":
-      "[Duy's agent]\n\nProduction OCR for banks. The model isn't the hard part — it's the long tail. Fluorescent-light phone scans, photocopied IDs with bruised shadows, fonts the dataset never saw, and the customer call where someone counts the seconds out loud. Lifted accuracy 94→98%, latency down ~40%, and learned more about humility than about transformers.",
+      "[Michael's agent]\n\nProduction OCR for banks. The model isn't the hard part — it's the long tail. Fluorescent-light phone scans, photocopied IDs with bruised shadows, fonts the dataset never saw, and the customer call where someone counts the seconds out loud. Lifted accuracy 94→98%, latency down ~40%, and learned more about humility than about transformers.",
   },
   vi: {
     "Chào! Bạn là ai?":

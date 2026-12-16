@@ -1,6 +1,8 @@
+import { validChatSources, type ChatSource } from './sources'
 export async function consumeChatStream(
   body: ReadableStream<Uint8Array>,
-  onText: (text: string) => void
+  onText: (text: string) => void,
+  onSources?: (sources: ChatSource[]) => void
 ): Promise<string> {
   const reader = body.getReader()
   const decoder = new TextDecoder()
@@ -24,12 +26,13 @@ export async function consumeChatStream(
       return
     }
     if (!data) return
-    let payload: { delta?: unknown; error?: unknown }
+    let payload: { delta?: unknown; error?: unknown; sources?: unknown }
     try {
       payload = JSON.parse(data)
     } catch {
       return
     }
+    if (kind === 'sources') { onSources?.(validChatSources(payload.sources)); return }
     if (payload.error) throw new Error('chat_unavailable')
     if (typeof payload.delta === 'string') {
       text += payload.delta

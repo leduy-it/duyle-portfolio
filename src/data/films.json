@@ -6,7 +6,7 @@
     "year": "2026",
     "runtime": "TBC",
     "runtime_vi": "Chưa rõ",
-    "letterboxdRating": "IMDb 8.5",
+    "letterboxdRating": "Anticipated",
     "tagline": "the desert finally answers",
     "tagline_vi": "sa mạc rốt cuộc lên tiếng",
     "story": "Some films arrive like weather, and this one already feels like the pressure dropping before a storm. I keep imagining the sound of sand as an operating system: ancient, indifferent, exact. Anticipation is its own kind of pilgrimage. The desert has a way of making patience feel earned.",
@@ -43,10 +43,16 @@
     ],
     "lesson": "Some projects you build are bigger than you. The discipline is in choosing carefully which of those calls you answer, and showing up honest when you do.",
     "lesson_vi": "Có những dự án bạn xây dựng lớn hơn chính bạn. Kỷ luật nằm ở chỗ chọn cẩn thận lời gọi nào bạn đáp — và thành thật khi bước vào.",
-    "tags": ["sci-fi", "denis-villeneuve", "anticipated"],
+    "tags": [
+      "sci-fi",
+      "denis-villeneuve",
+      "anticipated"
+    ],
     "image": "https://image.tmdb.org/t/p/original/aTyvZpciTb9Y9wfdcwD3eVDj93E.jpg",
     "alt": "Dune: Part Three (2026) official poster",
-    "alt_vi": "Poster chính thức Dune: Phần Ba (2026)"
+    "alt_vi": "Poster chính thức Dune: Phần Ba (2026)",
+    "imdbUrl": "https://www.imdb.com/title/tt31378509/",
+    "kind": "film"
   },
   {
     "title": "Oppenheimer",
@@ -92,10 +98,16 @@
     ],
     "lesson": "Building powerful things forces moral debt. The only honest answer is to keep paying attention long after the demo is over.",
     "lesson_vi": "Xây dựng những thứ mạnh mẽ tạo ra nợ đạo đức. Câu trả lời thành thật duy nhất là tiếp tục chú ý — lâu sau khi demo đã kết thúc.",
-    "tags": ["historical", "nolan", "moral-weight"],
+    "tags": [
+      "historical",
+      "nolan",
+      "moral-weight"
+    ],
     "image": "https://image.tmdb.org/t/p/original/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
     "alt": "Oppenheimer (2023) poster",
-    "alt_vi": "Poster phim Oppenheimer (2023)"
+    "alt_vi": "Poster phim Oppenheimer (2023)",
+    "imdbUrl": "https://www.imdb.com/title/tt15398776/",
+    "kind": "film"
   },
   {
     "title": "Interstellar",
@@ -141,10 +153,16 @@
     ],
     "lesson": "Big systems and human softness aren't opposites. The best engineering keeps both true at the same time, and never abandons one for the other.",
     "lesson_vi": "Hệ thống lớn và sự mềm mỏng của con người không phải đối lập. Kỹ thuật tốt nhất giữ cả hai cùng thật — và không bao giờ bỏ cái này vì cái kia.",
-    "tags": ["sci-fi", "space", "nolan"],
+    "tags": [
+      "sci-fi",
+      "space",
+      "nolan"
+    ],
     "image": "https://image.tmdb.org/t/p/original/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
     "alt": "Interstellar (2014) poster",
-    "alt_vi": "Poster phim Interstellar (2014)"
+    "alt_vi": "Poster phim Interstellar (2014)",
+    "imdbUrl": "https://www.imdb.com/title/tt0816692/",
+    "kind": "film"
   },
   {
     "title": "Blade Runner 2049",
@@ -190,10 +208,16 @@
     ],
     "lesson": "Slow can be powerful. Don't confuse speed with depth, and don't apologise for asking the audience to wait.",
     "lesson_vi": "Chậm có thể mạnh. Đừng nhầm tốc độ với chiều sâu — và đừng xin lỗi vì đã yêu cầu khán giả chờ.",
-    "tags": ["sci-fi", "villeneuve", "deakins"],
+    "tags": [
+      "sci-fi",
+      "villeneuve",
+      "deakins"
+    ],
     "image": "https://image.tmdb.org/t/p/original/aMpyrCizvSdc0UIMblJ1srVgAEF.jpg",
     "alt": "Blade Runner 2049 poster",
-    "alt_vi": "Poster phim Blade Runner 2049"
+    "alt_vi": "Poster phim Blade Runner 2049",
+    "imdbUrl": "https://www.imdb.com/title/tt1856101/",
+    "kind": "film"
   },
   {
     "title": "Arrival",
@@ -239,10 +263,16 @@
     ],
     "lesson": "If you build agents, build for cooperation, not commands. The intelligences worth talking to are the ones willing to be changed by you.",
     "lesson_vi": "Nếu bạn xây agent, hãy xây để hợp tác — không phải ra lệnh. Những intelligence đáng trò chuyện là những thứ sẵn sàng bị thay đổi bởi bạn.",
-    "tags": ["sci-fi", "linguistics", "villeneuve"],
+    "tags": [
+      "sci-fi",
+      "linguistics",
+      "villeneuve"
+    ],
     "image": "https://image.tmdb.org/t/p/original/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
     "alt": "Arrival (2016) poster — the heptapod shell hovering over a Montana field",
-    "alt_vi": "Poster Cuộc Đổ Bộ Bí Ẩn (2016) — vỏ tàu Heptapod lơ lửng trên cánh đồng Montana"
+    "alt_vi": "Poster Cuộc Đổ Bộ Bí Ẩn (2016) — vỏ tàu Heptapod lơ lửng trên cánh đồng Montana",
+    "imdbUrl": "https://www.imdb.com/title/tt2543164/",
+    "kind": "film"
   },
   {
     "title": "Project Hail Mary",
@@ -251,7 +281,7 @@
     "year": "2026",
     "runtime": "2h 36m",
     "runtime_vi": "2 giờ 36 phút",
-    "letterboxdRating": "IMDb 8.4",
+    "letterboxdRating": "IMDb reference",
     "tagline": "first contact, but the contact is engineering",
     "tagline_vi": "tiếp xúc đầu tiên — nhưng điểm giao là kỹ thuật",
     "story": "An astronaut wakes up alone, with the wrong memories, in a ship that should not exist — and the only way home is through pure problem-solving. The story lives by curiosity, friendship across species, and the joy of small wins inside a very large emergency. The film keeps that joy, and it lands.",
@@ -288,10 +318,16 @@
     ],
     "lesson": "Curiosity is engineering's emotional core. Lose it and you're just executing tickets. Keep it and even bad days have a small win in them.",
     "lesson_vi": "Sự tò mò là lõi cảm xúc của kỹ thuật. Mất nó đi thì bạn chỉ đang thực thi ticket. Giữ nó lại — ngay cả những ngày tệ nhất cũng có một chiến thắng nhỏ ở đâu đó.",
-    "tags": ["sci-fi", "engineering", "andy-weir"],
-    "image": "/images/films/project-hail-mary.jpg",
-    "alt": "Project Hail Mary book cover (Andy Weir)",
-    "alt_vi": "Bìa sách Project Hail Mary (Andy Weir)"
+    "tags": [
+      "sci-fi",
+      "engineering",
+      "andy-weir"
+    ],
+    "image": "/images/films/project-hail-mary-2026-poster.jpg",
+    "alt": "Project Hail Mary (2026) theatrical film poster — Ryan Gosling in a red spacesuit",
+    "alt_vi": "Poster phim Project Hail Mary (2026) — Ryan Gosling trong bộ đồ du hành đỏ",
+    "imdbUrl": "https://www.imdb.com/title/tt12042730/",
+    "kind": "film"
   },
   {
     "title": "Peaky Blinders",
@@ -337,10 +373,16 @@
     ],
     "lesson": "Strategy without restraint is theater. Strategy with restraint becomes a quiet kind of power — at work, at home, and in the rooms where you don't speak first.",
     "lesson_vi": "Chiến lược không có kiềm chế là màn trình diễn. Chiến lược có kiềm chế trở thành một loại quyền lực thầm lặng — ở nơi làm việc, ở nhà, và trong những căn phòng bạn không lên tiếng trước.",
-    "tags": ["drama", "peaky-blinders", "tommy-shelby"],
+    "tags": [
+      "drama",
+      "peaky-blinders",
+      "tommy-shelby"
+    ],
     "image": "https://image.tmdb.org/t/p/original/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
     "alt": "Peaky Blinders poster — Thomas Shelby and family",
-    "alt_vi": "Poster Peaky Blinders — Thomas Shelby và gia đình"
+    "alt_vi": "Poster Peaky Blinders — Thomas Shelby và gia đình",
+    "imdbUrl": "https://www.imdb.com/title/tt2442560/",
+    "kind": "series"
   },
   {
     "title": "All Quiet on the Western Front",
@@ -386,9 +428,102 @@
     ],
     "lesson": "When the dashboard says 'all quiet' and the cost is invisible, look closer. The most dangerous metric is the one that doesn't move while everything underneath it does.",
     "lesson_vi": "Khi dashboard báo 'tất cả yên tĩnh' mà cái giá vô hình — hãy nhìn gần hơn. Chỉ số nguy hiểm nhất là thứ không di chuyển trong khi mọi thứ bên dưới nó đang chuyển động.",
-    "tags": ["war", "anti-war", "remarque"],
+    "tags": [
+      "war",
+      "anti-war",
+      "remarque"
+    ],
     "image": "https://image.tmdb.org/t/p/original/hYqOjJ7Gh1fbqXrxlIao1g8ZehF.jpg",
     "alt": "All Quiet on the Western Front (2022) poster",
-    "alt_vi": "Poster phim Phía Tây không có gì lạ (2022)"
+    "alt_vi": "Poster phim Phía Tây không có gì lạ (2022)",
+    "imdbUrl": "https://www.imdb.com/title/tt1016150/",
+    "kind": "film"
+  },
+  {
+    "title": "House of the Dragon",
+    "director": "Ryan Condal & George R. R. Martin",
+    "year": "2022–",
+    "runtime": "TV series",
+    "runtime_vi": "Phim truyền hình",
+    "tagline": "inheritance, ambition, and the price of a throne",
+    "tagline_vi": "di sản, tham vọng và cái giá của ngai vàng",
+    "story": "A Targaryen succession crisis turns a royal family into rival factions. The attraction is the tension between private loyalty and public power, with dragons making every political decision consequential.",
+    "story_vi": "Khủng hoảng kế vị nhà Targaryen chia gia đình hoàng tộc thành các phe đối lập. Sức hút nằm ở giằng co giữa tình thân và quyền lực; những con rồng khiến mỗi quyết định chính trị đều mang hậu quả.",
+    "tags": [
+      "fantasy",
+      "hbo",
+      "tv-series"
+    ],
+    "lesson": "Power depends on the relationships that sustain it.",
+    "lesson_vi": "Quyền lực phụ thuộc vào những mối quan hệ duy trì nó.",
+    "slug": "house-of-the-dragon",
+    "letterboxdRating": "IMDb reference",
+    "hook": "inheritance, ambition, and the price of a throne",
+    "hook_vi": "di sản, tham vọng và cái giá của ngai vàng",
+    "perspectives": [],
+    "perspectives_vi": [],
+    "alt": "House of the Dragon official poster",
+    "alt_vi": "Poster House of the Dragon",
+    "image": "/images/films/house-of-the-dragon-poster.jpg",
+    "imdbUrl": "https://www.imdb.com/title/tt11198330/",
+    "kind": "series"
+  },
+  {
+    "title": "Spider-Man: Into the Spider-Verse",
+    "director": "Bob Persichetti, Peter Ramsey & Rodney Rothman",
+    "year": "2018",
+    "runtime": "117 min",
+    "runtime_vi": "117 phút",
+    "tagline": "a comic book that learned to move",
+    "tagline_vi": "một cuốn truyện tranh học cách chuyển động",
+    "story": "Miles Morales meets Spider-people from other dimensions while learning to become his own version of a hero. Halftone textures, expressive frame timing and bold color turn uncertainty into a visual language.",
+    "story_vi": "Miles Morales gặp những Người Nhện từ các chiều không gian khác khi học cách trở thành người hùng theo cách riêng. Họa tiết chấm truyện tranh, nhịp khung hình và màu sắc táo bạo biến sự chưa chắc chắn thành ngôn ngữ hình ảnh.",
+    "tags": [
+      "animation",
+      "marvel",
+      "visual-design"
+    ],
+    "lesson": "A distinctive voice grows through practice and the courage to begin.",
+    "lesson_vi": "Một tiếng nói riêng lớn lên từ luyện tập và sự can đảm bắt đầu.",
+    "slug": "spider-man-into-the-spider-verse",
+    "letterboxdRating": "IMDb reference",
+    "hook": "a comic book that learned to move",
+    "hook_vi": "một cuốn truyện tranh học cách chuyển động",
+    "perspectives": [],
+    "perspectives_vi": [],
+    "alt": "Spider-Man: Into the Spider-Verse official poster",
+    "alt_vi": "Poster Spider-Man: Into the Spider-Verse",
+    "image": "/images/films/spider-man-into-the-spider-verse-poster.jpg",
+    "imdbUrl": "https://www.imdb.com/title/tt4633694/",
+    "kind": "film"
+  },
+  {
+    "title": "Schindler’s List",
+    "director": "Steven Spielberg",
+    "year": "1993",
+    "runtime": "196 min",
+    "runtime_vi": "196 phút",
+    "tagline": "a life saved is never an abstraction",
+    "tagline_vi": "mỗi sinh mạng được cứu đều là một con người cụ thể",
+    "story": "During the Holocaust, Oskar Schindler uses his factory to protect Jewish workers. The restrained monochrome imagery keeps attention on individual lives, complicity, and the difficult choice to act.",
+    "story_vi": "Trong cuộc diệt chủng Holocaust, Oskar Schindler dùng nhà máy để bảo vệ những công nhân Do Thái. Hình ảnh đen trắng tiết chế giữ sự chú ý vào từng sinh mạng, sự đồng lõa và lựa chọn khó khăn khi hành động.",
+    "tags": [
+      "history",
+      "spielberg",
+      "humanity"
+    ],
+    "lesson": "Responsibility becomes concrete in the lives a decision protects.",
+    "lesson_vi": "Trách nhiệm trở nên cụ thể qua những sinh mạng mà một quyết định bảo vệ.",
+    "slug": "schindlers-list",
+    "letterboxdRating": "IMDb reference",
+    "hook": "a life saved is never an abstraction",
+    "hook_vi": "mỗi sinh mạng được cứu đều là một con người cụ thể",
+    "perspectives": [],
+    "perspectives_vi": [],
+    "alt": "Schindler’s List official poster",
+    "alt_vi": "Poster Schindler’s List",
+    "image": "/images/films/schindlers-list-poster.jpg",
+    "imdbUrl": "https://www.imdb.com/title/tt0108052/",
+    "kind": "film"
   }
 ]
