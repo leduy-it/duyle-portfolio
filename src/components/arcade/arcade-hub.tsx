@@ -104,7 +104,7 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
       </section>
 
       <section className="arcade-catalog" id="games">
-        <div className="arcade-catalog-top">
+        <div className="arcade-catalog-top" data-unfold>
           <div><p className="arcade-eyebrow">01 / THE COLLECTION</p><h2>{vi ? 'Hôm nay chơi gì?' : 'What are you in the mood for?'}</h2></div>
           <p>{vi ? 'Mỗi trò mở ngay tại đây. Game nặng có thể tải lâu hơn một chút.' : 'Every game opens right here. Larger worlds may take a moment to load.'}</p>
         </div>
@@ -126,7 +126,7 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
         </div>
       </section>
 
-      <section className="arcade-pet-invite">
+      <section className="arcade-pet-invite" data-unfold>
         <span>✳</span><div><p className="arcade-eyebrow">02 / YOUR LITTLE WORLD</p><h2>{vi ? 'Mang pet theo nữa chứ?' : 'Bring your companion along.'}</h2><p>{vi ? 'Last Beacon và Orbital Garden có pet bạn đang chọn. Qua Pocket World để đổi bạn đồng hành.' : 'Your chosen pet joins Last Beacon and Orbital Garden. Visit Pocket World to choose a different companion.'}</p></div><Link href="/pets">{vi ? 'Đến Pocket World' : 'Visit Pocket World'} ↗</Link>
       </section>
 

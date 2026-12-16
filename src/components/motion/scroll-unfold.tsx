@@ -23,7 +23,7 @@ export function ScrollUnfold() {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
         const el = entry.target as HTMLElement
-        el.style.setProperty('--unfold-delay', `${Math.min(order++, 5) * 90}ms`)
+        el.style.setProperty('--unfold-delay', `${Math.min(order++, 6) * 110}ms`)
         el.dataset.unfoldState = 'shown'
         observer.unobserve(el)
       }
