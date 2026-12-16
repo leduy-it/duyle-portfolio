@@ -9,6 +9,7 @@ import { lifeHighlights, lifeStories, type LifeHighlight, type LifeStory } from 
 import { trackLifeAction } from '@/lib/tracking/life-client'
 import { useLocale } from '@/lib/i18n'
 import styles from './life-page.module.css'
+import { PixelGracie } from '@/components/motion/pixel-gracie'
 
 const words = {
   en: {
@@ -106,7 +107,38 @@ function SlicedMedia({ story }: { story: LifeStory }) {
   )
 }
 
-function StoryRow({ story, index, locale }: { story: LifeStory; index: number; locale: 'en' | 'vi' }) {
+/** Gracie walks down the timeline rail with the reader and names the story she has reached. */
+function LifeGuide({ active, locale }: { active: number; locale: 'en' | 'vi' }) {
+  const track = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let last = window.scrollY
+    let timer: number | undefined
+    const onScroll = () => {
+      const node = track.current
+      if (!node) return
+      const y = window.scrollY
+      if (Math.abs(y - last) < 2) return
+      node.dataset.moving = y > last ? 'down' : 'up'
+      last = y
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => { delete node.dataset.moving }, 220)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); window.clearTimeout(timer) }
+  }, [])
+  const story = lifeStories[active]
+  return (
+    <div ref={track} className={styles.guideTrack} aria-hidden="true">
+      <div className={styles.guide}>
+        <span className={styles.guideWalk}><PixelGracie strip="walk" /></span>
+        <span className={styles.guideRest}><PixelGracie strip="idle" /></span>
+        {story && <span className={styles.guideBubble} key={story.id}><b>{String(active + 1).padStart(2, '0')}</b> {story.title[locale]}</span>}
+      </div>
+    </div>
+  )
+}
+
+function StoryRow({ story, index, locale, active, onReach }: { story: LifeStory; index: number; locale: 'en' | 'vi'; active: boolean; onReach: (index: number) => void }) {
   const copy = words[locale]
   const rowRef = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -119,10 +151,13 @@ function StoryRow({ story, index, locale }: { story: LifeStory; index: number; l
       }
     }, { threshold: 0.35 })
     observer.observe(node)
-    return () => observer.disconnect()
-  }, [story.id])
+    // A thin band across the middle of the screen decides which story Gracie is standing at.
+    const reach = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) onReach(index) }, { rootMargin: '-45% 0px -50% 0px' })
+    reach.observe(node)
+    return () => { observer.disconnect(); reach.disconnect() }
+  }, [story.id, index, onReach])
   return (
-    <article ref={rowRef} className={styles.storyRow} data-life-entry id={story.id}>
+    <article ref={rowRef} className={styles.storyRow} data-life-entry data-active={active || undefined} id={story.id}>
       <div className={styles.railCell}>
         <span className={styles.railNumber}>{String(index + 1).padStart(2, '0')}</span>
         <span className={styles.railDot} aria-hidden="true" />
@@ -132,18 +167,18 @@ function StoryRow({ story, index, locale }: { story: LifeStory; index: number; l
           <time dateTime={story.date}>{story.displayDate}</time>
           <span>{story.source}</span>
         </div>
-        <h3>{story.title[locale]}</h3>
-        <p>{story.summary[locale]}</p>
+        <h3 data-unfold>{story.title[locale]}</h3>
+        <p data-unfold>{story.summary[locale]}</p>
         {story.kind === 'photo' || story.kind === 'video' ? (
           <SlicedMedia story={story} />
         ) : (
-          <a className={styles.videoFrame} href={story.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${copy.watch}: ${story.title[locale]}`}>
+          <a data-unfold="frame" className={styles.videoFrame} href={story.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${copy.watch}: ${story.title[locale]}`}>
             <span className={styles.videoOrnament} aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
             <span className={styles.videoPlay} aria-hidden="true">▶</span>
             <span className={styles.videoLabel}>{copy.video} <span>↗</span></span>
           </a>
         )}
-        {story.attachments?.map(item => <figure className={styles.attachment} key={item.image}>
+        {story.attachments?.map(item => <figure data-unfold="frame" className={styles.attachment} key={item.image}>
           <Image src={item.image} alt={item.alt} width={800} height={566} sizes="(max-width: 780px) 85vw, 520px" />
         </figure>)}
         <div className={styles.storyFooter}>
@@ -162,7 +197,7 @@ function StoryRow({ story, index, locale }: { story: LifeStory; index: number; l
 function HighlightCard({ item, locale }: { item: LifeHighlight; locale: 'en' | 'vi' }) {
   return (
     <article className={styles.highlightCard} style={{maxWidth: item.width ? Math.min(300, item.width / 2) : undefined}} data-highlight id={item.id}>
-      <div className={styles.highlightMedia} style={item.width && item.height ? {aspectRatio: `${item.width} / ${item.height}`} : undefined}>
+      <div data-unfold="frame" className={styles.highlightMedia} style={item.width && item.height ? {aspectRatio: `${item.width} / ${item.height}`} : undefined}>
         {item.video ? <SavedVideo src={item.video} poster={item.poster} label={`${item.title[locale]} — ${item.source}`} targetId={item.id} /> : <a href={item.poster} target="_blank" rel="noopener noreferrer" aria-label={item.title[locale]}><Image src={item.poster} alt={item.title[locale]} width={item.width || 480} height={item.height || 852} sizes="(max-width: 768px) 240px, 300px" /></a>}
       </div>
       <div className={styles.highlightInfo}>
@@ -177,6 +212,7 @@ function HighlightCard({ item, locale }: { item: LifeHighlight; locale: 'en' | '
 export function LifePage() {
   const { locale } = useLocale()
   const copy = words[locale]
+  const [active, setActive] = useState(0)
 
   return (
     <div className={styles.lifePage}>
@@ -207,7 +243,8 @@ export function LifePage() {
           <p>{copy.indexBody}</p>
         </div>
         <div className={styles.timeline}>
-          {lifeStories.map((story, index) => <StoryRow story={story} index={index} locale={locale} key={story.id} />)}
+          <LifeGuide active={active} locale={locale} />
+          {lifeStories.map((story, index) => <StoryRow story={story} index={index} locale={locale} active={index === active} onReach={setActive} key={story.id} />)}
         </div>
       </section>
 
@@ -232,7 +269,7 @@ export function LifePage() {
         <div className="mx-auto max-w-6xl space-y-14 px-6">
           {facebookHighlightCollections.map(collection=><article key={collection.id} className="border-t border-[rgb(var(--border))] pt-5" data-fb-collection={collection.id}>
             <h3 className="mb-5 text-xl font-medium">{collection.title} <span className="text-xs text-[rgb(var(--text-muted))]">/ {collection.items.length}</span></h3>
-            <ol className={styles.collectionGrid}>{collection.items.map((item,index)=><li key={item.id} data-fb-highlight={item.id} id={item.id}>
+            <ol className={styles.collectionGrid}>{collection.items.map((item,index)=><li key={item.id} data-fb-highlight={item.id} id={item.id} data-unfold={item.image ? undefined : ''}>
               {item.image ? <HighlightCard locale={locale} item={{id:`media-${item.id}`,date:item.date || '',source:'Facebook',sourceUrl:collection.sourceUrl,title:item.title,poster:item.image,video:item.video,width:item.width,height:item.height,audio:item.audio,collection:item.savedFrom === 'Instagram' ? `${collection.title} · IG archive` : collection.title}} /> : <p className="text-sm"><span className="mr-2 text-xs tabular-nums text-[rgb(var(--text-muted))]">{String(index+1).padStart(2,'0')}</span>{item.title[locale]}</p>}
               {item.archiveStatus === 'needs-original' && <small className="text-[rgb(var(--text-muted))]">{locale === 'vi' ? 'Video sẽ được bổ sung' : 'Video coming to the archive'}</small>}
             </li>)}</ol>
@@ -247,14 +284,14 @@ export function LifePage() {
           <p>{locale === 'vi' ? 'Những ảnh đại diện đã lưu, ngay cả khi ảnh trên mạng xã hội thay đổi.' : 'Profile photos kept here, even when the social avatar changes.'}</p>
         </div>
         <div className="mx-auto grid max-w-2xl grid-cols-2 gap-6 px-6">
-          {[{image:'/images/profile/telegram-leduyai-2026.jpg',source:'Telegram @leduyAI',size:320},{image:'/images/life/linkedin-portrait.jpeg',source:'LinkedIn',size:400}].map(item=><figure key={item.source} className="text-center">
+          {[{image:'/images/profile/telegram-leduyai-2026.jpg',source:'Telegram @leduyAI',size:320},{image:'/images/life/linkedin-portrait.jpeg',source:'LinkedIn',size:400}].map(item=><figure key={item.source} className="text-center" data-unfold="frame">
             <Image src={item.image} width={item.size} height={item.size} sizes="(max-width: 600px) 40vw, 256px" alt={`${locale === 'vi' ? 'Duy' : 'Michael Le'} — ${item.source}`} className="mx-auto aspect-square w-full max-w-40 rounded-2xl object-cover" />
             <figcaption className="mt-3 text-xs text-[rgb(var(--text-muted))]">{item.source}</figcaption>
           </figure>)}
         </div>
       </section>
 
-      <section className={styles.outro}>
+      <section className={styles.outro} data-unfold>
         <div>
           <Image className={styles.outroPortrait} src="/images/life/linkedin-portrait.jpeg" width={64} height={64} alt="Duy at a lakeside" />
           <p className={styles.eyebrow}>KEEP IN TOUCH</p>

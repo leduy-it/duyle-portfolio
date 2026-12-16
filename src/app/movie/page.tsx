@@ -17,7 +17,7 @@ const PhotoGallery = dynamic(
 
 export default function PhotographyPage() {
   return (
-    <main className="min-h-screen bg-[rgb(var(--background))]">
+    <main className="min-h-screen">
       <PhotographyHero />
       <PhotoGallery films={filmsData} />
     </main>

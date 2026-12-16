@@ -16,7 +16,7 @@ export default function BlogPage() {
   )
 
   return (
-    <main className="min-h-screen bg-[rgb(var(--background))]">
+    <main className="min-h-screen">
       <BlogHero />
       <div className="mx-auto max-w-[1440px] px-6 py-12 sm:px-8 md:py-16 lg:px-12">
         <BlogListStagger posts={posts} />

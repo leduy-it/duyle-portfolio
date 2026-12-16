@@ -1,0 +1,91 @@
+/* Site-wide motion: pixel Gracie, boot splash, route bar, living background, scroll unfold.
+   Transform, opacity and clip-path only. Every loop stops under prefers-reduced-motion. */
+
+/* ---------- Pixel Gracie strip ---------- */
+.pixel-gracie {
+  display: inline-block;
+  flex-shrink: 0;
+  aspect-ratio: 96 / 104;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  image-rendering: auto;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3));
+  animation-name: pixel-gracie-strip;
+  animation-iteration-count: infinite;
+}
+@keyframes pixel-gracie-strip { from { background-position-x: 0; } to { background-position-x: var(--strip-end); } }
+
+/* ---------- Boot splash (full load / reload) ---------- */
+.gracie-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--background));
+  pointer-events: none;
+  animation: gracie-boot-out 320ms ease-in 650ms forwards;
+}
+.gracie-boot-card { display: grid; justify-items: center; gap: 10px; font-size: 12px; letter-spacing: .12em; color: rgb(var(--text-secondary, 180 190 200)); }
+.gracie-boot-runner { display: block; transform: translateX(-56px); animation: gracie-boot-run 900ms cubic-bezier(.3,.7,.4,1) forwards; }
+.gracie-boot-track { position: relative; width: 150px; height: 2px; background: rgb(var(--accent) / .16); overflow: hidden; }
+.gracie-boot-track i { position: absolute; inset: 0; background: rgb(var(--accent)); transform-origin: left; transform: scaleX(0); animation: gracie-boot-fill 820ms cubic-bezier(.3,.7,.4,1) forwards; }
+.gracie-boot-label b { color: rgb(var(--accent)); animation: gracie-blink 800ms steps(2, start) infinite; }
+@keyframes gracie-boot-run { to { transform: translateX(56px); } }
+@keyframes gracie-boot-fill { to { transform: scaleX(1); } }
+@keyframes gracie-boot-out { to { opacity: 0; visibility: hidden; } }
+@keyframes gracie-blink { to { visibility: hidden; } }
+
+/* ---------- Route bar (in-site navigation) ---------- */
+.gracie-route-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 85; height: 2px; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.gracie-route-fill {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(var(--accent) / .2), rgb(var(--accent)));
+  box-shadow: 0 0 10px rgb(var(--accent) / .6);
+  transform: translateX(-100%);
+}
+.gracie-route-runner { position: absolute; right: -14px; top: 1px; }
+.gracie-route-bar[data-state='loading'] { opacity: 1; transition: none; }
+.gracie-route-bar[data-state='loading'] .gracie-route-fill { animation: gracie-route-grow 2.4s cubic-bezier(.1,.7,.2,1) forwards; }
+.gracie-route-bar[data-state='done'] { opacity: 0; transition: opacity .3s ease .18s; }
+.gracie-route-bar[data-state='done'] .gracie-route-fill { transform: translateX(0); transition: transform .2s ease-out; }
+@keyframes gracie-route-grow { from { transform: translateX(-100%); } to { transform: translateX(-14%); } }
+
+/* ---------- Living background ---------- */
+.living-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.living-bg-layer { position: absolute; top: 0; left: 0; width: 2px; height: 2px; border-radius: 0; will-change: transform; }
+.living-bg-far { animation: living-drift 160s linear infinite; }
+.living-bg-near { width: 3px; height: 3px; animation: living-drift 90s linear infinite; }
+.living-bg-twinkle { width: 2px; height: 2px; animation: living-drift 120s linear infinite, living-twinkle 5.5s ease-in-out infinite alternate; }
+.living-bg-glow {
+  position: absolute; left: -20vw; top: -20vh; width: 70vw; height: 70vh; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--accent) / .07), transparent);
+  animation: living-glow 46s ease-in-out infinite alternate;
+}
+@keyframes living-drift { to { transform: translateY(-100vh); } }
+@keyframes living-twinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes living-glow { to { transform: translate(60vw, 55vh) scale(1.15); } }
+:root:not(.dark) .living-bg-layer { opacity: .55; }
+
+/* ---------- Scroll unfold ---------- */
+[data-unfold-state='pending'] { opacity: 0; transform: translateY(18px); }
+/* A closed frame keeps a thin slit open: IntersectionObserver clips the target by its own clip-path,
+   so a fully closed frame (zero area) would never be reported as visible. */
+[data-unfold='frame'][data-unfold-state='pending'] { opacity: 1; transform: none; clip-path: inset(47% 0 47% 0); }
+[data-unfold='frame'][data-unfold-state='pending'] img { transform: scale(1.08); }
+[data-unfold-state='shown'] {
+  opacity: 1; transform: none;
+  transition: opacity .6s cubic-bezier(.16,1,.3,1) var(--unfold-delay, 0ms), transform .7s cubic-bezier(.16,1,.3,1) var(--unfold-delay, 0ms);
+}
+[data-unfold='frame'][data-unfold-state='shown'] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .85s cubic-bezier(.65,0,.2,1) var(--unfold-delay, 0ms);
+}
+[data-unfold='frame'] img { transition: transform 1.1s cubic-bezier(.16,1,.3,1) var(--unfold-delay, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gracie-boot, .gracie-route-bar { display: none; }
+  .pixel-gracie, .gracie-boot-runner, .living-bg-layer, .living-bg-glow { animation: none !important; }
+  [data-unfold-state] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+}

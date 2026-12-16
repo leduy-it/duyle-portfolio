@@ -162,3 +162,35 @@
 .videoStart:focus-visible { outline: 2px solid var(--life-orange); outline-offset: 4px; }
 .videoError { position: absolute; inset: auto 8px 52px; padding: 8px; border-radius: 6px; background: #0b1015e0; color: white; font-size: 11px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .videoStart { transition: none; } }
+
+/* Gracie, the guide: rides the timeline rail with the reader. Sticky inside a track that spans the rail. */
+.guideTrack { position: absolute; top: 0; bottom: 150px; left: 70px; width: 54px; z-index: 2; pointer-events: none; }
+.guide { position: sticky; top: 44vh; display: grid; justify-items: center; }
+.guide :global(.pixel-gracie) { width: 54px; }
+.guideWalk { display: none; }
+.guideTrack[data-moving] .guideWalk { display: block; }
+.guideTrack[data-moving] .guideRest { display: none; }
+.guideTrack[data-moving='up'] .guideWalk { transform: scaleX(-1); }
+.guideBubble {
+  position: absolute; top: calc(100% + 6px); left: -40px; width: 124px;
+  padding: 6px 8px; border: 1px solid #ffae6d55; border-radius: 6px; background: #12191bdd;
+  color: var(--life-ink, #e6ddd3); font-size: 10px; line-height: 1.4; text-align: left;
+  animation: guide-bubble .35s cubic-bezier(.16,1,.3,1);
+}
+.guideBubble b { color: var(--life-orange); margin-right: 4px; }
+@keyframes guide-bubble { from { opacity: 0; transform: translateY(-4px); } }
+.railDot { transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
+.storyRow[data-active] .railDot { transform: scale(1.5); box-shadow: 0 0 0 7px #ffae6d2e, 0 0 14px #ffae6d88; }
+.storyRow[data-active] .railNumber { color: var(--life-orange); }
+
+@media (max-width: 780px) {
+  .guideTrack { left: -9px; width: 30px; }
+  .guide { top: 50vh; }
+  .guide :global(.pixel-gracie) { width: 30px; }
+  .guideBubble { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guideTrack[data-moving] .guideWalk { display: none; }
+  .guideTrack[data-moving] .guideRest { display: block; }
+  .guideBubble, .railDot { animation: none; transition: none; }
+}

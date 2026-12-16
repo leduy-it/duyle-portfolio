@@ -62,7 +62,7 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
           whileHover={prefersReducedMotion ? undefined : 'hover'}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
         >
-          <Link href={href} aria-label={title}
+          <Link href={href} aria-label={title} data-unfold="frame"
             className="relative block aspect-[2/3] overflow-hidden border-b border-[rgb(var(--border))] bg-[rgb(var(--surface-page))]"
             style={{ viewTransitionName: `cinema-${film.slug}` }}
           >
