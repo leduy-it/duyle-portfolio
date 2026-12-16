@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import catalog from '@/data/pets/atlas-catalog.json'
 import './atlas-pet.css'
 
 export const LANES = [
@@ -25,6 +26,8 @@ const durations = [
   [120, 120, 120, 120, 120, 220],
   [150, 150, 150, 150, 150, 280],
 ]
+const pixelPets = new Set(catalog.filter((pet) => 'pixelArt' in pet && pet.pixelArt).map(({ id }) => id))
+
 export function AtlasPet({
   pet = 'bunny',
   file = 'spritesheet.webp',
@@ -44,7 +47,7 @@ export function AtlasPet({
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    let frame = Math.floor(Math.random() * 6),
+    let frame = 0,
       timer = 0,
       hover = false,
       direction: number | null = null,
@@ -65,7 +68,7 @@ export function AtlasPet({
         !hover &&
         lane === 'idle' &&
         direction !== null &&
-        Date.now() < lookUntil
+        performance.now() < lookUntil
       ) {
         paint(9 + Math.floor(direction / 8), direction % 8)
       } else paint(row, still ? 0 : frame % durations[row].length)
@@ -91,9 +94,13 @@ export function AtlasPet({
       const r = el.getBoundingClientRect(),
         dx = e.clientX - r.x - r.width / 2,
         dy = e.clientY - r.y - r.height / 2
+      if (Math.hypot(dx, dy) < Math.min(r.width, r.height) * 0.14) {
+        direction = null
+        return
+      }
       direction =
         Math.round(((Math.atan2(dx, -dy) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16
-      lookUntil = Date.now() + 650
+      lookUntil = performance.now() + 650
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -124,6 +131,7 @@ export function AtlasPet({
       className={`atlas-pet ${className}`}
       data-pet={pet}
       data-lane={lane}
+      data-pixel={pixelPets.has(pet) || undefined}
     />
   )
 }

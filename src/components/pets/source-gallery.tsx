@@ -45,6 +45,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
   const [transition, setTransition] = useState(0)
   const pet = catalog.find((p) => p.id === selected)!
   const form = pet.stages[stage] || pet.stages[0]
+  const story = vi && 'descriptionVi' in pet ? pet.descriptionVi : pet.description
   const evolve = (next: number) => {
     setStage(next)
     setTransition((v) => v + 1)
@@ -63,7 +64,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
           <h2>{vi ? 'Nhỏ hôm nay. Huyền thoại ngày mai.' : 'Small today. Legendary tomorrow.'}</h2>
         </div>
         <span className="studio-counter">
-          21 <small>SPECIMENS</small>
+          {catalog.length} <small>{vi ? 'PET' : 'SPECIMENS'}</small>
         </span>
       </div>
       <button className="inko-recommend" onClick={() => choose('inko')}>
@@ -111,6 +112,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
             {form.name}
             <span>✳</span>
           </h3>
+          <p>{story}</p>
           <p>
             {vi
               ? 'Xem trước mọi chuyển động và hình thái có sẵn. Không mất xu, không thay đổi tiến trình của bạn.'
@@ -140,8 +142,8 @@ export function SourceGallery({ vi }: { vi: boolean }) {
           ) : (
             <p className="studio-unbuilt">
               {vi
-                ? 'Repo hiện có một form cho pet này. Chọn Volt, Grove hoặc Sprocket để xem tiến hóa.'
-                : 'One form ships for this pet. Try Volt, Grove or Sprocket for evolution.'}
+                ? 'Pet này có một hình thái. Chọn một nhánh bên dưới để xem tiến hóa.'
+                : 'This pet has one form. Choose an evolution line below to explore other forms.'}
             </p>
           )}
           {guided && <p id="companion-guide" className="companion-guide" role="status">
