@@ -4,7 +4,7 @@ import { facebookHighlightCollections } from '@/data/facebook-highlights'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { lifeHighlights, lifeStories, type LifeHighlight, type LifeStory } from '@/data/life-stories'
 import { trackLifeAction } from '@/lib/tracking/life-client'
 import { useLocale } from '@/lib/i18n'
@@ -107,7 +107,18 @@ function SlicedMedia({ story }: { story: LifeStory }) {
   )
 }
 
-/** Gracie walks down the timeline rail with the reader and names the story she has reached. */
+/** Stories grouped into chapters by year, newest first, keeping their original order and index. */
+const chapters = lifeStories.reduce<{ year: string; stories: { story: LifeStory; index: number }[] }[]>((out, story, index) => {
+  const year = story.date.slice(0, 4)
+  const last = out[out.length - 1]
+  if (last?.year === year) last.stories.push({ story, index })
+  else out.push({ year, stories: [{ story, index }] })
+  return out
+}, [])
+const pad = (n: number) => String(n).padStart(2, '0')
+
+/** Gracie walks down the timeline rail with the reader: she walks while you scroll, rests when you stop,
+ *  and carries a small compass (story number, total, year). DOM attributes only while scrolling. */
 function LifeGuide({ active, locale }: { active: number; locale: 'en' | 'vi' }) {
   const track = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -132,8 +143,52 @@ function LifeGuide({ active, locale }: { active: number; locale: 'en' | 'vi' }) 
       <div className={styles.guide}>
         <span className={styles.guideWalk}><PixelGracie strip="walk" /></span>
         <span className={styles.guideRest}><PixelGracie strip="idle" /></span>
-        {story && <span className={styles.guideBubble} key={story.id}><b>{String(active + 1).padStart(2, '0')}</b> {story.title[locale]}</span>}
+        {story && <span className={styles.guideCompass} key={story.id}>
+          <span><b>{pad(active + 1)}</b><i>/{pad(lifeStories.length)}</i></span>
+          <small>{story.date.slice(0, 4)}</small>
+        </span>}
       </div>
+      {story && <span className={styles.guideChip} key={`chip-${story.id}`}>
+        <b>{pad(active + 1)}/{pad(lifeStories.length)}</b> {story.date.slice(0, 4)} · {story.title[locale]}
+      </span>}
+    </div>
+  )
+}
+
+/** The timeline owns the active story, so moving between stories never re-renders the rest of the page. */
+function LifeTimeline({ locale }: { locale: 'en' | 'vi' }) {
+  const [active, setActive] = useState(0)
+  const root = useRef<HTMLDivElement>(null)
+  // The rail fills down to the story Gracie has reached.
+  useEffect(() => {
+    const node = root.current
+    const row = node?.querySelectorAll<HTMLElement>('[data-life-entry]')[active]
+    if (node && row) node.style.setProperty('--rail-fill', `${row.offsetTop + 13}px`)
+  }, [active])
+  // While Gracie guides the story, the floating companion steps aside.
+  useEffect(() => {
+    const node = root.current
+    if (!node) return
+    const io = new IntersectionObserver(([entry]) => document.documentElement.toggleAttribute('data-gracie-guiding', entry.isIntersecting), { rootMargin: '-35% 0px -35% 0px' })
+    io.observe(node)
+    return () => { io.disconnect(); document.documentElement.removeAttribute('data-gracie-guiding') }
+  }, [])
+  const moments = (n: number) => locale === 'vi' ? `${n} khoảnh khắc` : `${n} ${n === 1 ? 'moment' : 'moments'}`
+  return (
+    <div ref={root} className={styles.timeline}>
+      <LifeGuide active={active} locale={locale} />
+      {chapters.map((chapter) => (
+        <Fragment key={chapter.year}>
+          <div className={styles.chapter} data-chapter={chapter.year}>
+            <div className={styles.railCell}><span className={styles.chapterNode} aria-hidden="true" /></div>
+            <div className={styles.chapterLabel}>
+              <span data-unfold>{chapter.year}</span>
+              <small data-unfold>{moments(chapter.stories.length)}</small>
+            </div>
+          </div>
+          {chapter.stories.map(({ story, index }) => <StoryRow story={story} index={index} locale={locale} active={index === active} onReach={setActive} key={story.id} />)}
+        </Fragment>
+      ))}
     </div>
   )
 }
@@ -163,7 +218,7 @@ function StoryRow({ story, index, locale, active, onReach }: { story: LifeStory;
         <span className={styles.railDot} aria-hidden="true" />
       </div>
       <div className={styles.storyContent}>
-        <div className={styles.storyMeta}>
+        <div className={styles.storyMeta} data-unfold>
           <time dateTime={story.date}>{story.displayDate}</time>
           <span>{story.source}</span>
         </div>
@@ -212,7 +267,6 @@ function HighlightCard({ item, locale }: { item: LifeHighlight; locale: 'en' | '
 export function LifePage() {
   const { locale } = useLocale()
   const copy = words[locale]
-  const [active, setActive] = useState(0)
 
   return (
     <div className={styles.lifePage}>
@@ -227,7 +281,7 @@ export function LifePage() {
           <h1 id="life-title">{copy.title}</h1>
           <p className={styles.heroIntro}>{copy.intro}</p>
           <nav className={styles.archiveNav} aria-label={locale === 'vi' ? 'Mở nhanh kho lưu trữ' : 'Archive shortcuts'}>
-            <a href="#timeline">{copy.start}</a>
+            <a href="#timeline" className={styles.startLink}><PixelGracie strip="wave" size={26} /> {copy.start}</a>
             <a href="#highlights">{locale === 'vi' ? 'Highlight đã lưu' : 'Saved highlights'} ↓</a>
             <a href="#facebook-collections">Facebook · 3 {locale === 'vi' ? 'bộ' : 'collections'}</a>
             <a href="#fb-laptop-2023">2023 · {locale === 'vi' ? 'Bên laptop' : 'At the laptop'}</a>
@@ -242,10 +296,7 @@ export function LifePage() {
           <h2 id="timeline-title">{copy.indexTitle}</h2>
           <p>{copy.indexBody}</p>
         </div>
-        <div className={styles.timeline}>
-          <LifeGuide active={active} locale={locale} />
-          {lifeStories.map((story, index) => <StoryRow story={story} index={index} locale={locale} active={index === active} onReach={setActive} key={story.id} />)}
-        </div>
+        <LifeTimeline locale={locale} />
       </section>
 
       <section id="highlights" className={styles.highlightsSection} aria-labelledby="highlights-title">

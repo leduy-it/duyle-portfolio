@@ -61,7 +61,7 @@ export function GracieRouteBar() {
   return (
     <div ref={bar} className="gracie-route-bar" data-state="idle" aria-hidden="true">
       <div className="gracie-route-fill">
-        <PixelGracie strip="walk" size={26} className="gracie-route-runner" />
+        <PixelGracie strip="walk" size={30} className="gracie-route-runner" />
       </div>
     </div>
   )
