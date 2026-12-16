@@ -41,7 +41,7 @@ export function ExperienceGallery({ heading, items, locale }: ExperienceGalleryP
     const isLoaded = loaded[imageKey] || shouldReduceMotion
 
     return (
-      <figure key={imageKey} className={isSingle ? 'w-full' : 'min-w-0'}>
+      <figure key={imageKey} className={isSingle ? 'w-full' : 'min-w-0'} data-unfold="frame">
         <div
           className={[
             'group relative w-full overflow-hidden border border-[color:var(--color-border-muted)] bg-black',
