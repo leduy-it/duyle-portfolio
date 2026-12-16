@@ -8,6 +8,7 @@ import { trackAction } from '@/lib/tracking/action-client'
 import { chatTrackingPayload, trackingHeaders } from '@/lib/tracking/chat-client'
 import { createPortal } from 'react-dom'
 import { ChatReplyText, ChatReplyCards } from '@/components/chat/rich-message'
+import { ChatGracie } from '@/components/chat/chat-gracie'
 import { readChatSession, saveChatSession } from '@/lib/chat/session'
 import './terminal-window.css'
 import { useEffect, useRef, useState } from 'react'
@@ -237,13 +238,16 @@ export function TerminalChat() {
     }
   }, [windowState, hydrated])
 
-  // Auto-scroll on new content
+  const lastMessage = messages[messages.length - 1]
+  const replyPhase: 'idle' | 'thinking' | 'streaming' = !busy || !lastMessage?.streaming ? 'idle' : lastMessage.text ? 'streaming' : 'thinking'
+
+  // Auto-scroll on new content; jump (not smooth) while tokens stream so scrolling never queues up.
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: prefersReducedMotion || replyPhase === 'streaming' ? 'auto' : 'smooth',
       block: 'end',
     })
-  }, [messages, prefersReducedMotion])
+  }, [messages, prefersReducedMotion, replyPhase])
 
   // Listen for "send-this" events from suggestion pills (and other emitters).
   useEffect(() => {
@@ -375,19 +379,31 @@ export function TerminalChat() {
         throw await chatResponseError(res)
       }
 
-      const acc = await consumeChatStream(res.body, (text) => {
-        if (generation !== chatGeneration.current) return
+      // Paint at most once per frame: tokens can arrive faster than the screen refreshes.
+      let pendingText: string | null = null
+      let frame = 0
+      const paint = () => {
+        frame = 0
+        const text = pendingText
+        pendingText = null
+        if (text === null || generation !== chatGeneration.current) return
         setMessages((prev) => {
           const next = [...prev]
           const last = next[next.length - 1]
           if (last?.streaming) next[next.length - 1] = { ...last, text }
           return next
         })
+      }
+      const acc = await consumeChatStream(res.body, (text) => {
+        if (generation !== chatGeneration.current) return
+        pendingText = text
+        if (!frame) frame = requestAnimationFrame(paint)
       }, (sources) => {
         if (generation !== chatGeneration.current) return
         setMessages(prev => prev.map((message,index) => index === prev.length - 1 ? {...message,sources} : message))
       })
 
+      if (frame) cancelAnimationFrame(frame)
       if (generation !== chatGeneration.current) return
       setMessages((prev) => {
         const next = [...prev]
@@ -704,9 +720,10 @@ export function TerminalChat() {
             </span>
             <span className="ml-auto flex items-center gap-1.5 text-[10px] font-mono text-[rgb(var(--text-muted))]">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${busy ? 'bg-[rgb(234,179,8)] animate-pulse' : 'bg-[rgb(34,197,94)]'}`}
+                className="chat-status-dot h-1.5 w-1.5 rounded-full bg-[rgb(34,197,94)]"
+                data-phase={busy ? (replyPhase === 'streaming' ? 'streaming' : 'thinking') : 'idle'}
               />
-              {busy ? t('chat.statusBusy') : t('chat.statusIdle')}
+              <span aria-live="polite">{!busy ? t('chat.statusIdle') : replyPhase === 'streaming' ? t('chat.statusStreaming') : t('chat.statusBusy')}</span>
             </span>
             <button type="button" onClick={resetPosition} className="terminal-restore" aria-label={locale === 'vi' ? 'Về kích thước ban đầu' : 'Reset window size'} title={locale === 'vi' ? 'Thu gọn về ban đầu' : 'Restore compact window'}>↙</button>
           </div>
@@ -722,7 +739,8 @@ export function TerminalChat() {
                 transition={viewTransition}
               >
                 <div
-                  className={`flex flex-col gap-3 overflow-y-auto px-4 py-4 font-mono text-sm terminal-log min-h-0 flex-1`}
+                  className={`flex flex-col gap-3 overflow-y-auto px-4 py-4 font-mono text-sm terminal-log min-h-0 flex-1${reducedMotion ? ' chat-activity-still' : ''}`}
+                  aria-busy={busy}
                 >
                   <AnimatePresence initial={!reducedMotion}>
                     {messages.map((msg, i) => {
@@ -752,7 +770,16 @@ export function TerminalChat() {
                               <span className="mr-2 text-[rgb(var(--text-muted))]">
                                 [{msg.time}]
                               </span>
-                              {isStatus ? (
+                              {msg.streaming && !msg.text ? (
+                                <span className="chat-thinking" role="status">
+                                  <span>
+                                    <span className="chat-thinking-label">{t('chat.thinkingLabel')}</span>{' '}
+                                    <span className="text-[rgb(var(--text-secondary))]">{t('chat.thinkingText')}</span>
+                                    <span className="chat-ellipsis text-[rgb(var(--text-secondary))]" />
+                                  </span>
+                                  <ChatGracie mode="thinking" still={reducedMotion} />
+                                </span>
+                              ) : isStatus ? (
                                 <>
                                   <span className="font-semibold text-[rgb(var(--accent))]">
                                     STATUS:
@@ -761,9 +788,12 @@ export function TerminalChat() {
                                 </>
                               ) : (
                                 <>
-                                  <ChatReplyText text={msg.text} sources={msg.sources} onNavigate={persistChat} />
+                                  <ChatReplyText text={msg.text} sources={msg.sources} onNavigate={persistChat} trailing={msg.streaming ? <span className="chat-cursor" aria-hidden="true" /> : null} />
                                   {msg.streaming && (
-                                    <span className="ml-1 inline-block h-3 w-1.5 animate-pulse align-middle bg-[rgb(var(--accent))]" />
+                                    <span className="chat-trace" aria-hidden="true">
+                                      <ChatGracie mode="writing" still={reducedMotion} />
+                                      <b>{t('chat.streamingTrace')}</b>
+                                    </span>
                                   )}
                                 </>
                               )}

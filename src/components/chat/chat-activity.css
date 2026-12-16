@@ -1,0 +1,52 @@
+/* Terminal chat activity: thinking line, streaming cursor, pixel Gracie. CSS only, no JS timers. */
+.chat-gracie {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 40px;
+  aspect-ratio: 96 / 104;
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-position: 0 0;
+  image-rendering: pixelated;
+  vertical-align: middle;
+  animation: chat-gracie-strip 900ms steps(4) infinite;
+}
+.chat-gracie[data-mode='thinking'] { background-image: url('/pets/hatch-pet-plus/bunny/chat/thinking.webp'); animation-duration: 1400ms; }
+.chat-gracie[data-mode='writing'] { background-image: url('/pets/hatch-pet-plus/bunny/chat/writing.webp'); width: 32px; animation-duration: 560ms; }
+@keyframes chat-gracie-strip { to { background-position: 133.333% 0; } }
+
+.chat-thinking { display: inline-flex; align-items: center; gap: 10px; }
+.chat-thinking-label { font-weight: 600; letter-spacing: .02em; color: rgb(234 179 8); }
+.chat-ellipsis::after { content: '...'; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; animation: chat-ellipsis 1.2s steps(4) infinite; }
+@keyframes chat-ellipsis { to { width: 1.85em; } }
+
+.chat-cursor {
+  display: inline-block;
+  width: .55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: rgb(var(--accent));
+  box-shadow: 0 0 8px rgb(var(--accent) / .55);
+  animation: chat-cursor-blink 1s steps(2, start) infinite;
+}
+@keyframes chat-cursor-blink { to { visibility: hidden; } }
+
+.chat-trace { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-muted)); }
+.chat-trace b { color: rgb(var(--accent)); font-weight: 600; }
+
+.chat-status-dot { transition: background-color .25s ease, box-shadow .25s ease; }
+.chat-status-dot[data-phase='thinking'] { background: rgb(234 179 8); animation: chat-dot-glow 1.4s ease-in-out infinite; --glow: 234 179 8; }
+.chat-status-dot[data-phase='streaming'] { background: rgb(var(--accent)); animation: chat-dot-glow .9s ease-in-out infinite; --glow: var(--accent); }
+@keyframes chat-dot-glow { 50% { box-shadow: 0 0 0 3px rgb(var(--glow) / .18), 0 0 10px rgb(var(--glow) / .7); } }
+
+/* Static fallbacks: the site toggle (data-still) and the OS setting both stop every loop here. */
+.chat-gracie[data-still='true'],
+.chat-activity-still .chat-cursor,
+.chat-activity-still .chat-ellipsis::after,
+.chat-activity-still .chat-status-dot { animation: none !important; }
+.chat-activity-still .chat-ellipsis::after { width: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .chat-gracie, .chat-cursor, .chat-ellipsis::after, .chat-status-dot { animation: none !important; }
+  .chat-ellipsis::after { width: auto; }
+}

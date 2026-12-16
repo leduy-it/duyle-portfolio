@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cardsFromReply, safeChatHref, type ChatCard } from '@/lib/chat/catalog'
 import './rich-message.css'
 
-export function ChatReplyText({ text, sources, onNavigate }: { text: string; sources?: ChatSource[]; onNavigate?: (newTab?: boolean) => void }) {
+export function ChatReplyText({ text, sources, onNavigate, trailing }: { text: string; sources?: ChatSource[]; onNavigate?: (newTab?: boolean) => void; trailing?: ReactNode }) {
   const verified = validChatSources(sources)
   const clean = text.replace(/\[\[(?:card:)?[a-z0-9-]+\]\]/gi, '').replace(/\[\[[^\]]*$/, '')
   const pieces: ReactNode[] = []
@@ -21,7 +21,7 @@ export function ChatReplyText({ text, sources, onNavigate }: { text: string; sou
     cursor = match.index! + match[0].length
   }
   pieces.push(clean.slice(cursor))
-  return <>{pieces}{verified.length > 0 && <span className="mt-3 block space-y-1 border-t border-[rgb(var(--border))] pt-2 text-xs" data-web-sources>{verified.map((source,index) => <a key={source.url} className="chat-inline-link block" href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title} ↗</a>)}</span>}</>
+  return <>{pieces}{trailing}{verified.length > 0 && <span className="mt-3 block space-y-1 border-t border-[rgb(var(--border))] pt-2 text-xs" data-web-sources>{verified.map((source,index) => <a key={source.url} className="chat-inline-link block" href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title} ↗</a>)}</span>}</>
 }
 
 export function ChatReplyCards({ text, question, vi, onNavigate, streaming = false }: {
