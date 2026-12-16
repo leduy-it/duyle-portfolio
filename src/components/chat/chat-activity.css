@@ -17,8 +17,8 @@
 
 .chat-thinking { display: inline-flex; align-items: center; gap: 10px; }
 .chat-thinking-label { font-weight: 600; letter-spacing: .02em; color: rgb(234 179 8); }
-.chat-ellipsis::after { content: '...'; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; animation: chat-ellipsis 1.2s steps(4) infinite; }
-@keyframes chat-ellipsis { to { width: 1.85em; } }
+.chat-ellipsis::after { content: '...'; clip-path: inset(0 100% 0 0); animation: chat-ellipsis 1.2s steps(4, jump-none) infinite; }
+@keyframes chat-ellipsis { to { clip-path: inset(0 0 0 0); } }
 
 .chat-cursor {
   display: inline-block;
@@ -45,8 +45,8 @@
 .chat-activity-still .chat-cursor,
 .chat-activity-still .chat-ellipsis::after,
 .chat-activity-still .chat-status-dot { animation: none !important; }
-.chat-activity-still .chat-ellipsis::after { width: auto; }
+.chat-activity-still .chat-ellipsis::after { clip-path: none; }
 @media (prefers-reduced-motion: reduce) {
   .chat-gracie, .chat-cursor, .chat-ellipsis::after, .chat-status-dot { animation: none !important; }
-  .chat-ellipsis::after { width: auto; }
+  .chat-ellipsis::after { clip-path: none; }
 }
