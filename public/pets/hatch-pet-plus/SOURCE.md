@@ -5,3 +5,5 @@ The original packs came from https://github.com/leduy-it/hatch-pet-plus at 08265
 The optional motion packs have their own source manifest in motion-source.json.
 
 Small strips in `bunny/strips/` are cut unchanged from the bunny spritesheet (resized to 96x104 per frame): `thinking` row 8, `writing` row 7, `walk` row 1, `wave` row 3, `idle` row 0.
+
+The Rainwood, Ember Ridge, Tideline, and Saltwind wildlife packs and the corrected Cobble, Sprig, and Wisp atlases come from hatch-pet-plus at 77a3f05daf7b83200e9b0c59ff9943376e0d1759. Sync the field-guide packs with `node scripts/sync-field-guide-pets.mjs ../hatch-pet-plus`.

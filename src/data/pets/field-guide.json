@@ -1,0 +1,82 @@
+{
+  "mistrill": {
+    "region": "rainwood",
+    "element": { "en": "Water", "vi": "Nước" },
+    "habitat": { "en": "Still pools under the roots", "vi": "Vũng nước tĩnh dưới rễ cây" },
+    "description": "Mistrill curls its tail when startled. As Rainwarden, it spreads its wide gills to guide young swimmers through floodwater.",
+    "descriptionVi": "Mistrill cuộn đuôi khi giật mình. Khi thành Rainwarden, nó xòe mang rộng để dẫn đàn con qua dòng nước lũ.",
+    "motionStyle": "nimble"
+  },
+  "bramblekin": {
+    "region": "rainwood",
+    "element": { "en": "Leaf", "vi": "Lá" },
+    "habitat": { "en": "Fern banks and the forest floor", "vi": "Bờ dương xỉ và tầng đất rừng" },
+    "description": "Bramblekin carries seeds between its fern scales. The plants on Canopyback shelter smaller pets when the forest floor dries out.",
+    "descriptionVi": "Bramblekin giấu hạt giống giữa các vảy dương xỉ. Khi thành Canopyback, tán lá trên lưng nó che mát cho những bạn nhỏ dưới nền rừng.",
+    "motionStyle": "heavy"
+  },
+  "cinderfin": {
+    "region": "emberridge",
+    "element": { "en": "Fire", "vi": "Lửa" },
+    "habitat": { "en": "Warm cracks in volcanic rock", "vi": "Khe đá núi lửa còn ấm" },
+    "description": "Cinderfin keeps its belly close to warm stone. Furnacefin raises its broad crest to mark a safe path along the ridge.",
+    "descriptionVi": "Cinderfin thích áp bụng vào đá ấm. Khi thành Furnacefin, nó dựng mào rộng lên để đánh dấu lối đi an toàn trên sườn núi.",
+    "motionStyle": "nimble"
+  },
+  "lumenwing": {
+    "region": "rainwood",
+    "element": { "en": "Dusk", "vi": "Chạng vạng" },
+    "habitat": { "en": "Night flowers at the edge of the woods", "vi": "Hoa nở đêm ven rừng" },
+    "description": "Two pale eyespots peek out of Lumenwing’s folded wings. It flies a quiet circuit each evening to check which flowers have opened.",
+    "descriptionVi": "Hai đốm mắt nhạt lộ ra khi Lumenwing khép cánh. Mỗi chiều, nó bay một vòng nhẹ nhàng để xem hoa nào đã nở.",
+    "motionStyle": "float"
+  },
+  "basaltuff": {
+    "region": "emberridge",
+    "element": { "en": "Stone", "vi": "Đá" },
+    "habitat": { "en": "Mossy ledges above the valley", "vi": "Gờ đá phủ rêu phía trên thung lũng" },
+    "description": "Basaltuff tests each ledge with one hoof before putting its full weight down. Tufts of moss grow above its patient eyes.",
+    "descriptionVi": "Basaltuff thử từng gờ đá bằng một móng rồi mới đặt cả thân xuống. Những búi rêu mọc ngay trên đôi mắt hiền.",
+    "motionStyle": "heavy"
+  },
+  "kitewisp": {
+    "region": "emberridge",
+    "element": { "en": "Wind", "vi": "Gió" },
+    "habitat": { "en": "Updrafts along the open ridge", "vi": "Luồng gió nâng dọc sống núi trống" },
+    "description": "Kitewisp steers with its curled tail. In a still moment it tucks its sails before catching the next updraft.",
+    "descriptionVi": "Kitewisp dùng đuôi cuộn để lái. Khi gió lặng, nó thu màng lượn lại và chờ luồng gió nâng tiếp theo.",
+    "motionStyle": "float"
+  },
+  "reefgleam": {
+    "region": "tideline",
+    "element": { "en": "Tide", "vi": "Thủy triều" },
+    "habitat": { "en": "Shallow rock pools on the coast", "vi": "Hốc đá ven biển đọng nước triều" },
+    "description": "Reefgleam clicks its claws before darting sideways. Its sea-glass shell grows thicker as Breakerglass, which braces itself at the edge of the surf.",
+    "descriptionVi": "Reefgleam gõ càng rồi lách ngang. Khi thành Breakerglass, mai thủy tinh biển dày hơn để nó đứng vững sát mép sóng.",
+    "motionStyle": "heavy"
+  },
+  "siltpuff": {
+    "region": "saltwind",
+    "element": { "en": "Earth", "vi": "Đất" },
+    "habitat": { "en": "Cool burrows beneath windy dunes", "vi": "Hang mát bên dưới cồn cát lộng gió" },
+    "description": "Siltpuff digs with both broad paws. As Dunekeeper, it pushes sand into low ridges to keep the entrances to shared tunnels open.",
+    "descriptionVi": "Siltpuff dùng cả hai chân bè để đào. Khi thành Dunekeeper, nó đẩy cát thành bờ thấp để giữ lối vào các hang chung.",
+    "motionStyle": "nimble"
+  },
+  "aurorail": {
+    "region": "tideline",
+    "element": { "en": "Sky", "vi": "Bầu trời" },
+    "habitat": { "en": "Sea cliffs and breezy headlands", "vi": "Vách biển và mũi đất lộng gió" },
+    "description": "Aurorail tucks its ribbon tail when it lands. The pastel feathers fan out again when it turns into the coastal wind.",
+    "descriptionVi": "Aurorail thu chiếc đuôi dải khi đáp xuống. Lông đuôi màu nhạt lại xòe ra lúc nó xoay mình đón gió biển.",
+    "motionStyle": "float"
+  },
+  "saltorch": {
+    "region": "saltwind",
+    "element": { "en": "Salt", "vi": "Muối" },
+    "habitat": { "en": "Pink salt flats around dry hollows", "vi": "Đồng muối hồng quanh những hõm đất khô" },
+    "description": "Saltorch follows the cool edges of salt pans. Its translucent back plates catch the late afternoon sun as it pauses on apricot-colored feet.",
+    "descriptionVi": "Saltorch men theo rìa mát của ruộng muối. Vảy lưng trong mờ bắt nắng chiều khi nó dừng lại trên đôi chân màu mơ.",
+    "motionStyle": "steady"
+  }
+}

@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createStarterSave, parsePetSave, serializePetSave } from '../src/lib/pets/save'
-import { collectFactory, hatchEgg, evolvePet, awardArenaWin } from '../src/lib/pets/progression'
+import { collectFactory, buyEgg, hatchEgg, evolvePet, awardArenaWin } from '../src/lib/pets/progression'
+import { petAppearance } from '../src/lib/pets/appearance'
 const now = 1_000_000
 
 test('new world is furnished, playable, and saved progression round trips', () => {
@@ -63,6 +64,43 @@ test('hatching discovers an unseen species before a duplicate', () => {
   const s = createStarterSave(now)
   const hatched = hatchEgg(s, s.eggs[0].id, now)
   assert.ok(!s.pets.some(p => p.species === hatched.pets.at(-1)!.species))
+})
+
+test('regional eggs persist and discover species native to each habitat', () => {
+  const regions = [
+    ['rainwood', ['mistrill', 'bramblekin', 'lumenwing']],
+    ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp']],
+    ['tideline', ['reefgleam', 'aurorail']],
+    ['saltwind', ['siltpuff', 'saltorch']],
+  ] as const
+  for (const [tier, natives] of regions) {
+    let save = { ...createStarterSave(now), coins: 1000, eggs: [] as ReturnType<typeof createStarterSave>['eggs'] }
+    const discovered = new Set<string>()
+    for (let i = 0; i < natives.length; i++) {
+      save = buyEgg(save, tier, now)
+      const egg = save.eggs[0]
+      assert.equal(parsePetSave(serializePetSave(save), now).eggs[0].tier, tier)
+      save = hatchEgg(save, egg.id, egg.readyAt)
+      discovered.add(save.pets.at(-1)!.species)
+    }
+    assert.deepEqual(discovered, new Set(natives))
+  }
+})
+
+test('regional evolution resolves the second atlas and growth can reuse the last form', () => {
+  const evolving = {
+    mistrill: 'spritesheet.webp',
+    bramblekin: 'spritesheet.webp',
+    cinderfin: 'spritesheet.webp',
+    reefgleam: 'stage-1.webp',
+    siltpuff: 'stage-1.webp',
+  } as const
+  for (const species of Object.keys(evolving) as (keyof typeof evolving)[]) {
+    assert.deepEqual(petAppearance(species), { pet: species, file: evolving[species] })
+    assert.equal(petAppearance(species, 1).file, 'stage-2.webp')
+    assert.equal(petAppearance(species, 2).file, 'stage-2.webp')
+  }
+  assert.equal(petAppearance('lumenwing', 2).file, 'spritesheet.webp')
 })
 
 test('v1 migration preserves owned pets and adds Inko exactly once', () => {

@@ -381,5 +381,190 @@
         "spritesheetPath": "spritesheet.webp"
       }
     ]
+  },
+  {
+    "id": "mistrill",
+    "name": "Mistrill",
+    "file": "spritesheet.webp",
+    "description": "Mistrill curls its tail when startled. As Rainwarden, it spreads its wide gills to guide young swimmers through floodwater.",
+    "stages": [
+      {
+        "name": "Mistrill",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      },
+      {
+        "name": "Rainwarden",
+        "minLevel": 8,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Mistrill cu\u1ed9n \u0111u\u00f4i khi gi\u1eadt m\u00ecnh. Khi th\u00e0nh Rainwarden, n\u00f3 x\u00f2e mang r\u1ed9ng \u0111\u1ec3 d\u1eabn \u0111\u00e0n con qua d\u00f2ng n\u01b0\u1edbc l\u0169.",
+    "pixelArt": true,
+    "motionStyle": "nimble"
+  },
+  {
+    "id": "bramblekin",
+    "name": "Bramblekin",
+    "file": "spritesheet.webp",
+    "description": "Bramblekin carries seeds between its fern scales. The plants on Canopyback shelter smaller pets when the forest floor dries out.",
+    "stages": [
+      {
+        "name": "Bramblekin",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      },
+      {
+        "name": "Canopyback",
+        "minLevel": 10,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Bramblekin gi\u1ea5u h\u1ea1t gi\u1ed1ng gi\u1eefa c\u00e1c v\u1ea3y d\u01b0\u01a1ng x\u1ec9. Khi th\u00e0nh Canopyback, t\u00e1n l\u00e1 tr\u00ean l\u01b0ng n\u00f3 che m\u00e1t cho nh\u1eefng b\u1ea1n nh\u1ecf d\u01b0\u1edbi n\u1ec1n r\u1eebng.",
+    "pixelArt": true,
+    "motionStyle": "heavy"
+  },
+  {
+    "id": "cinderfin",
+    "name": "Cinderfin",
+    "file": "spritesheet.webp",
+    "description": "Cinderfin keeps its belly close to warm stone. Furnacefin raises its broad crest to mark a safe path along the ridge.",
+    "stages": [
+      {
+        "name": "Cinderfin",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      },
+      {
+        "name": "Furnacefin",
+        "minLevel": 12,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Cinderfin th\u00edch \u00e1p b\u1ee5ng v\u00e0o \u0111\u00e1 \u1ea5m. Khi th\u00e0nh Furnacefin, n\u00f3 d\u1ef1ng m\u00e0o r\u1ed9ng l\u00ean \u0111\u1ec3 \u0111\u00e1nh d\u1ea5u l\u1ed1i \u0111i an to\u00e0n tr\u00ean s\u01b0\u1eddn n\u00fai.",
+    "pixelArt": true,
+    "motionStyle": "nimble"
+  },
+  {
+    "id": "lumenwing",
+    "name": "Lumenwing",
+    "file": "spritesheet.webp",
+    "description": "Two pale eyespots peek out of Lumenwing\u2019s folded wings. It flies a quiet circuit each evening to check which flowers have opened.",
+    "stages": [
+      {
+        "name": "Lumenwing",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      }
+    ],
+    "descriptionVi": "Hai \u0111\u1ed1m m\u1eaft nh\u1ea1t l\u1ed9 ra khi Lumenwing kh\u00e9p c\u00e1nh. M\u1ed7i chi\u1ec1u, n\u00f3 bay m\u1ed9t v\u00f2ng nh\u1eb9 nh\u00e0ng \u0111\u1ec3 xem hoa n\u00e0o \u0111\u00e3 n\u1edf.",
+    "pixelArt": true,
+    "motionStyle": "float"
+  },
+  {
+    "id": "basaltuff",
+    "name": "Basaltuff",
+    "file": "spritesheet.webp",
+    "description": "Basaltuff tests each ledge with one hoof before putting its full weight down. Tufts of moss grow above its patient eyes.",
+    "stages": [
+      {
+        "name": "Basaltuff",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      }
+    ],
+    "descriptionVi": "Basaltuff th\u1eed t\u1eebng g\u1edd \u0111\u00e1 b\u1eb1ng m\u1ed9t m\u00f3ng r\u1ed3i m\u1edbi \u0111\u1eb7t c\u1ea3 th\u00e2n xu\u1ed1ng. Nh\u1eefng b\u00fai r\u00eau m\u1ecdc ngay tr\u00ean \u0111\u00f4i m\u1eaft hi\u1ec1n.",
+    "pixelArt": true,
+    "motionStyle": "heavy"
+  },
+  {
+    "id": "kitewisp",
+    "name": "Kitewisp",
+    "file": "spritesheet.webp",
+    "description": "Kitewisp steers with its curled tail. In a still moment it tucks its sails before catching the next updraft.",
+    "stages": [
+      {
+        "name": "Kitewisp",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      }
+    ],
+    "descriptionVi": "Kitewisp d\u00f9ng \u0111u\u00f4i cu\u1ed9n \u0111\u1ec3 l\u00e1i. Khi gi\u00f3 l\u1eb7ng, n\u00f3 thu m\u00e0ng l\u01b0\u1ee3n l\u1ea1i v\u00e0 ch\u1edd lu\u1ed3ng gi\u00f3 n\u00e2ng ti\u1ebfp theo.",
+    "pixelArt": true,
+    "motionStyle": "float"
+  },
+  {
+    "id": "reefgleam",
+    "name": "Reefgleam",
+    "file": "stage-1.webp",
+    "description": "Reefgleam clicks its claws before darting sideways. Its sea-glass shell grows thicker as Breakerglass, which braces itself at the edge of the surf.",
+    "stages": [
+      {
+        "name": "Reefgleam",
+        "minLevel": 0,
+        "spritesheetPath": "stage-1.webp"
+      },
+      {
+        "name": "Breakerglass",
+        "minLevel": 9,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Reefgleam g\u00f5 c\u00e0ng r\u1ed3i l\u00e1ch ngang. Khi th\u00e0nh Breakerglass, mai th\u1ee7y tinh bi\u1ec3n d\u00e0y h\u01a1n \u0111\u1ec3 n\u00f3 \u0111\u1ee9ng v\u1eefng s\u00e1t m\u00e9p s\u00f3ng.",
+    "pixelArt": true,
+    "motionStyle": "heavy"
+  },
+  {
+    "id": "siltpuff",
+    "name": "Siltpuff",
+    "file": "stage-1.webp",
+    "description": "Siltpuff digs with both broad paws. As Dunekeeper, it pushes sand into low ridges to keep the entrances to shared tunnels open.",
+    "stages": [
+      {
+        "name": "Siltpuff",
+        "minLevel": 0,
+        "spritesheetPath": "stage-1.webp"
+      },
+      {
+        "name": "Dunekeeper",
+        "minLevel": 11,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Siltpuff d\u00f9ng c\u1ea3 hai ch\u00e2n b\u00e8 \u0111\u1ec3 \u0111\u00e0o. Khi th\u00e0nh Dunekeeper, n\u00f3 \u0111\u1ea9y c\u00e1t th\u00e0nh b\u1edd th\u1ea5p \u0111\u1ec3 gi\u1eef l\u1ed1i v\u00e0o c\u00e1c hang chung.",
+    "pixelArt": true,
+    "motionStyle": "nimble"
+  },
+  {
+    "id": "aurorail",
+    "name": "Aurorail",
+    "file": "spritesheet.webp",
+    "description": "Aurorail tucks its ribbon tail when it lands. The pastel feathers fan out again when it turns into the coastal wind.",
+    "stages": [
+      {
+        "name": "Aurorail",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      }
+    ],
+    "descriptionVi": "Aurorail thu chi\u1ebfc \u0111u\u00f4i d\u1ea3i khi \u0111\u00e1p xu\u1ed1ng. L\u00f4ng \u0111u\u00f4i m\u00e0u nh\u1ea1t l\u1ea1i x\u00f2e ra l\u00fac n\u00f3 xoay m\u00ecnh \u0111\u00f3n gi\u00f3 bi\u1ec3n.",
+    "pixelArt": true,
+    "motionStyle": "float"
+  },
+  {
+    "id": "saltorch",
+    "name": "Saltorch",
+    "file": "spritesheet.webp",
+    "description": "Saltorch follows the cool edges of salt pans. Its translucent back plates catch the late afternoon sun as it pauses on apricot-colored feet.",
+    "stages": [
+      {
+        "name": "Saltorch",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      }
+    ],
+    "descriptionVi": "Saltorch men theo r\u00eca m\u00e1t c\u1ee7a ru\u1ed9ng mu\u1ed1i. V\u1ea3y l\u01b0ng trong m\u1edd b\u1eaft n\u1eafng chi\u1ec1u khi n\u00f3 d\u1eebng l\u1ea1i tr\u00ean \u0111\u00f4i ch\u00e2n m\u00e0u m\u01a1.",
+    "pixelArt": true,
+    "motionStyle": "steady"
   }
 ]
