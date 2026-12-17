@@ -8,6 +8,7 @@ import {
   SPECIES,
   EGGS,
   EVOLUTION,
+  isDiscoverablePet,
   type Area,
   type EggTier,
 } from "@/data/pets/catalog";
@@ -82,6 +83,10 @@ export function PetWorld() {
     next && appearance.file !== petAppearance(pet.species, pet.stage + 1).file;
   const isCompanion =
     companion.pet.id === appearance.pet && companion.file === appearance.file;
+  const ownedSpecies = new Set(save.pets.map(({ species }) => species));
+  const rosterSpecies = SPECIES.filter(
+    (species) => isDiscoverablePet(species) || ownedSpecies.has(species),
+  );
   const habitatDrag = useRef<{
     id: string;
     x: number;
@@ -731,8 +736,7 @@ export function PetWorld() {
               <div className="pet-small-heading">
                 <h2>{l("The neighborhood", "Hàng xóm nhỏ")}</h2>
                 <span>
-                  {new Set(save.pets.map((p) => p.species)).size} /{" "}
-                  {SPECIES.length} {l("discovered", "đã gặp")}
+                  {ownedSpecies.size} / {rosterSpecies.length} {l("discovered", "đã gặp")}
                 </span>
               </div>
               <div className="roster-tools">
@@ -750,7 +754,7 @@ export function PetWorld() {
                     aria-pressed={rosterFilter === "all"}
                     onClick={() => setRosterFilter("all")}
                   >
-                    {l("All species", "Tất cả loài")} · {SPECIES.length}
+                    {l("All species", "Tất cả loài")} · {rosterSpecies.length}
                   </button>
                 </div>
                 <input
@@ -762,10 +766,9 @@ export function PetWorld() {
                 />
               </div>
               <div className="pet-roster-grid">
-                {SPECIES.filter(
+                {rosterSpecies.filter(
                   (species) =>
-                    (rosterFilter === "all" ||
-                      save.pets.some((p) => p.species === species)) &&
+                    (rosterFilter === "all" || ownedSpecies.has(species)) &&
                     `${PETS[species].name} ${PETS[species].species} ${PETS[species].vi}`
                       .toLowerCase()
                       .includes(rosterSearch.toLowerCase()),

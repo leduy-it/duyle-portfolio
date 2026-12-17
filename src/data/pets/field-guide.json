@@ -78,5 +78,21 @@
     "description": "Saltorch follows the cool edges of salt pans. Its translucent back plates catch the late afternoon sun as it pauses on apricot-colored feet.",
     "descriptionVi": "Saltorch men theo rìa mát của ruộng muối. Vảy lưng trong mờ bắt nắng chiều khi nó dừng lại trên đôi chân màu mơ.",
     "motionStyle": "steady"
+  },
+  "glasswake": {
+    "region": "tideline",
+    "element": { "en": "Tide", "vi": "Thủy triều" },
+    "habitat": { "en": "Sheltered water beyond the rock pools", "vi": "Vùng nước lặng ngoài hốc đá ven biển" },
+    "description": "Glasswake squeezes its scalloped bell to swim. When the tide slows, it drifts close to the surface and folds its soft arms beneath it.",
+    "descriptionVi": "Glasswake co chiếc chuông viền lượn sóng để bơi. Khi nước triều chậm lại, nó thả mình gần mặt nước và thu những tay mềm vào bên dưới.",
+    "motionStyle": "float"
+  },
+  "knotling": {
+    "region": "rainwood",
+    "element": { "en": "Thread", "vi": "Tơ" },
+    "habitat": { "en": "The underside of fallen branches", "vi": "Mặt dưới những cành cây rụng" },
+    "description": "Knotling scurries on six little feet and ties shelters together with bark-colored thread. It tests each knot with a quick tug before moving on.",
+    "descriptionVi": "Knotling chạy lúp xúp bằng sáu chân nhỏ và dùng sợi tơ màu vỏ cây để buộc chỗ trú. Nó giật thử từng nút rồi mới đi tiếp.",
+    "motionStyle": "nimble"
   }
 }

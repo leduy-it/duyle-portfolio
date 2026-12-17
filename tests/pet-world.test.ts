@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createStarterSave, parsePetSave, serializePetSave } from '../src/lib/pets/save'
 import { collectFactory, buyEgg, hatchEgg, evolvePet, awardArenaWin } from '../src/lib/pets/progression'
 import { petAppearance } from '../src/lib/pets/appearance'
+import { EGGS, SPECIES, isDiscoverablePet } from '../src/data/pets/catalog'
 const now = 1_000_000
 
 test('new world is furnished, playable, and saved progression round trips', () => {
@@ -66,11 +67,26 @@ test('hatching discovers an unseen species before a duplicate', () => {
   assert.ok(!s.pets.some(p => p.species === hatched.pets.at(-1)!.species))
 })
 
+test('archived robot variants stay in saves without appearing in new egg pools', () => {
+  const variants = SPECIES.filter((species) => !isDiscoverablePet(species))
+  assert.equal(variants.length, 6)
+  const starter = createStarterSave(now)
+  const save = {
+    ...starter,
+    selected: 'legacy-robot',
+    pets: [...starter.pets, { ...starter.pets[0], id: 'legacy-robot', species: 'bot-plush' as const }],
+  }
+  assert.deepEqual(parsePetSave(serializePetSave(save), now), save)
+  assert.deepEqual(petAppearance('bot-plush'), { pet: 'bot-plush', file: 'spritesheet.webp' })
+  assert.ok(EGGS.cosmic.roster.includes('sprocket-evo'))
+  for (const egg of Object.values(EGGS)) assert.ok(egg.roster.every(isDiscoverablePet))
+})
+
 test('regional eggs persist and discover species native to each habitat', () => {
   const regions = [
-    ['rainwood', ['mistrill', 'bramblekin', 'lumenwing']],
+    ['rainwood', ['mistrill', 'bramblekin', 'lumenwing', 'knotling']],
     ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp']],
-    ['tideline', ['reefgleam', 'aurorail']],
+    ['tideline', ['reefgleam', 'aurorail', 'glasswake']],
     ['saltwind', ['siltpuff', 'saltorch']],
   ] as const
   for (const [tier, natives] of regions) {

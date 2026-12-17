@@ -12,6 +12,38 @@
 .studio-region-picker { margin: 0 0 18px; }
 .studio-region-picker button { min-height: 42px; }
 .pet-source-card .specimen-element { color: var(--pw-muted); }
+.studio-field-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.studio-field-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--pw-line);
+  border-radius: 16px;
+  background: var(--pw-raised);
+  color: var(--pw-text);
+  text-align: left;
+  cursor: pointer;
+}
+.studio-field-pick[aria-pressed=true] { border-color: var(--pw-accent); }
+.studio-field-pick > .atlas-pet { width: 70px; flex: 0 0 70px; }
+.studio-field-pick strong { display: block; font: 23px Georgia, serif; }
+.studio-field-pick small { color: var(--pw-muted); font-size: 11px; }
+.studio-evolution-tag {
+  position: absolute;
+  inset: 9px 9px auto auto;
+  color: var(--pw-accent);
+  font-size: 8px;
+}
+@media (max-width: 520px) {
+  .studio-field-picks { grid-template-columns: minmax(0, 1fr); }
+}
 
 .pet-source-gallery .studio-pet { animation: none; }
 @media (prefers-reduced-motion: no-preference) {

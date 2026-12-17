@@ -136,9 +136,24 @@ export const PETS = {
     color: '#f3d1c7', accent: '#b8787e', drop: 'Pink salt',
     forms: ['Saltorch', 'Saltorch II', 'Saltorch III'], hp: 8, speed: 138, power: 3,
   },
+  glasswake: {
+    name: 'Glasswake', species: 'Tide jelly', vi: 'Sứa bờ triều',
+    color: '#c1e9ed', accent: '#558eaf', drop: 'Drift pearls',
+    forms: ['Glasswake', 'Glasswake II', 'Glasswake III'], hp: 5, speed: 148, power: 2,
+  },
+  knotling: {
+    name: 'Knotling', species: 'Forest thread weaver', vi: 'Bọ dệt tơ rừng',
+    color: '#e7c9ad', accent: '#9c674e', drop: 'Bark thread',
+    forms: ['Knotling', 'Knotling II', 'Knotling III'], hp: 6, speed: 168, power: 2,
+  },
 } as const
 export type Species = keyof typeof PETS
 export const SPECIES = Object.keys(PETS) as Species[]
+const archivedPets = new Set([
+  'bot-3d-toy', 'bot-clay', 'bot-flat-vector', 'bot-pixel', 'bot-plush', 'bot-sticker',
+])
+export const isDiscoverablePet = (id: string) => !archivedPets.has(id)
+
 export const EGGS = {
   meadow: {
     name: 'Meadow egg',
@@ -162,7 +177,7 @@ export const EGGS = {
     price: 240,
     wait: 120_000,
     color: '#c8b6eb',
-    roster: SPECIES,
+    roster: SPECIES.filter(isDiscoverablePet),
   },
   rainwood: {
     name: 'Rainwood egg',
@@ -170,7 +185,7 @@ export const EGGS = {
     price: 125,
     wait: 60_000,
     color: '#94c8bd',
-    roster: ['mistrill', 'bramblekin', 'lumenwing'],
+    roster: ['mistrill', 'bramblekin', 'lumenwing', 'knotling'],
   },
   emberridge: {
     name: 'Ember Ridge egg',
@@ -186,7 +201,7 @@ export const EGGS = {
     price: 135,
     wait: 60_000,
     color: '#8cbbd4',
-    roster: ['reefgleam', 'aurorail'],
+    roster: ['reefgleam', 'aurorail', 'glasswake'],
   },
   saltwind: {
     name: 'Saltwind egg',

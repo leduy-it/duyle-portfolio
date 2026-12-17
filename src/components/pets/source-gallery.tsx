@@ -4,6 +4,7 @@ import { useCompanionSelection } from '@/lib/pets/companion-selection'
 import { useCompanionPreference } from '@/lib/pets/companion-preference'
 import catalog from '@/data/pets/atlas-catalog.json'
 import fieldGuide from '@/data/pets/field-guide.json'
+import { isDiscoverablePet } from '@/data/pets/catalog'
 import { AtlasPet, LANES, type PetLane } from './atlas-pet'
 import { MotionPet, motionCatalog } from './motion-pet'
 import './field-guide.css'
@@ -19,6 +20,14 @@ type Region = keyof typeof regions
 const notesFor = (id: string) => Object.hasOwn(fieldGuide, id)
   ? fieldGuide[id as keyof typeof fieldGuide]
   : undefined
+const featuredIds = new Set(['glasswake', 'knotling'])
+const featuredPets = catalog.filter(({ id }) => featuredIds.has(id))
+const discoverablePets = catalog.filter(({ id }) => isDiscoverablePet(id))
+const browsePets = [
+  ...featuredPets,
+  ...discoverablePets.filter(({ id }) => !featuredIds.has(id) && notesFor(id)),
+  ...discoverablePets.filter(({ id }) => !notesFor(id)),
+]
 
 const stateNames: Record<string, [string, string]> = {
   idle: ['Idle', 'Thảnh thơi'], 'running-right': ['Scamper →', 'Chạy →'], 'running-left': ['← Scamper', '← Chạy'],
@@ -33,7 +42,7 @@ const stateNames: Record<string, [string, string]> = {
 export function SourceGallery({ vi }: { vi: boolean }) {
   const companion = useCompanionSelection()
   const { setVisible } = useCompanionPreference()
-  const [selected, setSelected] = useState('inko')
+  const [selected, setSelected] = useState(featuredPets[0]?.id ?? 'inko')
   const [stage, setStage] = useState(0)
   const [region, setRegion] = useState<Region>('all')
   const [motionClip, setMotionClip] = useState('')
@@ -68,7 +77,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
   const form = pet.stages[stage] || pet.stages[0]
   const notes = notesFor(pet.id)
   const language = vi ? 'vi' : 'en'
-  const visiblePets = region === 'all' ? catalog : catalog.filter((p) => notesFor(p.id)?.region === region)
+  const visiblePets = region === 'all' ? browsePets : browsePets.filter((p) => notesFor(p.id)?.region === region)
   const story = vi && 'descriptionVi' in pet ? pet.descriptionVi : pet.description
   const evolve = (next: number) => {
     if (next === stage) return
@@ -93,20 +102,21 @@ export function SourceGallery({ vi }: { vi: boolean }) {
           <h2>{vi ? 'Nhỏ hôm nay. Huyền thoại ngày mai.' : 'Small today. Legendary tomorrow.'}</h2>
         </div>
         <span className="studio-counter">
-          {catalog.length} <small>{vi ? 'PET' : 'SPECIMENS'}</small>
+          {browsePets.length} <small>{vi ? 'PET' : 'SPECIMENS'}</small>
         </span>
       </div>
-      <button className="inko-recommend" onClick={() => choose('inko')}>
-        <AtlasPet pet="inko" />
-        <span>
-          <small>{vi ? 'LỰA CHỌN ĐỀ XUẤT' : 'THE RECOMMENDED SIDEKICK'}</small>
-          <strong>Inko</strong>
-          <span>
-            {vi ? 'Một chút mực. Rất nhiều cá tính.' : 'A little ink. A lot of personality.'}
-          </span>
-        </span>
-        <b>↗</b>
-      </button>
+      <div className="studio-field-picks" role="group" aria-label={vi ? 'Loài mới' : 'New species'}>
+        {featuredPets.map((entry) => (
+          <button key={entry.id} type="button" className="studio-field-pick"
+            aria-pressed={selected === entry.id} onClick={() => choose(entry.id)}>
+            <AtlasPet pet={entry.id} file={entry.file} />
+            <span>
+              <strong>{entry.name}</strong>
+              <small>{notesFor(entry.id)?.habitat[language]}</small>
+            </span>
+          </button>
+        ))}
+      </div>
       <div className="evolution-studio" ref={preview} id="companion-preview">
         <div className="studio-stage">
           <div className="studio-stage-top">
@@ -212,7 +222,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
             <span>↗</span>
           </button>
           <div className="studio-lines">
-            {catalog
+            {discoverablePets
               .filter((p) => p.stages.length > 1)
               .map((p) => (
                 <button key={p.id} aria-pressed={selected === p.id} onClick={() => choose(p.id)}>
@@ -268,10 +278,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
                 })
               }}
             >
-              <span className="specimen-no">
-                {String(catalog.indexOf(p) + 1).padStart(2, '0')}
-                {p.stages.length > 1 && <i>{vi ? 'TIẾN HÓA' : 'EVOLVES'}</i>}
-              </span>
+                {p.stages.length > 1 && <span className="studio-evolution-tag">{vi ? 'Tiến hóa' : 'Evolves'}</span>}
               <AtlasPet pet={p.id} file={p.file} />
               <strong>{p.name}</strong>
               {entry && <small className="specimen-element">{entry.element[language]}</small>}
