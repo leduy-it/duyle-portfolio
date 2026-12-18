@@ -134,28 +134,6 @@ const heroItemVariants = {
   },
 }
 
-const missionListVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.05,
-      delayChildren: 0.08,
-    },
-  },
-}
-
-const missionItemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.48,
-      ease: EASE_OUT_EXPO,
-    },
-  },
-}
-
 interface MagneticLinkProps {
   href: string
   className: string
@@ -402,46 +380,23 @@ export function ExperienceDetailView({ entry }: Props) {
                 <span className="text-[color:var(--color-accent)]">##</span> {t('experience.missions')}
               </h2>
             </ExperienceReveal>
-            {shouldReduceMotion ? (
-              <ol className="flex flex-col gap-3">
-                {missionsToShow.map((mission, idx) => (
-                  <li
-                    key={idx}
-                    className="flex gap-4 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-card)] p-5 transition-colors hover:border-[color:var(--color-accent)]/60"
-                  >
-                    <span className="font-mono text-xs font-bold text-[color:var(--color-accent)]">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <p className="font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
-                      {mission}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <motion.ol
-                className="flex flex-col gap-3"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.18 }}
-                variants={missionListVariants}
-              >
-                {missionsToShow.map((mission, idx) => (
-                  <motion.li
-                    key={idx}
-                    className="flex gap-4 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-card)] p-5 transition-colors hover:border-[color:var(--color-accent)]/60"
-                    variants={missionItemVariants}
-                  >
-                    <span className="font-mono text-xs font-bold text-[color:var(--color-accent)]">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <p className="font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
-                      {mission}
-                    </p>
-                  </motion.li>
-                ))}
-              </motion.ol>
-            )}
+            <ol className="flex flex-col gap-3">
+              {missionsToShow.map((mission, idx) => (
+                <li
+                  key={idx}
+                  data-unfold=""
+                  data-unfold-delay={Math.min(idx, 5) * 50}
+                  className="flex gap-4 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-card)] p-5 transition-colors hover:border-[color:var(--color-accent)]/60"
+                >
+                  <span className="font-mono text-xs font-bold text-[color:var(--color-accent)]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p className="font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
+                    {mission}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
