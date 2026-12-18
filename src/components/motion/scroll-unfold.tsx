@@ -40,14 +40,15 @@ export function ScrollUnfold() {
       })
     }
 
-    // A fast scroll or an anchor jump can carry an element from below the screen to above it between
-    // two observer checks, so it is never reported as visible. When scrolling settles, show those at once.
+    // A fast scroll or an anchor jump can carry an element past the screen between two observer checks,
+    // and a slow first load can delay the observer. When scrolling settles, show anything already reached.
     let settle: number | undefined
     const sweep = () => {
       window.clearTimeout(settle)
       settle = window.setTimeout(() => {
         document.querySelectorAll<HTMLElement>('[data-unfold-state="pending"]').forEach((el) => {
-          if (el.getBoundingClientRect().bottom < 0) { el.dataset.unfoldState = 'shown'; observer.unobserve(el) }
+          // Above the screen, or on it but missed by the observer (slow first load): show now.
+          if (el.getBoundingClientRect().top < window.innerHeight) { el.dataset.unfoldState = 'shown'; observer.unobserve(el) }
         })
       }, 160)
     }
