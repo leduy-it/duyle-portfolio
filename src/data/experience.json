@@ -178,7 +178,7 @@
         "hint_vi": "VN + JP, ngân hàng + chính phủ"
       }
     ],
-    "image": "/images/experience/gmo-runsystem@512.png",
+    "image": "/images/experience/art/gmo-runsystem.webp",
     "logo": null,
     "checksum": "0x9F8"
   },
@@ -206,7 +206,7 @@
       "Fraud Detection",
       "MLOps"
     ],
-    "image": "/images/experience/smartpay@512.png",
+    "image": "/images/experience/art/smartpay.webp",
     "logo": null,
     "checksum": "0x7B2"
   },
@@ -238,7 +238,7 @@
       "GPU scheduling",
       "Python SDK"
     ],
-    "image": "",
+    "image": "/images/experience/art/mlops-platform.webp",
     "logo": null,
     "checksum": "0x5D0"
   },
@@ -267,7 +267,7 @@
       "Vietnamese",
       "Synthetic data"
     ],
-    "image": "",
+    "image": "/images/experience/art/zalo-ai-challenge.webp",
     "logo": null,
     "checksum": "0x2E6",
     "gallery": [
@@ -328,7 +328,7 @@
       "Handwriting",
       "Vietnamese"
     ],
-    "image": "/images/experience/soict-hackathon@512.png",
+    "image": "/images/experience/art/soict-hackathon.webp",
     "logo": null,
     "checksum": "0x4A1",
     "insight": "Placing 3rd in the Naver Vietnamese Handwritten Recognition track sounds modest until you understand the problem: Vietnamese diacritics stack up to three marks on a single base character, and every writer invents their own shorthand for them. The overnight calibration runs — iterating augmentation pipelines while the fluorescent lights of the Hanoi University lab buzzed overhead — taught me that the gap between 94% and 98% accuracy is where real OCR engineering lives. That competition is still the mental model I reach for every time I encounter a noisy, low-resource recognition task at GMO.",
@@ -399,7 +399,7 @@
       "Signals",
       "Trading"
     ],
-    "image": "/images/experience/hcmc-dost-award@512.png",
+    "image": "/images/experience/art/hcmc-dost-award.webp",
     "logo": null,
     "checksum": "0x6C3",
     "gallery": [
