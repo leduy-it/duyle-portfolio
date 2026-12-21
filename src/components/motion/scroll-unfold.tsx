@@ -8,7 +8,7 @@ import './gracie-motion.css'
  * One observer for the whole site. Mark any element with `data-unfold` ("frame" opens like a shutter,
  * anything else rises in). Content stays visible by default: only elements still below the fold when
  * this runs are held back, so nothing in view ever blinks and nothing is stuck hidden without JS.
- * Elements entering together are staggered one after another.
+ * Elements entering together are staggered one after another; `data-unfold-delay` (ms) adds a fixed delay.
  */
 export function ScrollUnfold() {
   const pathname = usePathname()
@@ -23,7 +23,7 @@ export function ScrollUnfold() {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
         const el = entry.target as HTMLElement
-        el.style.setProperty('--unfold-delay', `${Math.min(order++, 6) * 110}ms`)
+        el.style.setProperty('--unfold-delay', `${Number(el.dataset.unfoldDelay || 0) + Math.min(order++, 6) * 110}ms`)
         el.dataset.unfoldState = 'shown'
         observer.unobserve(el)
       }
@@ -40,14 +40,15 @@ export function ScrollUnfold() {
       })
     }
 
-    // A fast scroll or an anchor jump can carry an element from below the screen to above it between
-    // two observer checks, so it is never reported as visible. When scrolling settles, show those at once.
+    // A fast scroll or an anchor jump can carry an element past the screen between two observer checks,
+    // and a slow first load can delay the observer. When scrolling settles, show anything already reached.
     let settle: number | undefined
     const sweep = () => {
       window.clearTimeout(settle)
       settle = window.setTimeout(() => {
         document.querySelectorAll<HTMLElement>('[data-unfold-state="pending"]').forEach((el) => {
-          if (el.getBoundingClientRect().bottom < 0) { el.dataset.unfoldState = 'shown'; observer.unobserve(el) }
+          // Above the screen, or on it but missed by the observer (slow first load): show now.
+          if (el.getBoundingClientRect().top < window.innerHeight) { el.dataset.unfoldState = 'shown'; observer.unobserve(el) }
         })
       }, 160)
     }

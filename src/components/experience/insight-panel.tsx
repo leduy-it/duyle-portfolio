@@ -1,8 +1,5 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import { EASE_OUT_EXPO } from './experience-timeline-reveal'
 
 interface InsightPanelProps {
   heading: string
@@ -10,40 +7,8 @@ interface InsightPanelProps {
 }
 
 export function InsightPanel({ heading, insight }: InsightPanelProps) {
-  const ref = useRef<HTMLElement | null>(null)
-  const shouldReduceMotion = useReducedMotion()
-  const [revealed, setRevealed] = useState(false)
-
-  useEffect(() => {
-    if (shouldReduceMotion) return
-    const node = ref.current
-    if (!node) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setRevealed(true)
-            io.disconnect()
-            break
-          }
-        }
-      },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
-    )
-    io.observe(node)
-    return () => io.disconnect()
-  }, [shouldReduceMotion])
-
   return (
-    <motion.section
-      ref={ref}
-      aria-labelledby="experience-field-notes"
-      className="relative mt-10"
-      initial={false}
-      animate={shouldReduceMotion || revealed ? { opacity: 1, y: 0 } : { opacity: 1, y: 6 }}
-      transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-      style={{ willChange: shouldReduceMotion ? undefined : 'transform' }}
-    >
+    <section aria-labelledby="experience-field-notes" className="relative mt-10" data-unfold="">
       <div
         className="relative overflow-hidden rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface-card)] px-6 py-7 sm:px-8 sm:py-9"
         style={{ boxShadow: 'var(--shadow-card)' }}
@@ -78,6 +43,6 @@ export function InsightPanel({ heading, insight }: InsightPanelProps) {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   )
 }
