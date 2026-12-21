@@ -22,7 +22,7 @@ const MAX_CARROTS = 15
 const FRAME = { w: 192, h: 208 } // bunny atlas cell
 const RUN_ROW = { right: 1, left: 2 }
 const IDLE_ROW = 0
-const SPRITE = { w: 34, h: 37 } // about one and a half grid cells
+const SPRITE = { w: 24, h: 26 } // one grid cell wide; the top 2 px reach into the cell above
 
 const HEART = ['.k.k.', 'khkhk', 'khhhk', '.khk.', '..k..']
 const STAR = ['..y..', '.yyy.', 'yywyy', '.yyy.', '..y..']
@@ -69,7 +69,8 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
       }
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const n = { cx: c.cx + dx, cy: c.cy + dy }
-        if (prev.has(key(n)) || !onScreen(n) || !free(n.cx, n.cy)) continue
+        // Gracie stands in a cell and her ears reach the cell above, so both must be empty.
+        if (prev.has(key(n)) || !onScreen(n) || !free(n.cx, n.cy) || !free(n.cx, n.cy - 1)) continue
         prev.set(key(n), c); queue.push(n)
       }
     }
