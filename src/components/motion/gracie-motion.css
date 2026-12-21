@@ -100,10 +100,13 @@
 }
 
 /* While Gracie guides a story (Life timeline), the floating companion steps aside unless its chat is open. */
-.gracie-companion .gracie-launcher-row { transition: opacity .35s ease, transform .35s cubic-bezier(.16,1,.3,1); }
+.gracie-companion .gracie-launcher-row { transform-origin: right bottom; transition: opacity .35s ease, transform .35s cubic-bezier(.16,1,.3,1); }
 html[data-gracie-guiding] .gracie-companion:not([data-open='true']) .gracie-launcher-row,
-html[data-companion-yield] .gracie-companion:not([data-open='true']) .gracie-launcher-row,
+html[data-companion-yield='hide'] .gracie-companion:not([data-open='true']) .gracie-launcher-row,
 html[data-scrolling-down] .gracie-companion:not([data-open='true']) .gracie-launcher-row { opacity: 0; transform: translateY(18px); pointer-events: none; }
+/* Something you can press sits under her: she shrinks into the corner and stays in sight. */
+html[data-companion-yield='tuck']:not([data-scrolling-down]) .gracie-companion:not([data-open='true']) .gracie-launcher-row { transform: scale(.5); }
+html[data-companion-yield='tuck'] .gracie-companion:not([data-open='true']) :is(.gracie-name, .gracie-hide, .gracie-hint) { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .gracie-companion .gracie-launcher-row { transition: none; } }
 
 /* ---------- Pixel grid, pointer trail, pixel cursor (task 9) ---------- */
