@@ -2,6 +2,15 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.5.0 · 2026-12-21 · Rows that open, moving pictures, carrot play
+
+PR #30.
+
+- Experience lists every role in rows that open in place when tapped. Each row leads with its pixel picture; a small official logo sits beside the name (no logo for GMO-Z.com RUNSYSTEM, by choice). Growtrics notes Talotrace, a Growtrics product Duy also worked on.
+- Publications & Awards: the JABES paper (DOI, second of four authors, original in Vietnamese), the IDT paper (accepted), and the three awards, each opening the same way.
+- Seven new animated pixel scenes, one per role and award, loading only when a row opens. With reduced motion the still is shown instead.
+- The pointer is a pixel carrot. Every Gracie on the site leans toward it and pops hearts when touched. A click on empty background bursts carrots for a small Gracie to eat, walking only on empty grid cells.
+
 ## v2.4.0 · 2026-12-21 · Evolution in months, card pictures
 
 PRs #26, #27, #28.

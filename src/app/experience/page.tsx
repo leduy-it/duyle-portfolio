@@ -13,36 +13,6 @@ const HERO_CHECKSUM = '0x7D3'
 const LAST_UPDATED = '2026-05'
 const CURRENT_YEAR = 2026
 
-const BENTO_CARD_LAYOUT: Record<
-  string,
-  { className: string; variant: 'wide' | 'narrow' }
-> = {
-  'gmo-runsystem': {
-    className: 'lg:col-span-7',
-    variant: 'wide',
-  },
-  smartpay: {
-    className: 'lg:col-span-5',
-    variant: 'narrow',
-  },
-  'mlops-platform': {
-    className: 'lg:col-span-5',
-    variant: 'narrow',
-  },
-  'zalo-ai-challenge': {
-    className: 'lg:col-span-7',
-    variant: 'wide',
-  },
-  'soict-hackathon': {
-    className: 'lg:col-span-5',
-    variant: 'narrow',
-  },
-  'hcmc-dost-award': {
-    className: 'lg:col-span-7',
-    variant: 'wide',
-  },
-}
-
 function parseArchiveStartYear() {
   const years = experienceData.flatMap((entry) => {
     const matches = entry.dates.match(/\b20\d{2}\b/g)
@@ -57,7 +27,6 @@ export default function ExperiencePage() {
   const entryCount = Math.max(0, experienceData.length - 1)
   const featured = experienceData[0]
   const whatsNext = experienceData[experienceData.length - 1]
-  const grid = experienceData.slice(1, -1)
   const archiveStartYear = parseArchiveStartYear()
   const uptimeYears = String(
     Math.max(1, CURRENT_YEAR - archiveStartYear)
