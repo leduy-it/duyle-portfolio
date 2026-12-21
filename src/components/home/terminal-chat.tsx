@@ -864,7 +864,7 @@ export function TerminalChat() {
                     disabled={busy || !input.trim()}
                     aria-label="Send chat"
                     title="Send chat (Enter)"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[rgb(var(--accent))] text-[rgb(var(--surface-page))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:brightness-110 active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="tap-zone inline-flex h-8 w-8 items-center justify-center rounded-full bg-[rgb(var(--accent))] text-[rgb(var(--surface-page))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:brightness-110 active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <svg
                       width="14"
