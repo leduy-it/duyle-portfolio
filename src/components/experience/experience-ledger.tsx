@@ -18,8 +18,8 @@ const LOGOS: Record<string, { src: string; alt: string }[]> = {
   'jabes-2026': [{ src: '/images/logos/jabes.webp', alt: 'JABES' }],
 }
 
-/** Cards whose animated picture has landed; the rest show their still when open. */
-const MOTION = new Set<string>([])
+/** Cards with an animated picture (`<slug>-motion.webp`); the still is the reduced-motion fallback. */
+const MOTION = new Set<string>(['growtrics', 'gmo-runsystem', 'smartpay', 'mlops-platform', 'zalo-ai-challenge', 'soict-hackathon', 'hcmc-dost-award'])
 
 const AWARDS = ['zalo-ai-challenge', 'hcmc-dost-award', 'soict-hackathon']
 
