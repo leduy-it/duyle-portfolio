@@ -20,7 +20,7 @@ const SLUG = 'mlops-platform'
 const N = 24 // frames in the loop
 const DELAY = 75 // ms a frame
 const HOLD = 3 // output frames per Gracie frame: 8 carry frames x 3 = 24, one full walk cycle
-const STILL = Number(process.env.STILL || 11) // frame used for the reduced-motion picture
+const STILL = Number(process.env.STILL || 15) // reduced-motion picture: a crate entering the card that fits it
 const GRACIE = { left: -66, top: 76 } // in 384 px space, like compose-card-art.cjs
 
 const PAL = {
@@ -204,14 +204,9 @@ function card(row, t) {
   }
 }
 
-function lift(t) {
+// Platforms sit behind the crates that slide off them.
+function platforms(t) {
   const { x, w, bottom, top, speed, gap } = LIFT
-  // rails, with chain marks moving up with the platforms
-  for (const rx of [x - 6, x + w]) {
-    rect(rx, top - 6, 6, bottom - top + 9, 'k')
-    for (let y = top; y < bottom; y += 3) cell(rx + (rx < x ? 3 : 0), y, mod(y + t * speed, 36) < 18 ? 'S' : 'e')
-  }
-  // platforms
   for (let j = 0; j < 6; j++) {
     const a = mod(t, gap) + j * gap
     const y = bottom - a * speed
@@ -219,6 +214,15 @@ function lift(t) {
     rect(x - 3, y, w + 6, 3, 't')
     rect(x - 3, y + 3, w + 6, 3, 'T')
     rect(x, y + 6, w, 3, 'k')
+  }
+}
+
+function lift(t) {
+  const { x, w, bottom, top, speed } = LIFT
+  // rails, with chain marks moving up with the platforms
+  for (const rx of [x - 6, x + w]) {
+    rect(rx, top - 6, 6, bottom - top + 9, 'k')
+    for (let y = top; y < bottom; y += 3) cell(rx + (rx < x ? 3 : 0), y, mod(y + t * speed, 36) < 18 ? 'S' : 'e')
   }
   // housing on top with a running light
   rect(x - 9, 6, w + 18, 21, 'k')
@@ -362,6 +366,7 @@ function scene(t) {
   twinkles(t)
   wheel(57, 51, (t * Math.PI) / 4 / N) // one spoke spacing a loop
   rackBack()
+  platforms(t)
   crates(t, 'slide')
   ROWS.forEach((row) => card(row, t))
   rackFront(t)
