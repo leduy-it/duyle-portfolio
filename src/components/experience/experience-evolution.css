@@ -18,15 +18,15 @@
    full height; quarter ticks sit on the axis only. */
 .evo-chart {
   --month: 17px; --line: rgb(var(--border) / .8);
-  position: relative; min-width: calc(var(--years) * 12 * var(--month)); padding-bottom: 6px;
-  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / calc(100% / var(--years)) 100% repeat-x;
+  position: relative; min-width: calc(var(--months) * var(--month)); padding-bottom: 6px;
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--year-w) 100% repeat-x;
 }
 .evo-axis {
-  display: grid; grid-template-columns: repeat(var(--years), 1fr); margin: 0; padding: 0 0 8px; list-style: none;
+  display: grid; margin: 0; padding: 0 0 8px; list-style: none;
   border-bottom: 2px solid rgb(var(--accent) / .45);
-  background: linear-gradient(90deg, rgb(var(--accent) / .35) 1px, transparent 1px) 0 100% / calc(100% / var(--years) / 4) 7px repeat-x;
+  background: linear-gradient(90deg, rgb(var(--accent) / .35) 1px, transparent 1px) 0 100% / calc(var(--year-w) / 4) 7px repeat-x;
 }
-.evo-axis li { padding-left: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: rgb(var(--text-primary)); }
+.evo-axis li { min-width: 0; padding-left: 8px; white-space: nowrap; font-size: 20px; font-weight: 600; line-height: 1.2; color: rgb(var(--text-primary)); }
 
 .evo-roles, .evo-awards { position: relative; margin: 0; padding: 0; list-style: none; }
 .evo-roles { display: grid; gap: 10px; padding-top: 18px; container-type: inline-size; }
@@ -53,8 +53,14 @@
 .evo-role-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
 .evo-gracie { position: absolute; right: 4px; bottom: 9px; }
 
-.evo-awards { height: 116px; margin-top: 20px; border-top: 1px dashed var(--line); }
-.evo-award { position: absolute; top: 0; left: var(--at); width: min(260px, 40%); }
+.evo-awards { --row: 104px; height: calc(var(--row) * 2 + 8px); margin-top: 20px; border-top: 1px dashed var(--line); }
+.evo-award { position: absolute; top: calc(var(--lane) * var(--row)); left: var(--at); width: min(260px, 40%); }
+/* A thin stem ties a second-row award back to the axis. */
+.evo-award::before {
+  content: ''; position: absolute; top: calc(var(--lane) * var(--row) * -1); left: 0; height: calc(var(--lane) * var(--row));
+  border-left: 1px dashed rgb(var(--accent-warm, 255 153 51) / .5);
+}
+.evo-award[data-flip]::before { left: auto; right: 0; }
 .evo-award[data-flip] { left: auto; right: calc(100% - var(--at)); text-align: right; }
 .evo-award-link {
   position: relative; display: grid; gap: 2px; padding: 14px 0 0 14px; color: inherit; text-decoration: none;
@@ -80,7 +86,7 @@
 /* "Now": a dashed line through the chart at the end of the current month. */
 .evo-now { position: absolute; top: 0; bottom: 0; left: var(--at); width: 0; border-left: 1px dashed rgb(var(--accent) / .7); pointer-events: none; }
 .evo-now span {
-  position: absolute; top: 4px; right: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .16em;
+  position: absolute; bottom: 2px; right: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .16em;
   color: rgb(var(--accent));
 }
 @media (prefers-reduced-motion: reduce) { .evo-bar, .evo-stop-title { transition: none; } }

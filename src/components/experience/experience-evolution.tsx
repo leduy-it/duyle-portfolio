@@ -76,19 +76,20 @@ export function ExperienceEvolution() {
   const vi = locale === 'vi'
   // "Now" comes from the clock only in the browser; the server and hydration use the data's end.
   const now = useSyncExternalStore(noSubscribe, clientMonth, () => dataEnd)
+  const nowAt = now + 1 // the end of the current month
+  const lastYear = Math.floor(now / 12)
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
+  const start = firstYear * 12
+  // The axis ends at now, so a new year adds only the months that have passed.
+  const total = nowAt - start
+  const pct = (m: number) => `${((m - start) / total) * 100}%`
+
   // When the chart is wider than the screen, open it at "now"; older years are a swipe back.
   const track = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = track.current
     if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth
   }, [now])
-
-  const lastYear = Math.floor(now / 12)
-  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
-  const start = firstYear * 12
-  const total = years.length * 12
-  const pct = (m: number) => `${((m - start) / total) * 100}%`
-  const nowAt = now + 1 // the end of the current month
 
   return (
     <section className="evo" aria-labelledby="evo-title" data-unfold="">
@@ -102,8 +103,8 @@ export function ExperienceEvolution() {
         </p>
       </div>
       <div ref={track} className="evo-track" tabIndex={0} aria-label={vi ? 'Dòng thời gian theo tháng' : 'Timeline by month'}>
-        <div className="evo-chart" style={{ '--years': years.length } as React.CSSProperties}>
-          <ol className="evo-axis" aria-hidden="true">
+        <div className="evo-chart" style={{ '--months': total, '--year-w': `${(12 / total) * 100}%` } as React.CSSProperties}>
+          <ol className="evo-axis" aria-hidden="true" style={{ gridTemplateColumns: years.map((y) => `${Math.min(12, nowAt - y * 12)}fr`).join(' ') }}>
             {years.map((year) => <li key={year}>{year}</li>)}
           </ol>
 
@@ -132,11 +133,12 @@ export function ExperienceEvolution() {
           </ol>
 
           <ol className="evo-awards" aria-label={vi ? 'Giải thưởng' : 'Awards'}>
-            {awards.map((a) => {
-              // Marks near the right edge hang their label to the left so it stays on the chart.
+            {awards.map((a, i) => {
+              // Marks near the right edge hang their label to the left so it stays on the chart, and
+              // neighbours alternate between two rows so their labels never meet.
               const flip = (a.at - start) / total > 0.7
               return (
-                <li key={a.slug} className="evo-award" data-flip={flip || undefined} style={{ '--at': pct(a.at + (a.exact ? 0.5 : 0)) } as React.CSSProperties}>
+                <li key={a.slug} className="evo-award" data-flip={flip || undefined} style={{ '--at': pct(a.at + (a.exact ? 0.5 : 0)), '--lane': i % 2 } as React.CSSProperties}>
                   <Link href={`/experience/${a.slug}`} className="evo-award-link">
                     <span className="evo-dot" aria-hidden="true" />
                     <span className="evo-meta">{vi ? 'Giải thưởng' : 'Award'} · {a.label}</span>
