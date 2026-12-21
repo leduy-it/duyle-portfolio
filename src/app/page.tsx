@@ -20,8 +20,9 @@ const profile = {
 const article = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
-  name: 'Cộng tác giữa con người và trí tuệ nhân tạo: Phân tích tổng hợp đa ngành',
-  url: 'https://jabes.ueh.edu.vn/Home/SearchArticle?article_Id=6b00591d-9202-4832-8977-507b4968814d',
+  name: 'Human–AI Collaboration: A Multidisciplinary Meta-Analysis',
+  alternativeHeadline: 'Cộng tác giữa con người và trí tuệ nhân tạo: Phân tích tổng hợp đa ngành',
+  url: 'https://submit-jabes.ueh.edu.vn/index.php/jabes/en/article/view/1511',
   datePublished: '2026-09',
   author: [
     { '@type': 'Person', name: 'Ngô Minh Vũ' },

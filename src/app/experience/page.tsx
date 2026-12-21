@@ -5,6 +5,7 @@ import { ExperienceCard } from '@/components/experience/experience-card'
 import { ExperienceTimelineReveal } from '@/components/experience/experience-timeline-reveal'
 import { useLocale } from '@/lib/i18n'
 import experienceData from '@/data/experience.json'
+import { PublicationList } from '@/components/publications/publication-list'
 import styles from '@/components/experience/experience-page.module.css'
 
 const HERO_CHECKSUM = '0x7D3'
@@ -202,6 +203,11 @@ export default function ExperiencePage() {
             )
           })}
         </div>
+
+        <PublicationList
+          headingId="experience-publications-heading"
+          className="mb-8 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.65)] p-5 sm:p-7"
+        />
 
         {whatsNext ? (
           <ExperienceTimelineReveal

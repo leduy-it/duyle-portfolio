@@ -79,7 +79,7 @@ export function ExperienceGallery({ heading, items, locale }: ExperienceGalleryP
                 ? '(min-width: 1024px) 896px, 100vw'
                 : '(min-width: 1024px) 292px, (min-width: 768px) 50vw, 100vw'
             }
-            quality={95}
+            quality={90}
             priority={isSingle && index === 0}
             onLoad={() => setLoaded((current) => ({ ...current, [imageKey]: true }))}
           />
