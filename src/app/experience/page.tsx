@@ -204,11 +204,6 @@ export default function ExperiencePage() {
           })}
         </div>
 
-        <PublicationList
-          headingId="experience-publications-heading"
-          className="mb-8 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.65)] p-5 sm:p-7"
-        />
-
         {whatsNext ? (
           <ExperienceTimelineReveal
             delay={0.08}
@@ -217,6 +212,11 @@ export default function ExperiencePage() {
             <ExperienceCard entry={whatsNext} />
           </ExperienceTimelineReveal>
         ) : null}
+
+        <PublicationList
+          headingId="experience-publications-heading"
+          className="mt-8 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.65)] p-5 sm:p-7"
+        />
       </div>
     </main>
   )
