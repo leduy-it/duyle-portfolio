@@ -212,6 +212,65 @@
   },
   {
     "id": "004",
+    "slug": "mlops-platform",
+    "title": "Kubernetes MLOps Platform",
+    "title_vi": "Nền tảng MLOps trên Kubernetes",
+    "company": "Confidential ML platform",
+    "dates": "",
+    "quote": "A training job should land on a GPU that really has the memory for it, and its data should come straight from storage.",
+    "quote_vi": "Job training nên rơi vào đúng GPU còn đủ bộ nhớ, và dữ liệu nên được kéo thẳng từ storage.",
+    "missions": [
+      "Built a Kubernetes MLOps platform for vision training with VRAM-aware scheduling, so jobs are placed by the GPU memory they need.",
+      "Datasets are pulled directly from MinIO object storage, with versioned datasets and object-storage transfers behind the training and evaluation workflows.",
+      "Kept the API consistent across the portal, the CLI and the Python SDK.",
+      "The employer, customer and system names stay confidential."
+    ],
+    "missions_vi": [
+      "Xây dựng nền tảng MLOps trên Kubernetes cho training thị giác máy tính, với cơ chế lập lịch theo VRAM: job được xếp theo lượng bộ nhớ GPU nó cần.",
+      "Dataset được kéo trực tiếp từ object storage MinIO, với dataset có phiên bản và các luồng chuyển dữ liệu phục vụ workflow training và evaluation.",
+      "Giữ API nhất quán giữa portal, CLI và Python SDK.",
+      "Tên công ty, khách hàng và hệ thống được giữ kín."
+    ],
+    "skills": [
+      "Kubernetes",
+      "MLOps",
+      "MinIO",
+      "GPU scheduling",
+      "Python SDK"
+    ],
+    "image": "",
+    "logo": null,
+    "checksum": "0x5D0"
+  },
+  {
+    "id": "005",
+    "slug": "zalo-ai-challenge",
+    "title": "Winner – LifeMate Track",
+    "title_vi": "Thắng giải – Track LifeMate",
+    "company": "Zalo AI Challenge 2026",
+    "dates": "2026",
+    "quote": "Won the LifeMate track with Team TrustedAI: Vietnamese tool-calling agents, checked against evidence.",
+    "quote_vi": "Thắng track LifeMate cùng Team TrustedAI: agent gọi tool bằng tiếng Việt, được kiểm chứng bằng bằng chứng.",
+    "missions": [
+      "Winner of the LifeMate track at Zalo AI Challenge 2026, with Team TrustedAI.",
+      "Worked on Vietnamese tool-calling agents, synthetic data, evidence checks and artifact reproducibility."
+    ],
+    "missions_vi": [
+      "Thắng giải track LifeMate tại Zalo AI Challenge 2026, cùng Team TrustedAI.",
+      "Làm về agent gọi tool tiếng Việt, dữ liệu tổng hợp, kiểm chứng bằng chứng và khả năng tái lập artifact."
+    ],
+    "skills": [
+      "Agents",
+      "Tool calling",
+      "Vietnamese",
+      "Synthetic data"
+    ],
+    "image": "",
+    "logo": null,
+    "checksum": "0x2E6"
+  },
+  {
+    "id": "006",
     "slug": "soict-hackathon",
     "title": "3rd Prize – Vietnamese Handwritten Recognition",
     "title_vi": "3rd Prize – Vietnamese Handwritten Recognition",
@@ -263,7 +322,7 @@
     ]
   },
   {
-    "id": "005",
+    "id": "007",
     "slug": "hcmc-dost-award",
     "title": "Outstanding Innovation & Startup Project 2025",
     "title_vi": "Outstanding Innovation & Startup Project 2025",
@@ -291,7 +350,7 @@
     "checksum": "0x6C3"
   },
   {
-    "id": "006",
+    "id": "008",
     "slug": "whats-next",
     "title": "What's Next?",
     "title_vi": "What's Next?",

@@ -23,6 +23,14 @@ const BENTO_CARD_LAYOUT: Record<
     className: 'lg:col-span-5',
     variant: 'narrow',
   },
+  'mlops-platform': {
+    className: 'lg:col-span-5',
+    variant: 'narrow',
+  },
+  'zalo-ai-challenge': {
+    className: 'lg:col-span-7',
+    variant: 'wide',
+  },
   'soict-hackathon': {
     className: 'lg:col-span-5',
     variant: 'narrow',
