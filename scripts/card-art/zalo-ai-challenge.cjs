@@ -8,7 +8,7 @@
 // No letters, logos or brand marks.
 const sharp = require('sharp')
 
-const ROOT = 'public/pets/hatch-pet-plus/bunny'
+const ROOT = process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny'
 const OUT = process.argv[2] || 'public/images/experience/art'
 const SLUG = 'zalo-ai-challenge'
 const W = 384

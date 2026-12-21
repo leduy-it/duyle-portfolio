@@ -69,3 +69,4 @@ tasks/
 
 # Local upstream research checkouts
 /reference/checkouts/
+scripts/card-art/.sprites/

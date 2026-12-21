@@ -10,7 +10,7 @@ const fs = require('fs')
 const path = require('path')
 const sharp = require('sharp')
 
-const ROOT = 'public/pets/hatch-pet-plus/bunny'
+const ROOT = process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny'
 const OUT = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'public/images/experience/art'
 const FRAMES_DIR = process.argv.includes('--frames') ? process.argv[process.argv.indexOf('--frames') + 1] : null
 const N = 24 // frames in the loop

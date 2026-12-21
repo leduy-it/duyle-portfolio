@@ -2,6 +2,7 @@
 
 import { publications } from '@/data/publications'
 import { useLocale } from '@/lib/i18n'
+import { OrgLogo } from '@/components/experience/org-logo'
 
 interface PublicationListProps {
   headingId: string
@@ -32,8 +33,9 @@ export function PublicationList({ headingId, heading = 'Publications', className
                   paper.title
                 )}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[rgb(var(--text-secondary))] sm:text-sm">
-                <span className="italic">{by}</span> · {locale === 'vi' ? paper.detail_vi : paper.detail}
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-[rgb(var(--text-secondary))] sm:text-sm">
+                <OrgLogo id={paper.id} />
+                <span><span className="italic">{by}</span> · {locale === 'vi' ? paper.detail_vi : paper.detail}</span>
               </p>
               {paper.authors ? (
                 <p className="mt-1 text-xs leading-relaxed text-[rgb(var(--text-muted))]">
@@ -43,6 +45,14 @@ export function PublicationList({ headingId, heading = 'Publications', className
                       {name === 'Lê Văn Duy' ? <strong className="font-semibold text-[rgb(var(--text-secondary))]">{name}</strong> : name}
                     </span>
                   ))}
+                </p>
+              ) : null}
+              {paper.note ? (
+                <p className="mt-1 text-xs leading-relaxed text-[rgb(var(--text-muted))]">{locale === 'vi' ? paper.note_vi : paper.note}</p>
+              ) : null}
+              {paper.doi ? (
+                <p className="mt-1 text-xs">
+                  <a className="text-[rgb(var(--accent))] hover:underline" href={paper.url} target="_blank" rel="noopener noreferrer">DOI {paper.doi}</a>
                 </p>
               ) : null}
             </li>

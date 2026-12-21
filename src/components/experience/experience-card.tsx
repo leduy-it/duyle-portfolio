@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { OrgLogo, TalotraceNote, MascotTag } from './org-logo'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -365,6 +366,24 @@ function ExperienceLogo({
 
   const art = isCardArt(entry.image)
 
+  if (art) {
+    return (
+      <LogoFrameShell size={size} art>
+        <picture className="relative block h-full w-full">
+          <source media="(prefers-reduced-motion: reduce)" srcSet={entry.image} />
+          <img
+            src={entry.image.replace(/\.webp$/, '-motion.webp')}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+            style={{ imageRendering: 'pixelated' }}
+          />
+        </picture>
+      </LogoFrameShell>
+    )
+  }
+
   return (
     <LogoFrameShell size={size} art={art}>
       <div className="relative h-full w-full">
@@ -578,7 +597,7 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
       </div>
 
       <div className="relative grid gap-0 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <div className="flex items-center justify-center border-b border-[rgb(var(--border)/0.85)] px-6 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
+        <div className="flex flex-col items-center justify-center border-b border-[rgb(var(--border)/0.85)] px-6 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
           {shouldReduceMotion ? (
             <ExperienceLogo entry={entry} title={title} size="featured" />
           ) : (
@@ -589,14 +608,16 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
               <ExperienceLogo entry={entry} title={title} size="featured" />
             </motion.div>
           )}
+          <MascotTag id={entry.slug} vi={locale === 'vi'} />
         </div>
 
         <div className="flex flex-col px-6 py-7 sm:px-8 sm:py-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[rgb(var(--text-muted))]">
             {entry.dates ? <span>{entry.dates}</span> : null}
             <span className="text-[rgb(var(--border-muted))]">·</span>
-            <span className="text-[rgb(var(--accent))]">{entry.company}</span>
+            <span className="inline-flex items-center gap-2 text-[rgb(var(--accent))]"><OrgLogo id={entry.slug} />{entry.company}</span>
           </div>
+          {entry.slug === 'growtrics' ? <p className="mt-3"><TalotraceNote vi={locale === 'vi'} link={false} /></p> : null}
 
           <div className="relative mt-5 inline-block pb-3">
             <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-[rgb(var(--text-primary))] transition-colors duration-300 group-hover:text-[rgb(var(--text-primary))] sm:text-[2.15rem]">
@@ -683,8 +704,8 @@ function CompactCard({
     : 'text-[1.35rem] leading-[1.12]'
   const logoSize: PixelLogoSize = isWide ? 'detail' : 'compact'
   const logoPanelClass = isWide
-    ? 'flex min-h-[15rem] items-center justify-center border-b border-[rgb(var(--border)/0.76)] px-7 py-8 lg:min-h-full lg:border-b-0 lg:border-r lg:px-8'
-    : 'flex min-h-[12.5rem] items-center justify-center border-b border-[rgb(var(--border)/0.76)] px-6 py-6'
+    ? 'flex min-h-[15rem] flex-col items-center justify-center border-b border-[rgb(var(--border)/0.76)] px-7 py-8 lg:min-h-full lg:border-b-0 lg:border-r lg:px-8'
+    : 'flex min-h-[12.5rem] flex-col items-center justify-center border-b border-[rgb(var(--border)/0.76)] px-6 py-6'
   const contentClass = isWide
     ? 'flex min-h-full flex-col px-6 py-6 sm:px-7 sm:py-7 lg:px-8'
     : 'flex flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6'
@@ -727,6 +748,7 @@ function CompactCard({
                 <ExperienceLogo entry={entry} title={title} size={logoSize} />
               </motion.div>
             )}
+            <MascotTag id={entry.slug} vi={locale === 'vi'} />
           </div>
 
           <div className={contentClass}>
@@ -747,8 +769,9 @@ function CompactCard({
             </div>
 
             <p
-              className={`mt-1 font-mono text-[12px] font-semibold uppercase tracking-[0.18em] ${accentTextClass}`}
+              className={`mt-1 flex flex-wrap items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.18em] ${accentTextClass}`}
             >
+              <OrgLogo id={entry.slug} />
               {entry.company}
             </p>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { createCarrotPlay } from './carrot-play'
+import { showLevel } from './gracie-level'
 
 const CELL = 24
 const LIFE_MS = 700
@@ -82,7 +83,13 @@ export function PixelTrail() {
       freeCells.set(key, ok)
       return ok
     }
-    const play = createCarrotPlay(CELL, free)
+    // A level-up makes the companion glow for a moment (gracie-motion.css).
+    const play = createCarrotPlay(CELL, free, () => {
+      const launcher = document.querySelector<HTMLElement>('.gracie-launcher')
+      if (!launcher) return
+      launcher.dataset.levelup = ''
+      window.setTimeout(() => { delete launcher.dataset.levelup }, 1600)
+    })
     let lastFrame = 0
     const light = (x: number, y: number, now: number, boost = 0) => {
       const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL)
@@ -213,6 +220,7 @@ export function PixelTrail() {
         ctx.clearRect(0, 0, node.width, node.height)
       }
     }
+    showLevel() // her outfit shows for every visitor who has earned one, touch screens included
     sync()
     fine.addEventListener('change', sync)
     still.addEventListener('change', sync)

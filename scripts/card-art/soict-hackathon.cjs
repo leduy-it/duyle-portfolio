@@ -9,7 +9,7 @@
 const sharp = require('sharp')
 const fs = require('fs')
 
-const ROOT = 'public/pets/hatch-pet-plus/bunny'
+const ROOT = process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny'
 const OUT = process.argv[2] || 'public/images/experience/art'
 const FRAMES = process.argv[3]
 const SLUG = 'soict-hackathon'
