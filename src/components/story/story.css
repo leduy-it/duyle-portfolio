@@ -294,3 +294,6 @@ html:not([data-intro='seen']) .gracie-boot { display: none; }
   .story-timeline[data-pose] .story-timeline-gracie.is-rest { display: block; }
 }
 .story-flow-placeholder { min-height: 120vh; }
+
+/* The secret hint card shares the bottom-left corner: while it is open, back-to-top steps aside. */
+html:has([data-secret-hint]) .back-to-top { opacity: 0; pointer-events: none; }
