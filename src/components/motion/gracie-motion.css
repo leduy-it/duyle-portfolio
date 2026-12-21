@@ -121,7 +121,7 @@ html[data-companion-yield='tuck'] .gracie-companion:not([data-open='true']) :is(
 
 @media (hover: hover) and (pointer: fine) {
   /* The pointer is a pixel carrot; its tip (top-left) is the hot spot. Gracie notices it. */
-  html { cursor: url('/cursors/carrot.svg') 0 0, url('/cursors/pixel-arrow.svg') 1 1, auto; }
+  html { cursor: url('/cursors/carrot.svg') 2 2, url('/cursors/pixel-arrow.svg') 1 1, auto; }
   /* Zero specificity: any component that sets its own cursor (grab, not-allowed, crosshair) still wins. */
   :where(a[href], button:not(:disabled), [role='button'], summary, label[for], select, [data-cursor='pointer']) {
     cursor: url('/cursors/pixel-hand.svg') 8 1, pointer;
