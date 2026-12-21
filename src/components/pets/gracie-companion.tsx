@@ -184,9 +184,23 @@ export function GracieCompanion() {
       if (!response.ok) throw await chatResponseError(response)
       if (!response.body) throw new Error('unavailable')
       let replySources: ChatSource[] = []
-      await consumeChatStream(response.body, (content) => {
-        if (requestId.current === id) updateTurns([...history, { role: 'assistant', content, sources:replySources }])
+      // Paint at most once per frame: tokens can arrive faster than the screen refreshes.
+      let pending: string | null = null
+      let frame = 0
+      const paint = () => {
+        frame = 0
+        if (pending === null || requestId.current !== id) return
+        const content = pending
+        pending = null
+        updateTurns([...history, { role: 'assistant', content, sources: replySources }])
+      }
+      const finalText = await consumeChatStream(response.body, (content) => {
+        if (requestId.current !== id) return
+        pending = content
+        if (!frame) frame = requestAnimationFrame(paint)
       }, sources => { replySources = sources })
+      if (frame) cancelAnimationFrame(frame)
+      if (requestId.current === id && finalText) updateTurns([...history, { role: 'assistant', content: finalText, sources: replySources }])
       if (requestId.current === id) setPose('ready')
     } catch (error) {
       if (requestId.current !== id) return
@@ -300,7 +314,7 @@ export function GracieCompanion() {
             {turns.map((turn, i) => (
               <div key={i} className={`gracie-message gracie-message-${turn.role}`}>
                 {turn.content ? (
-                  turn.role === 'user' ? turn.content : <><ChatReplyText sources={turn.sources} text={turn.content.replace(/^\[(?:Michael's agent|Duy's agent|trợ lí của Duy)\]\s*/i, '')} onNavigate={navigate} /><ChatReplyCards text={turn.content} question={turns.slice(0,i).reverse().find(t => t.role === 'user')?.content} vi={vi} streaming={busy && i === turns.length-1} onNavigate={navigate} /></>
+                  turn.role === 'user' ? turn.content : <><ChatReplyText sources={turn.sources} text={turn.content.replace(/^\[(?:Michael's agent|Duy's agent|trợ lí của Duy)\]\s*/i, '')} onNavigate={navigate} writing={busy && i === turns.length - 1} still={prefersReducedMotion} /><ChatReplyCards text={turn.content} question={turns.slice(0,i).reverse().find(t => t.role === 'user')?.content} vi={vi} streaming={busy && i === turns.length-1} onNavigate={navigate} /></>
                 ) : (
                   <span className="gracie-typing" aria-label={vi ? 'Đang nghĩ' : 'Thinking'}>
                     <i />

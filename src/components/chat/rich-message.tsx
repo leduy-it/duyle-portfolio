@@ -4,13 +4,84 @@ import { validChatSources, type ChatSource } from '@/lib/chat/sources'
 import { replyLanguage } from '@/lib/chat/language'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { cardsFromReply, safeChatHref, type ChatCard } from '@/lib/chat/catalog'
 import './rich-message.css'
+import './chat-ink.css'
 
-export function ChatReplyText({ text, sources, onNavigate, trailing }: { text: string; sources?: ChatSource[]; onNavigate?: (newTab?: boolean) => void; trailing?: ReactNode }) {
+/** How long freshly written text keeps its ink effect before it becomes plain text. */
+const INK_MS = 560
+/** How long Gracie stays for her finishing flourish after the stream ends. */
+const FLOURISH_MS = 720
+
+type InkChunk = { start: number; end: number; born: number }
+
+/**
+ * Tracks the text that arrived in the last INK_MS as a few chunks (at most one per painted frame), so the
+ * newest characters can be drawn as fresh ink while everything older is a single plain string.
+ * The DOM never grows with the answer: old chunks fold back into plain text on the next render.
+ */
+function useInk(length: number, writing: boolean) {
+  const [chunks, setChunks] = useState<InkChunk[]>([])
+  const seen = useRef(length)
+  // Runs before paint, so new text is never painted plain first.
+  useLayoutEffect(() => {
+    const previous = seen.current
+    seen.current = length
+    const now = performance.now()
+    setChunks(list => {
+      if (length < previous) return []
+      const kept = list.filter(chunk => now - chunk.born < INK_MS)
+      return writing && length > previous ? [...kept, { start: previous, end: length, born: now }] : kept
+    })
+  }, [length, writing])
+  // After the last token, fold the remaining ink back once its animation has played.
+  useEffect(() => {
+    if (writing) return
+    const timer = window.setTimeout(() => setChunks(list => (list.length ? [] : list)), INK_MS)
+    return () => window.clearTimeout(timer)
+  }, [writing])
+  return chunks
+}
+
+/** Small Gracie at the writing head: follows the caret across lines and wraps, then signs off. */
+function GracieWriter({ anchor, writing }: { anchor: RefObject<HTMLSpanElement | null>; writing: boolean }) {
+  const self = useRef<HTMLSpanElement>(null)
+  const [present, setPresent] = useState(writing)
+  if (writing && !present) setPresent(true)
+  useEffect(() => {
+    if (writing || !present) return
+    const timer = window.setTimeout(() => setPresent(false), FLOURISH_MS)
+    return () => window.clearTimeout(timer)
+  }, [writing, present])
+  // One read and one write per painted frame: place Gracie just right of the caret, inside the text column.
+  useLayoutEffect(() => {
+    const node = self.current, mark = anchor.current
+    const host = node?.offsetParent as HTMLElement | null
+    if (!node || !mark || !host || !writing) return
+    const box = host.getBoundingClientRect(), caret = mark.getBoundingClientRect()
+    const width = node.offsetWidth, height = node.offsetHeight
+    const x = Math.min(caret.right - box.left + 3, host.clientWidth - width)
+    const y = caret.top - box.top + caret.height / 2 - height / 2 - 1
+    node.style.transform = `translate3d(${Math.max(0, x).toFixed(1)}px, ${y.toFixed(1)}px, 0)`
+    node.dataset.placed = 'true'
+  })
+  if (!present) return null
+  return <span ref={self} className="chat-writer" data-state={writing ? 'writing' : 'done'} aria-hidden="true"><i /></span>
+}
+
+export function ChatReplyText({ text, sources, onNavigate, trailing, writing = false, still = false }: {
+  text: string; sources?: ChatSource[]; onNavigate?: (newTab?: boolean) => void; trailing?: ReactNode
+  /** The reply is still streaming: draw fresh text as ink and let Gracie write it. */
+  writing?: boolean
+  /** Reduced motion: plain text, no Gracie at the caret. */
+  still?: boolean
+}) {
   const verified = validChatSources(sources)
   const clean = text.replace(/\[\[(?:card:)?[a-z0-9-]+\]\]/gi, '').replace(/\[\[[^\]]*$/, '')
+  const animate = !still
+  const ink = useInk(clean.length, writing && animate)
+  const anchor = useRef<HTMLSpanElement>(null)
   const pieces: ReactNode[] = []
   const pattern = /\[([^\]]+)\]\(([^)]+)\)/g
   let cursor = 0
@@ -20,8 +91,18 @@ export function ChatReplyText({ text, sources, onNavigate, trailing }: { text: s
     pieces.push(href ? <Link className="chat-inline-link" href={href} key={match.index} onClick={() => onNavigate?.()}>{match[1]}</Link> : match[1])
     cursor = match.index! + match[0].length
   }
-  pieces.push(clean.slice(cursor))
-  return <>{pieces}{trailing}{verified.length > 0 && <span className="mt-3 block space-y-1 border-t border-[rgb(var(--border))] pt-2 text-xs" data-web-sources>{verified.map((source,index) => <a key={source.url} className="chat-inline-link block" href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title} ↗</a>)}</span>}</>
+  // Fresh ink only ever lives in the trailing plain text, after the last link.
+  const tail = clean.slice(cursor)
+  const live = animate ? ink.filter(chunk => chunk.end > cursor) : []
+  if (live.length) {
+    const from = Math.max(cursor, live[0].start)
+    pieces.push(clean.slice(cursor, from))
+    for (const chunk of live) {
+      const start = Math.max(from, chunk.start)
+      if (chunk.end > start) pieces.push(<span className="chat-ink" key={`ink-${chunk.start}`}>{clean.slice(start, chunk.end)}</span>)
+    }
+  } else pieces.push(tail)
+  return <>{pieces}{trailing}{animate && (writing || ink.length > 0) && <span ref={anchor} className="chat-ink-anchor" />}{animate && <GracieWriter anchor={anchor} writing={writing} />}{verified.length > 0 && <span className="mt-3 block space-y-1 border-t border-[rgb(var(--border))] pt-2 text-xs" data-web-sources>{verified.map((source,index) => <a key={source.url} className="chat-inline-link block" href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title} ↗</a>)}</span>}</>
 }
 
 export function ChatReplyCards({ text, question, vi, onNavigate, streaming = false }: {

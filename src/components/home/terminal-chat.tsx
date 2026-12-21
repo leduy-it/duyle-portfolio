@@ -766,7 +766,7 @@ export function TerminalChat() {
                               {msg.text}
                             </p>
                           ) : (
-                            <p className="whitespace-pre-wrap leading-relaxed text-[rgb(var(--text-primary))]">
+                            <p className="relative whitespace-pre-wrap leading-relaxed text-[rgb(var(--text-primary))]">
                               <span className="mr-2 text-[rgb(var(--text-muted))]">
                                 [{msg.time}]
                               </span>
@@ -788,10 +788,11 @@ export function TerminalChat() {
                                 </>
                               ) : (
                                 <>
-                                  <ChatReplyText text={msg.text} sources={msg.sources} onNavigate={persistChat} trailing={msg.streaming ? <span className="chat-cursor" aria-hidden="true" /> : null} />
+                                  <ChatReplyText text={msg.text} sources={msg.sources} onNavigate={persistChat} trailing={msg.streaming ? <span className="chat-cursor" aria-hidden="true" /> : null} writing={!!msg.streaming} still={reducedMotion} />
                                   {msg.streaming && (
                                     <span className="chat-trace" aria-hidden="true">
-                                      <ChatGracie mode="writing" still={reducedMotion} />
+                                      {/* Gracie rides the writing head; the trace keeps her only when motion is off. */}
+                                      {reducedMotion && <ChatGracie mode="writing" still />}
                                       <b>{t('chat.streamingTrace')}</b>
                                     </span>
                                   )}
