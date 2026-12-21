@@ -9,6 +9,8 @@
  * then slides under it. Nothing here handles events or blocks clicks: the trail owns the listeners.
  */
 
+import { eatCarrot, readCarrots, LEVEL_STEPS } from './gracie-level'
+
 type Cell = { cx: number; cy: number }
 type Carrot = Cell & { x0: number; y0: number; x: number; y: number; born: number; tilt: number; eaten: number }
 type Spark = { x: number; y: number; vx: number; vy: number; born: number; life: number; kind: 'heart' | 'star' | 'crumb' }
@@ -30,7 +32,11 @@ const COLORS: Record<string, string> = { k: '#071013', h: '#ff6f9c', y: '#ffd54a
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
-export function createCarrotPlay(cell: number, free: (cx: number, cy: number) => boolean) {
+export function createCarrotPlay(cell: number, free: (cx: number, cy: number) => boolean, onLevelUp?: (level: number) => void) {
+  // Her level now; from level 3 she glitters as she runs. A level-up shows "LV n" for a moment.
+  let level = 1 + LEVEL_STEPS.filter((n) => readCarrots() >= n).length
+  let banner: { text: string; x: number; y: number; born: number } | null = null
+  let glitterAt = 0
   const carrots: Carrot[] = []
   const sparks: Spark[] = []
   let runner: Runner | null = null
@@ -149,6 +155,17 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
       spray(r.x, r.y - 6, now, 'crumb', 4, 0.6)
       if (Math.random() < 0.5) spray(r.x, r.y - 12, now, 'heart', 1, 0.5)
       r.target = null
+      const up = eatCarrot()
+      if (up) {
+        level = up
+        spray(r.x, r.y - 14, now, 'star', 14, 1.35)
+        banner = { text: `LV ${up}`, x: r.x, y: r.y - 26, born: now }
+        onLevelUp?.(up)
+      }
+    }
+    if (level >= 3 && r.path.length && now - glitterAt > 260) {
+      glitterAt = now
+      sparks.push({ x: r.x + (Math.random() - 0.5) * 22, y: r.y - 6 - Math.random() * 18, vx: 0, vy: -18, born: now, life: 420, kind: 'star' })
     }
     if (now - r.born > 30_000) runner = null
   }
@@ -161,6 +178,23 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
       ctx.fillRect(Math.round(x + (i - row.length / 2) * size), Math.round(y + (j - rows.length / 2) * size), size, size)
     }))
     ctx.globalAlpha = 1
+  }
+
+  function drawBanner(ctx: CanvasRenderingContext2D, now: number) {
+    if (!banner) return
+    const age = (now - banner.born) / 1300
+    if (age >= 1) { banner = null; return }
+    const y = banner.y - age * 18
+    // Only over empty cells, like everything else here.
+    const { cx, cy } = cellOf(banner.x, y)
+    if (![-1, 0, 1].every((d) => onScreen({ cx: cx + d, cy }) && free(cx + d, cy))) return
+    ctx.save()
+    ctx.globalAlpha = Math.min(1, (1 - age) * 2)
+    ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, monospace'
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.lineWidth = 3; ctx.strokeStyle = '#071013'; ctx.strokeText(banner.text, banner.x, y)
+    ctx.fillStyle = '#ffd54a'; ctx.fillText(banner.text, banner.x, y)
+    ctx.restore()
   }
 
   function draw(ctx: CanvasRenderingContext2D, now: number) {
@@ -201,10 +235,11 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
         ctx.drawImage(sheet, frame * FRAME.w, row * FRAME.h, FRAME.w, FRAME.h * shown, r.x - SPRITE.w / 2, base - h - hop, SPRITE.w, h)
       }
     }
+    drawBanner(ctx, now)
   }
 
-  const active = () => carrots.length > 0 || sparks.length > 0 || runner !== null
-  const clear = () => { carrots.length = 0; sparks.length = 0; runner = null }
+  const active = () => carrots.length > 0 || sparks.length > 0 || runner !== null || banner !== null
+  const clear = () => { carrots.length = 0; sparks.length = 0; runner = null; banner = null }
 
   return { burst, pop, step, draw, active, clear }
 }

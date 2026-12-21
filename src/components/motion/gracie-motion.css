@@ -154,3 +154,53 @@ html[data-companion-yield='tuck'] .gracie-companion:not([data-open='true']) :is(
   }
   .gracie-launcher[data-carrot-over] .gracie-art { translate: 0 -5px; }
 }
+
+/* ---------- Gracie's level outfit (gracie-level.ts sets html[data-gracie-level]) ----------
+   Drawn in the same 192x208 frame as her sprite, so each piece sits on her. Shown only on the
+   bunny and only in standing poses; any other pose (running, sleeping, a different pet) fades it out. */
+.gracie-launcher { isolation: isolate; }
+.gracie-launcher::before, .gracie-launcher::after {
+  content: ''; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 192 / 208;
+  background: no-repeat center / 100% 100%; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+}
+.gracie-launcher::before { z-index: -1; } /* the cape hangs behind her */
+html[data-gracie-level='2'] .gracie-launcher::after { background-image: url('/pets/outfits/lv2.svg'); }
+html[data-gracie-level='3'] .gracie-launcher::after { background-image: url('/pets/outfits/lv3.svg'); }
+html[data-gracie-level='4'] .gracie-launcher::after { background-image: url('/pets/outfits/lv4.svg'); }
+html[data-gracie-level='5'] .gracie-launcher::after { background-image: url('/pets/outfits/lv5.svg'); }
+html[data-gracie-level='6'] .gracie-launcher::after { background-image: url('/pets/outfits/lv6.svg'); }
+html:is([data-gracie-level='4'], [data-gracie-level='5'], [data-gracie-level='6']) .gracie-launcher::before { background-image: url('/pets/outfits/cape.svg'); }
+html[data-gracie-level] .gracie-launcher:has(.gracie-pet-bunny:is(.gracie-pose-idle, .gracie-pose-greeting, .gracie-pose-waiting, .gracie-pose-ready))::after,
+html[data-gracie-level] .gracie-launcher:has(.gracie-pet-bunny:is(.gracie-pose-idle, .gracie-pose-greeting, .gracie-pose-waiting, .gracie-pose-ready))::before { opacity: 1; }
+html[data-gracie-level='6'] .gracie-launcher .gracie-pet-bunny { filter: drop-shadow(0 0 6px rgb(255 213 74 / .5)); }
+/* Her level, small, after her name. */
+html[data-gracie-level='2'] .gracie-name::after { content: ' · Lv 2'; }
+html[data-gracie-level='3'] .gracie-name::after { content: ' · Lv 3'; }
+html[data-gracie-level='4'] .gracie-name::after { content: ' · Lv 4'; }
+html[data-gracie-level='5'] .gracie-name::after { content: ' · Lv 5'; }
+html[data-gracie-level='6'] .gracie-name::after { content: ' · Lv 6'; }
+html[data-gracie-level] .gracie-name::after { color: #ffd54a; white-space: pre; }
+/* The moment she levels up: a warm glow and a hop. */
+@media (prefers-reduced-motion: no-preference) {
+  .gracie-launcher[data-levelup] .gracie-art { animation: gracie-levelup 1.5s cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes gracie-levelup {
+  0% { filter: drop-shadow(0 0 0 rgb(255 213 74 / 0)); translate: 0 0; }
+  20% { filter: drop-shadow(0 0 14px rgb(255 213 74 / .95)); translate: 0 -8px; }
+  45% { translate: 0 0; }
+  100% { filter: drop-shadow(0 0 0 rgb(255 213 74 / 0)); }
+}
+.light .gracie-name::after { color: #9a6b00; }
+/* The outfit moves with her: same lean, lift and level-up hop as her sprite, so nothing slips. */
+.gracie-launcher::before, .gracie-launcher::after { transform-origin: 50% 90%; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gracie-launcher::before, .gracie-launcher::after {
+    transition: opacity .25s ease, rotate .24s cubic-bezier(.2, 1.4, .4, 1), translate .24s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .gracie-launcher[data-carrot-near]::before, .gracie-launcher[data-carrot-near]::after { rotate: var(--carrot-lean, 0deg); translate: 0 -2px; }
+  .gracie-launcher[data-carrot-over]::before, .gracie-launcher[data-carrot-over]::after { translate: 0 -5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gracie-launcher[data-levelup]::before, .gracie-launcher[data-levelup]::after { animation: gracie-levelup-hop 1.5s cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes gracie-levelup-hop { 20% { translate: 0 -8px; } 45%, 100% { translate: 0 0; } }

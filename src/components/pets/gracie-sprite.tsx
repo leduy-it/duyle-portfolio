@@ -28,7 +28,9 @@ export function GracieSprite({
   reducedMotion?: boolean
   className?: string
 }) {
-  if (!reducedMotion && (pose === 'rest' || pose === 'sleep') && motionCatalog[pet]?.[pose]) return <span className={`gracie-art ${className}`}><MotionPet pet={pet} clip={pose} /></span>
+  // Pet and pose classes let level outfits show only on standing Gracie (see gracie-motion.css).
+  const tags = `gracie-pet-${pet} gracie-pose-${pose}`
+  if (!reducedMotion && (pose === 'rest' || pose === 'sleep') && motionCatalog[pet]?.[pose]) return <span className={`gracie-art ${tags} ${className}`}><MotionPet pet={pet} clip={pose} /></span>
   return (
     <AtlasPet
       pet={pet}
@@ -36,7 +38,7 @@ export function GracieSprite({
       lane={lanes[pose]}
       reducedMotion={reducedMotion}
       follow
-      className={`gracie-art ${className}`}
+      className={`gracie-art ${tags} ${className}`}
     />
   )
 }
