@@ -2,6 +2,16 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.6.0 · 2026-12-22 · Big cards again, pre-Gracie, Gracie levels up
+
+PR #31.
+
+- Experience goes back to the big cards; the rows from v2.5.0 felt too packed. Each card now plays its moving pixel scene, with a small official logo beside the company name. Growtrics notes Talotrace in one line. Detail pages show the same scene, logo and note.
+- Before Growtrics there was no Gracie yet: older cards show her earlier drafts (pre-Gracie v0.1 to v0.9), same frames, different fur, each labelled under its picture.
+- Publications show the JABES logo, the author note and the DOI.
+- A rounder carrot pointer with ridges and a leafy top, instead of one that looked like a sword.
+- Gracie levels up from the carrots she eats in the click play (5, 15, 30, 60, 100): scarf, flower, cape, crown, then sparkles. A level-up glows and hops, a small "LV n" rises over empty cells, and from level 3 she glitters as she runs. The level is kept in this browser only.
+
 ## v2.5.0 · 2026-12-21 · Rows that open, moving pictures, carrot play
 
 PR #30.
