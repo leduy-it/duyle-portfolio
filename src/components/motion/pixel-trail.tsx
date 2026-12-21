@@ -220,7 +220,7 @@ export function PixelTrail() {
         ctx.clearRect(0, 0, node.width, node.height)
       }
     }
-    showLevel() // her outfit shows for every visitor who has earned one, touch screens included
+    showLevel() // her level shows for every visitor who has earned one, touch screens included
     sync()
     fine.addEventListener('change', sync)
     still.addEventListener('change', sync)
