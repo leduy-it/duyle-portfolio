@@ -30,3 +30,12 @@ export const storyFlow = {
 export function useStoryFlowRoot(): string | null {
   return useSyncExternalStore(storyFlow.subscribe, storyFlow.get, () => null)
 }
+
+// Back/Forward into the story should land where the reader left it, not at the top of About.
+let lastPopAt = -Infinity
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => { lastPopAt = performance.now() })
+}
+export function cameBackJustNow(): boolean {
+  return typeof performance !== 'undefined' && performance.now() - lastPopAt < 2000
+}

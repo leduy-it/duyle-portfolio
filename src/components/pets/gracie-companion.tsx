@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { chatTrackingPayload, trackingHeaders } from '@/lib/tracking/chat-client'
 import { trackAction } from '@/lib/tracking/action-client'
 import { usePathname, useRouter } from 'next/navigation'
+import { useStoryFlowRoot } from '@/lib/story-flow-store'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '@/lib/i18n'
 import { consumeChatStream } from '@/lib/chat/stream'
@@ -24,7 +25,9 @@ import { chatResponseError, chatErrorMessage } from '@/lib/chat/errors'
 
 export function GracieCompanion() {
   const companion = useCompanionSelection()
-  const pathname = usePathname()
+  const routePath = usePathname()
+  // Inside the one-page story the URL follows the chapter; for Gracie that is still the same page.
+  const pathname = useStoryFlowRoot() ?? routePath
   const router = useRouter()
   const { locale } = useLocale()
   const { visible, setVisible } = useCompanionPreference()

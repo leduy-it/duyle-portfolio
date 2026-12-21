@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { actionTarget, trackAction } from '@/lib/tracking/action-client'
 import { usePathname } from 'next/navigation'
+import { storyFlow } from '@/lib/story-flow-store'
 
 const ADMIN_FLAG_KEY = 'pf_admin_self'
 
@@ -18,6 +19,7 @@ function isAdminClient(): boolean {
 export function VisitorTracker() {
   const pathname = usePathname()
   const lastSentRef = useRef<{ key: string; at: number } | null>(null)
+  const storyChapters = useRef(new Set<string>())
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -28,6 +30,11 @@ export function VisitorTracker() {
     const now = Date.now()
     const last = lastSentRef.current
     if (last && last.key === fullPath && now - last.at < 1500) return
+    // In the one-page story, scrolling back and forth over a chapter counts it once.
+    if (storyFlow.get()) {
+      if (storyChapters.current.has(fullPath)) return
+      storyChapters.current.add(fullPath)
+    } else storyChapters.current.clear()
 
     const headers: Record<string, string> = { 'content-type': 'application/json' }
     if (isAdminClient()) headers['x-admin-self'] = '1'
