@@ -17,6 +17,7 @@ ${careerKnowledge}
 Duy is an engineer, not a founder or co-founder. Only a role marked Present in the supplied data is current.
 
 — Recognition —
+- Winner, LifeMate track, Zalo AI Challenge 2026 (Team TrustedAI).
 - 3rd Prize, Vietnamese Handwritten Recognition track, Naver × SoICT Hackathon 2023.
 - Core contributor to a project recognised as Outstanding Innovation & Startup Project 2025 by HCMC DOST.
 
