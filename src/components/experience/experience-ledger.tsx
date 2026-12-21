@@ -23,6 +23,8 @@ const MOTION = new Set<string>(['growtrics', 'gmo-runsystem', 'smartpay', 'mlops
 
 const AWARDS = ['zalo-ai-challenge', 'hcmc-dost-award', 'soict-hackathon']
 
+let anchorTimer = 0
+
 type Entry = (typeof experience)[number] & { missions_vi?: string[]; title_vi?: string; dates_vi?: string }
 const bySlug = new Map((experience as Entry[]).map((e) => [e.slug, e]))
 
@@ -58,7 +60,15 @@ function LedgerRow({ slug, thumb, kicker, title, org, children, art, artAlt }: {
   const [open, setOpen] = useState(false)
   const [seen, setSeen] = useState(false)
   const panel = useId()
-  const toggle = () => { setOpen((o) => !o); setSeen(true) }
+  const toggle = () => {
+    // While the panel grows or shrinks, the browser's scroll anchoring would hold on to content
+    // below it and scroll the page, moving the row away from the finger. Off during the slide.
+    const root = document.documentElement
+    root.style.overflowAnchor = 'none'
+    window.clearTimeout(anchorTimer)
+    anchorTimer = window.setTimeout(() => { root.style.overflowAnchor = '' }, 600)
+    setOpen((o) => !o); setSeen(true)
+  }
   return (
     <li className="ledger-row" data-open={open || undefined} data-slug={slug}>
       <button type="button" className="ledger-head" aria-expanded={open} aria-controls={panel} onClick={toggle}>
