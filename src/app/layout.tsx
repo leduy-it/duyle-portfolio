@@ -11,6 +11,9 @@ import { GracieCompanion } from '@/components/pets/gracie-companion'
 import { GracieBoot, GracieRouteBar } from '@/components/motion/gracie-loader'
 import { LivingBackground } from '@/components/motion/living-background'
 import { ScrollUnfold } from '@/components/motion/scroll-unfold'
+import { TerminalIntro, TERMINAL_INTRO_SCRIPT } from '@/components/story/terminal-intro'
+import { StoryBridge } from '@/components/story/story-bridge'
+import { BackToTop } from '@/components/story/back-to-top'
 import { PetSaveProvider } from '@/lib/pets/pet-save-provider'
 import './globals.css'
 
@@ -37,17 +40,23 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: TERMINAL_INTRO_SCRIPT }} />
+      </head>
       <body className={`${jetbrainsMono.variable} font-mono antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <LocaleProvider>
             <PetSaveProvider>
             <LivingBackground />
+            <TerminalIntro />
             <GracieBoot />
             <GracieRouteBar />
             <Header />
             <main className="min-h-screen">
               <PageTransition>{children}</PageTransition>
+              <StoryBridge />
             </main>
+            <BackToTop />
             <VisitorTracker />
             <MysteryBox />
             <SecretHint />
