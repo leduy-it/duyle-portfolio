@@ -128,7 +128,7 @@ export function ExperienceCard({
   )
 }
 
-const AWARD_SLUGS = new Set(['soict-hackathon', 'hcmc-dost-award'])
+const AWARD_SLUGS = new Set(['zalo-ai-challenge', 'soict-hackathon', 'hcmc-dost-award'])
 
 function getExperienceKind(slug: string): ExperienceKind {
   if (slug === 'whats-next') return 'upcoming'

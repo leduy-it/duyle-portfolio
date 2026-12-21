@@ -248,15 +248,17 @@
     "title": "Winner – LifeMate Track",
     "title_vi": "Thắng giải – Track LifeMate",
     "company": "Zalo AI Challenge 2026",
-    "dates": "2026",
-    "quote": "Won the LifeMate track with Team TrustedAI: Vietnamese tool-calling agents, checked against evidence.",
-    "quote_vi": "Thắng track LifeMate cùng Team TrustedAI: agent gọi tool bằng tiếng Việt, được kiểm chứng bằng bằng chứng.",
+    "dates": "Dec 2026",
+    "quote": "Won the LifeMate track with Team TrustedAI: an offline Vietnamese voice assistant that turns speech into action.",
+    "quote_vi": "Thắng track LifeMate cùng Team TrustedAI: trợ lý giọng nói tiếng Việt chạy offline, biến lời nói thành hành động.",
     "missions": [
-      "Winner of the LifeMate track at Zalo AI Challenge 2026, with Team TrustedAI.",
+      "Winner of the LifeMate track at Zalo AI Challenge 2026, with Team TrustedAI. Award received in Ho Chi Minh City on December 12, 2026.",
+      "The team built an offline Vietnamese voice assistant: an AI agent that carries out actions on the phone from a spoken request.",
       "Worked on Vietnamese tool-calling agents, synthetic data, evidence checks and artifact reproducibility."
     ],
     "missions_vi": [
-      "Thắng giải track LifeMate tại Zalo AI Challenge 2026, cùng Team TrustedAI.",
+      "Thắng track LifeMate tại Zalo AI Challenge 2026 cùng Team TrustedAI. Nhận giải tại TP.HCM ngày 12/12/2026.",
+      "Đội xây trợ lý giọng nói tiếng Việt chạy offline: AI agent thực hiện thao tác trên điện thoại từ một yêu cầu bằng giọng nói.",
       "Làm về agent gọi tool tiếng Việt, dữ liệu tổng hợp, kiểm chứng bằng chứng và khả năng tái lập artifact."
     ],
     "skills": [
@@ -267,7 +269,41 @@
     ],
     "image": "",
     "logo": null,
-    "checksum": "0x2E6"
+    "checksum": "0x2E6",
+    "gallery": [
+      {
+        "src": "/images/awards/2026-lifemate-team.jpg",
+        "caption": "Team TrustedAI on stage with the LifeMate winner's prize, Ho Chi Minh City, December 12, 2026.",
+        "caption_vi": "Team TrustedAI trên sân khấu với giải LifeMate, TP.HCM, 12/12/2026.",
+        "alt": "Team TrustedAI holding the LifeMate winner's prize on stage"
+      },
+      {
+        "src": "/images/awards/2026-lifemate-certificate.jpg",
+        "caption": "Certificate of achievement, Le Van Duy, Team TrustedAI.",
+        "caption_vi": "Chứng nhận thành tích, Lê Văn Duy, Team TrustedAI.",
+        "alt": "Zalo AI Challenge certificate awarded to Le Van Duy, Team TrustedAI"
+      }
+    ],
+    "links": [
+      {
+        "label": "Zalo AI Challenge",
+        "label_vi": "Zalo AI Challenge",
+        "url": "https://challenge.zalo.ai/",
+        "kind": "official"
+      },
+      {
+        "label": "Photos and certificate (GitHub)",
+        "label_vi": "Ảnh và chứng nhận (GitHub)",
+        "url": "https://github.com/leduy-it/award-media/tree/main/2026-lifemate",
+        "kind": "github"
+      },
+      {
+        "label": "LinkedIn honor",
+        "label_vi": "Honor trên LinkedIn",
+        "url": "https://www.linkedin.com/in/leduy-it/details/honors/",
+        "kind": "linkedin"
+      }
+    ]
   },
   {
     "id": "006",
@@ -299,10 +335,22 @@
     "insight_vi": "Đạt top 3 ở track Nhận dạng chữ viết tay Tiếng Việt của Naver nghe có vẻ khiêm tốn — cho đến khi bạn thực sự nhìn vào bài toán: tiếng Việt có thể chồng tới ba dấu lên một ký tự gốc duy nhất, và mỗi người viết lại tự phát minh ra cách viết tắt riêng của mình. Những đêm chạy calibration xuyên đêm — vừa lặp pipeline augmentation vừa nghe tiếng đèn huỳnh quang của phòng lab Bách Khoa Hà Nội vo ve — dạy tôi rằng khoảng cách giữa 94% và 98% độ chính xác chính là nơi OCR engineering thực sự bắt đầu. Cuộc thi đó vẫn là mô hình tư duy tôi lấy ra mỗi khi đối mặt với một bài toán nhận dạng nhiễu, ít dữ liệu tại GMO — cái đêm huỳnh quang ấy chưa bao giờ thực sự kết thúc.",
     "gallery": [
       {
-        "src": "/images/experience/soict-photo.png",
+        "src": "/images/awards/2023-soict-competition.jpg",
         "caption": "Onsite at the SoICT Hackathon 2023 final round (Hanoi University of Science and Technology). The Naver track was the longest, fluorescent kind of night — espresso cups, half a dozen GPUs, and Vietnamese diacritics that absolutely refused to behave.",
         "caption_vi": "Trong vòng chung kết SoICT Hackathon 2023 (ĐH Bách Khoa Hà Nội). Track Naver là một đêm dài kiểu ánh đèn huỳnh quang — cốc espresso, dăm con GPU, và dấu thanh tiếng Việt nhất định không chịu cư xử.",
-        "alt": "Le Van Duy at SoICT Hackathon 2023 final round, on a laptop in a low-lit room"
+        "alt": "Lê Văn Duy at his laptop during the SoICT Hackathon 2023 final round"
+      },
+      {
+        "src": "/images/awards/2023-soict-finalists.jpg",
+        "caption": "Finalists at the closing ceremony. Photo courtesy of SoICT, Hanoi University of Science and Technology.",
+        "caption_vi": "Các đội vào chung kết tại lễ bế mạc. Ảnh: SoICT, ĐH Bách khoa Hà Nội.",
+        "alt": "SoICT Hackathon 2023 finalists at the closing ceremony"
+      },
+      {
+        "src": "/images/awards/2023-soict-certificate.jpg",
+        "caption": "Certificate of achievement, SoICT Hackathon 2023.",
+        "caption_vi": "Chứng nhận thành tích, SoICT Hackathon 2023.",
+        "alt": "SoICT Hackathon 2023 certificate awarded to Le Van Duy"
       }
     ],
     "links": [
@@ -312,6 +360,12 @@
         "url": "https://soict.hust.edu.vn/vong-chung-ket-cuoc-thi-soict-hackathon-2023.html",
         "kind": "official",
         "preview": "/images/experience/soict-official-preview.jpg"
+      },
+      {
+        "label": "Photos and certificate (GitHub)",
+        "label_vi": "Ảnh và chứng nhận (GitHub)",
+        "url": "https://github.com/leduy-it/award-media/tree/main/2023-soict",
+        "kind": "github"
       },
       {
         "label": "LinkedIn honor",
@@ -327,7 +381,7 @@
     "title": "Outstanding Innovation & Startup Project 2025",
     "title_vi": "Outstanding Innovation & Startup Project 2025",
     "company": "HCMC Department of Science & Technology",
-    "dates": "2025",
+    "dates": "Nov 2025",
     "quote": "A fintech platform with reinforcement-learning trading agents — recognised for putting agentic AI in front of real investor decisions, not just in a paper.",
     "quote_vi": "Một nền tảng fintech với agent giao dịch reinforcement-learning — được ghi nhận vì đưa agentic AI vào quyết định thật của nhà đầu tư, không phải chỉ trong paper.",
     "missions": [
@@ -347,7 +401,41 @@
     ],
     "image": "/images/experience/hcmc-dost-award@512.png",
     "logo": null,
-    "checksum": "0x6C3"
+    "checksum": "0x6C3",
+    "gallery": [
+      {
+        "src": "/images/awards/2025-fintech-ceremony.jpg",
+        "caption": "Our team with the project certificate at WISE HCMC+, November 28, 2025.",
+        "caption_vi": "Đội nhận chứng nhận dự án tại WISE HCMC+, 28/11/2025.",
+        "alt": "Team holding the project certificate at WISE HCMC+"
+      },
+      {
+        "src": "/images/awards/2025-fintech-competition.jpg",
+        "caption": "The fintech competition round.",
+        "caption_vi": "Vòng tranh đấu của dự án fintech.",
+        "alt": "Five members of the team at the fintech competition round"
+      }
+    ],
+    "links": [
+      {
+        "label": "HCMC DOST announcement",
+        "label_vi": "Thông báo của Sở KH&CN TP.HCM",
+        "url": "https://dost.hochiminhcity.gov.vn/hoat-dong-so-khcn/tphcm-trao-chung-nhan-cho-108-du-an-doi-moi-sang-tao-khoi-nghiep-sang-tao-nam-2025/",
+        "kind": "official"
+      },
+      {
+        "label": "Photos (GitHub)",
+        "label_vi": "Ảnh (GitHub)",
+        "url": "https://github.com/leduy-it/award-media/tree/main/2025-fintech",
+        "kind": "github"
+      },
+      {
+        "label": "LinkedIn honor",
+        "label_vi": "Honor trên LinkedIn",
+        "url": "https://www.linkedin.com/in/leduy-it/details/honors/",
+        "kind": "linkedin"
+      }
+    ]
   },
   {
     "id": "008",

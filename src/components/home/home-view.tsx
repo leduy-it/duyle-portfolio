@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { PublicationList } from '@/components/publications/publication-list'
 import { HeroSection } from '@/components/home/hero-section'
 import { HomeBackgroundWrapper } from '@/components/home/home-background-wrapper'
 import { SuggestionPills } from '@/components/home/suggestion-pills'
@@ -63,12 +64,7 @@ export function HomeView() {
             </motion.div>
           </motion.div>
         </div>
-        <section data-unfold aria-labelledby="publication-heading" className="mx-auto mt-14 max-w-3xl border-t border-[rgb(var(--border))] pt-7">
-          <h2 id="publication-heading" className="text-sm font-semibold text-[rgb(var(--text-primary))]">Publication</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[rgb(var(--text-primary))]">Human–AI Collaboration: A Multidisciplinary Meta-Analysis <span className="text-xs text-[rgb(var(--text-secondary))]">(English translation)</span></p>
-          <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--text-secondary))]">Original title: <a className="text-[rgb(var(--accent))] hover:underline" href="https://jabes.ueh.edu.vn/Home/SearchArticle?article_Id=6b00591d-9202-4832-8977-507b4968814d" target="_blank" rel="noopener noreferrer">Cộng tác giữa con người và trí tuệ nhân tạo: Phân tích tổng hợp đa ngành</a></p>
-          <p className="mt-2 text-xs leading-relaxed text-[rgb(var(--text-secondary))]">Ngô Minh Vũ, Lê Văn Duy, Nguyễn Thế Huy &amp; Vương Thúy Ngọc · Journal of Asian Business and Economic Studies (JABES), UEH · 37(9), September 2026</p>
-        </section>
+        <PublicationList headingId="publication-heading" className="mx-auto mt-14 max-w-3xl border-t border-[rgb(var(--border))] pt-7" />
       </div>
     </div>
   )

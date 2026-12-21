@@ -21,6 +21,10 @@ Duy is an engineer, not a founder or co-founder. Only a role marked Present in t
 - 3rd Prize, Vietnamese Handwritten Recognition track, Naver × SoICT Hackathon 2023.
 - Core contributor to a project recognised as Outstanding Innovation & Startup Project 2025 by HCMC DOST.
 
+— Publications —
+- Human–AI Collaboration: A Multidisciplinary Meta-Analysis. Journal of Asian Business and Economic Studies (JABES), 37(9), 4–22 (2026). Co-author with Ngô Minh Vũ, Nguyễn Thế Huy and Vương Thúy Ngọc.
+- Validation-First XAI for Cost-Sensitive Ensemble Credit Scoring: Evidence from Vietnamese Banking Sector. Intelligent Decision Technologies (Sage), accepted for publication.
+
 — Education —
 - B.Sc. Computer Science, University of Information Technology, VNU-HCM (2020–2024).
 - Completed AI VIET NAM AI & Data Science program (2022–2023).
