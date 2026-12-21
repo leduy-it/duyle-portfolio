@@ -178,13 +178,18 @@ h1, h2, h3 {
 
 /* Touch: give small controls a 44 px hit area without moving anything around them.
    .tap-zone grows both ways; .tap-zone-y only grows vertically (for controls sitting side by side). */
-.tap-zone, .tap-zone-y { position: relative; }
+.tap-zone, .tap-zone-y, .tap-row > a,
+.pet-source-controls button, .scene-switch button, .pet-breadcrumb a, .studio-roster-heading a, .arcade-hero-foot a { position: relative; }
 @media (pointer: coarse), (max-width: 1023px) {
-  .tap-zone::after, .tap-zone-y::after {
+  .tap-zone::after, .tap-zone-y::after, .tap-row > a::after,
+  .pet-source-controls button::after, .scene-switch button::after, .pet-breadcrumb a::after,
+  .studio-roster-heading a::after, .arcade-hero-foot a::after {
     content: ''; position: absolute; left: 50%; top: 50%;
     width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
   }
-  .tap-zone-y::after { width: 100%; }
+  .tap-zone-y::after, .tap-row > a::after { width: 100%; }
+  /* EN / VI sit side by side: wide enough to aim at, tall through their tap zone. */
+  .locale-switch button { min-width: 34px; justify-content: center; }
 }
 
 /* Room at the end of every page so the last content can scroll clear of the floating companion. */

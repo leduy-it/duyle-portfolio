@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 /**
  * Keeps the floating companion out of the way, on every page and size:
  * - while the reader scrolls down it steps aside, and comes back when they stop or scroll up;
- * - at rest, if it would sit on top of something marked `data-companion-avoid` (the home chat), it yields.
+ * - at rest, if a link, a button, a field or anything marked `data-companion-avoid` lies under it, it yields.
  * One passive scroll listener writing attributes on <html>; the check runs once when scrolling settles.
  */
 export function CompanionDodge() {
@@ -14,14 +14,15 @@ export function CompanionDodge() {
   useEffect(() => {
     const root = document.documentElement
     let last = window.scrollY, idle: number | undefined, frame = 0
+    // What sits right under her? Sample a few points of the launcher and look beneath it.
+    const UNDER = 'a[href], button, input, textarea, select, [role="button"], [data-companion-avoid]'
     const check = () => {
       frame = 0
-      const launcher = document.querySelector('.gracie-launcher-row')?.getBoundingClientRect()
-      if (!launcher || !launcher.width) { root.removeAttribute('data-companion-yield'); return }
-      const hit = [...document.querySelectorAll('[data-companion-avoid]')].some((el) => {
-        const r = el.getBoundingClientRect()
-        return r.left < launcher.right && r.right > launcher.left && r.top < launcher.bottom && r.bottom > launcher.top
-      })
+      const row = document.querySelector<HTMLElement>('.gracie-launcher-row')
+      const box = row?.getBoundingClientRect()
+      if (!row || !box || !box.width) { root.removeAttribute('data-companion-yield'); return }
+      const points: [number, number][] = [[.5, .5], [.2, .25], [.8, .25], [.2, .8], [.8, .8]].map(([x, y]) => [box.left + box.width * x, box.top + box.height * y])
+      const hit = points.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !row.contains(el) && !el.closest('.gracie-companion') && !!el.closest(UNDER)))
       root.toggleAttribute('data-companion-yield', hit)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(check) }

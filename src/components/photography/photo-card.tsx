@@ -131,7 +131,7 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
                   {film.director}
                 </p>
                 <h3 className="mt-1 text-xl font-semibold text-[rgb(var(--text-primary))] transition-colors duration-200 group-hover:text-[rgb(var(--accent))]">
-                  <Link href={href}>{title}</Link>
+                  <Link href={href} className="tap-zone-y">{title}</Link>
                 </h3>
               </div>
               <span

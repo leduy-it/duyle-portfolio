@@ -232,7 +232,7 @@ export function FilmDetailView({ film }: Props) {
               <span className="text-[rgb(var(--accent))]">##</span> {t('cinema.notes')}
             </h2>
             <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-card))] p-6 sm:p-8">
-              <p className="text-base leading-relaxed text-[rgb(var(--text-secondary))]">
+              <p className="measure text-base leading-relaxed text-[rgb(var(--text-secondary))]">
                 {story}
               </p>
             </div>
