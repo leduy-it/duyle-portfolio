@@ -1,0 +1,249 @@
+'use client'
+
+import { startTransition, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { useLocale } from '@/lib/i18n'
+import { STORY_CHAPTERS } from '@/lib/story-chapters'
+import { storyFlow } from '@/lib/story-flow-store'
+import { PixelGracie } from '@/components/motion/pixel-gracie'
+import './story.css'
+
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
+function reduceMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+const noopSubscribe = () => () => {}
+/** True after hydration: the timeline is portalled to <body>, out of the page transition's transform. */
+function useIsClient() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false)
+}
+
+function scrollToChapter(section: HTMLElement | null | undefined) {
+  section?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })
+}
+
+/**
+ * The whole site as one scroll. Each chapter page is rendered in order; the URL follows the chapter
+ * in the middle of the screen (replaceState, so Back still leaves the site and a reload opens that
+ * chapter on its own). Header links and the timeline scroll within the story instead of navigating.
+ */
+export function StoryFlow({ chapters }: { chapters: { href: string; content: ReactNode }[] }) {
+  const { locale } = useLocale()
+  const lang = locale === 'vi' ? 'vi' : 'en'
+  const [active, setActive] = useState(0)
+  // Chapters mount as the reader approaches them, so the first load only pays for the first one.
+  const [mounted, setMounted] = useState(1)
+  const pendingJump = useRef<number | null>(null)
+  const mountedRef = useRef(1)
+  useEffect(() => { mountedRef.current = mounted }, [mounted])
+  const sections = useRef<(HTMLElement | null)[]>([])
+  const navRef = useRef<HTMLElement>(null)
+  const rootHref = chapters[0]?.href ?? '/'
+  const isClient = useIsClient()
+
+  // Before the first paint: the page transition must not key on the changing URL.
+  useIsoLayoutEffect(() => {
+    storyFlow.set(rootHref)
+    return () => {
+      storyFlow.set(null)
+    }
+  }, [rootHref])
+
+  // A chapter is built while it is still 2.5 screens away, when the browser is idle, as an
+  // interruptible transition: building it never lands in the middle of a scroll frame.
+  useEffect(() => {
+    let handle = 0
+    // Safari has no requestIdleCallback; a short timeout is the fallback.
+    const hasIdle = typeof window.requestIdleCallback === 'function'
+    const idle = (run: () => void) => (hasIdle ? window.requestIdleCallback(run, { timeout: 600 }) : setTimeout(run, 120) as unknown as number)
+    const cancelIdle = (id: number) => (hasIdle ? window.cancelIdleCallback(id) : clearTimeout(id))
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const index = Number((entry.target as HTMLElement).dataset.chapterIndex)
+        if (index < mountedRef.current) continue
+        cancelIdle(handle)
+        handle = idle(() => startTransition(() => setMounted((count) => Math.max(count, index + 1))))
+      }
+    }, { rootMargin: '0px 0px 250% 0px' })
+    sections.current.forEach((section) => section && observer.observe(section))
+    return () => { cancelIdle(handle); observer.disconnect() }
+  }, [chapters])
+
+  // A jump to a chapter far ahead mounts everything up to it first, then scrolls once layout is final.
+  useEffect(() => {
+    const target = pendingJump.current
+    if (target === null || mounted <= target) return
+    pendingJump.current = null
+    requestAnimationFrame(() => scrollToChapter(sections.current[target]))
+  }, [mounted])
+
+  const goTo = (index: number) => {
+    if (index < mounted) { scrollToChapter(sections.current[index]); return }
+    pendingJump.current = index
+    setMounted(index + 1)
+  }
+
+  const goToRef = useRef(goTo)
+  useEffect(() => { goToRef.current = goTo })
+
+  // One scroll loop drives everything: which chapter is being read (URL, header, dots) and where
+  // Gracie is on the story line. Chapter offsets are measured only when the layout changes, so a
+  // scroll frame reads scrollY and writes one CSS variable; the line and Gracie move by transform.
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let tops: number[] = []
+    let end = 1
+    let frame = 0
+    let last = -1
+    let lastY = window.scrollY
+    let idle = 0
+    const measure = () => {
+      const y = window.scrollY
+      tops = sections.current.map((section) => (section ? section.getBoundingClientRect().top + y : Infinity))
+      // The bar sits right under the header, whatever height the header has at this size.
+      const head = document.querySelector('.portfolio-header')?.getBoundingClientRect().height
+      if (head) document.documentElement.style.setProperty('--story-head', `${Math.round(head)}px`)
+      const box = root.current?.getBoundingClientRect()
+      end = box ? box.bottom + y : 1
+    }
+    const paint = () => {
+      frame = 0
+      const y = window.scrollY
+      const line = y + window.innerHeight * 0.45
+      const count = Math.min(mountedRef.current, tops.length)
+      let index = 0
+      while (index + 1 < count && tops[index + 1] <= line) index++
+      const from = tops[index] ?? 0
+      const to = index + 1 < tops.length ? tops[index + 1] : end - window.innerHeight * 0.55
+      const t = Math.min(1, Math.max(0, (line - from) / Math.max(1, to - from)))
+      const pos = Math.min(1, (index + t) / Math.max(1, chapters.length - 1))
+      const nav = navRef.current
+      if (nav) {
+        nav.style.setProperty('--pos', pos.toFixed(4))
+        if (y !== lastY) {
+          nav.dataset.moving = 'true'
+          nav.dataset.dir = y < lastY ? 'back' : 'on'
+          window.clearTimeout(idle)
+          idle = window.setTimeout(() => { delete nav.dataset.moving }, 220)
+        }
+      }
+      lastY = y
+      if (index !== last) {
+        last = index
+        setActive(index)
+        const href = chapters[index]?.href
+        if (href && window.location.pathname !== href) {
+          // null state: Next.js syncs usePathname (header, tracking) with a URL it did not set itself.
+          window.history.replaceState(null, '', href + window.location.search)
+        }
+      }
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint) }
+    const relayout = () => { measure(); schedule() }
+    const observer = new ResizeObserver(relayout)
+    if (root.current) observer.observe(root.current)
+    relayout()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', relayout)
+    return () => {
+      cancelAnimationFrame(frame); window.clearTimeout(idle); observer.disconnect()
+      document.documentElement.style.removeProperty('--story-head')
+      window.removeEventListener('scroll', schedule); window.removeEventListener('resize', relayout)
+    }
+  }, [chapters])
+
+  // Header links and any in-site link to a chapter scroll inside the story.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const anchor = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!anchor || anchor.target === '_blank') return
+      const url = new URL(anchor.href, window.location.href)
+      if (url.origin !== window.location.origin || url.search || url.hash) return
+      const index = chapters.findIndex((chapter) => chapter.href === url.pathname)
+      if (index < 0) return
+      event.preventDefault()
+      event.stopPropagation()
+      goToRef.current(index)
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [chapters])
+
+  const current = STORY_CHAPTERS.find((c) => c.href === chapters[active]?.href)
+  const timeline = (
+    <nav ref={navRef} className="story-timeline" aria-label={lang === 'vi' ? 'Dòng thời gian câu chuyện' : 'Story timeline'}>
+      <span className="story-timeline-label" aria-hidden="true">~/story</span>
+      <span className="story-timeline-current" aria-hidden="true">
+        <b>{String(active + 1).padStart(2, '0')}</b> {current?.title[lang]}
+      </span>
+      <div className="story-timeline-track">
+        <div className="story-timeline-rail" aria-hidden="true">
+          <i className="story-timeline-fill" />
+          <span className="story-timeline-rider">
+            <PixelGracie strip="walk" className="story-timeline-gracie is-walk" size={22} />
+            <PixelGracie strip="idle" className="story-timeline-gracie is-idle" size={22} />
+          </span>
+        </div>
+        <ol className="story-timeline-list">
+          {chapters.map((chapter, index) => {
+            const meta = STORY_CHAPTERS.find((c) => c.href === chapter.href)
+            const state = index < active ? 'read' : index === active ? 'here' : 'ahead'
+            return (
+              <li key={chapter.href} data-state={state}>
+                <a
+                  href={chapter.href}
+                  aria-current={index === active ? 'location' : undefined}
+                  aria-label={`${String(index + 1).padStart(2, '0')} · ${meta?.title[lang] ?? chapter.href}`}
+                  onClick={(event) => { event.preventDefault(); event.stopPropagation(); goTo(index) }}
+                >
+                  <span className="story-timeline-dot" aria-hidden="true" />
+                  <span className="story-timeline-name" aria-hidden="true">
+                    <span className="story-timeline-no">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="story-timeline-title">{meta?.title[lang] ?? chapter.href}</span>
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </nav>
+  )
+
+  return (
+    <div ref={root} className="story-flow">
+      {isClient ? createPortal(timeline, document.body) : null}
+      {chapters.map((chapter, index) => {
+        const meta = STORY_CHAPTERS.find((c) => c.href === chapter.href)
+        return (
+          <section
+            key={chapter.href}
+            ref={(node) => { sections.current[index] = node }}
+            className="story-flow-chapter"
+            data-chapter-index={index}
+            aria-label={meta ? `${String(index + 1).padStart(2, '0')} · ${meta.title[lang]}` : undefined}
+          >
+            {index > 0 && meta ? (
+              <header className="story-flow-divider" data-unfold="">
+                <span className="story-flow-prompt">{STORY_CHAPTERS[index - 1]?.dir ?? '~'} $ cd {meta.dir}</span>
+                <span className="story-flow-chapter-no">{lang === 'vi' ? 'Chương' : 'Chapter'} {String(index + 1).padStart(2, '0')}</span>
+                <span className="story-flow-chapter-title">{meta.title[lang]}</span>
+                <span className="story-flow-chapter-blurb">{meta.blurb[lang]}</span>
+              </header>
+            ) : null}
+            {index < mounted ? chapter.content : <div className="story-flow-placeholder" aria-hidden="true" />}
+          </section>
+        )
+      })}
+      <footer className="story-flow-end" data-unfold="">
+        <span className="story-flow-prompt">~/arcade $ exit</span>
+        <p>{lang === 'vi' ? 'Hết câu chuyện. Cảm ơn bạn đã đọc tới đây.' : 'That is the whole story. Thanks for reading this far.'}</p>
+        <button type="button" onClick={() => scrollToChapter(sections.current[0])}>{lang === 'vi' ? '↑ Đọc lại từ đầu' : '↑ Start again'}</button>
+      </footer>
+    </div>
+  )
+}

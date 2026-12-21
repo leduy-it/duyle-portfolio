@@ -59,7 +59,7 @@ export function TerminalIntro() {
           </div>
           <p className="terminal-intro-line terminal-intro-l1"><span className="terminal-intro-ok">✓</span> Duy&apos;s story · 7 chapters loaded</p>
           <p className="terminal-intro-line terminal-intro-l2">Hi, I&apos;m Gracie. Scroll and I&apos;ll walk you through it.</p>
-          <p className="terminal-intro-line terminal-intro-l3 terminal-intro-muted">tap or press any key to skip</p>
+          <p className="terminal-intro-line terminal-intro-l3 terminal-intro-muted">scroll, tap or press a key to skip</p>
         </div>
       </div>
       <TerminalIntroControls />

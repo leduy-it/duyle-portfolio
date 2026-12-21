@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react'
 import { PixelGracie } from '@/components/motion/pixel-gracie'
 import { useLocale } from '@/lib/i18n'
 import { STORY_CHAPTERS, chapterIndex } from '@/lib/story-chapters'
+import { useStoryFlowRoot } from '@/lib/story-flow-store'
 import { ChapterRail } from './chapter-rail'
 import './story.css'
 
@@ -31,7 +32,9 @@ export function StoryBridge() {
   const { locale } = useLocale()
   const lang = locale === 'vi' ? 'vi' : 'en'
   const root = useRef<HTMLElement>(null)
-  const index = chapterIndex(pathname)
+  // The full-scroll story has its own timeline and no page turns.
+  const inFlow = useStoryFlowRoot() !== null
+  const index = inFlow ? -1 : chapterIndex(pathname)
   const current = STORY_CHAPTERS[index]
   const next = index >= 0 ? STORY_CHAPTERS[(index + 1) % STORY_CHAPTERS.length] : undefined
   const isLoop = index === STORY_CHAPTERS.length - 1
