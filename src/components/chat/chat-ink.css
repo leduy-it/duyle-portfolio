@@ -6,7 +6,8 @@
   35% { opacity: 1; color: rgb(var(--accent)); text-shadow: 0 0 6px rgb(var(--accent) / .55); }
   100% { opacity: 1; color: inherit; text-shadow: 0 0 0 transparent; }
 }
-.chat-ink-anchor { display: inline-block; width: 0; height: 1em; vertical-align: text-bottom; }
+/* An empty inline (not inline-block): it can never wrap on its own, so it always sits on the caret's line. */
+.chat-ink-anchor { display: inline; }
 
 .chat-writer {
   position: absolute; left: 0; top: 0; z-index: 1; width: 24px; aspect-ratio: 96 / 104;

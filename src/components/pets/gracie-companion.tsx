@@ -184,9 +184,23 @@ export function GracieCompanion() {
       if (!response.ok) throw await chatResponseError(response)
       if (!response.body) throw new Error('unavailable')
       let replySources: ChatSource[] = []
-      await consumeChatStream(response.body, (content) => {
-        if (requestId.current === id) updateTurns([...history, { role: 'assistant', content, sources:replySources }])
+      // Paint at most once per frame: tokens can arrive faster than the screen refreshes.
+      let pending: string | null = null
+      let frame = 0
+      const paint = () => {
+        frame = 0
+        if (pending === null || requestId.current !== id) return
+        const content = pending
+        pending = null
+        updateTurns([...history, { role: 'assistant', content, sources: replySources }])
+      }
+      const finalText = await consumeChatStream(response.body, (content) => {
+        if (requestId.current !== id) return
+        pending = content
+        if (!frame) frame = requestAnimationFrame(paint)
       }, sources => { replySources = sources })
+      if (frame) cancelAnimationFrame(frame)
+      if (requestId.current === id && finalText) updateTurns([...history, { role: 'assistant', content: finalText, sources: replySources }])
       if (requestId.current === id) setPose('ready')
     } catch (error) {
       if (requestId.current !== id) return
