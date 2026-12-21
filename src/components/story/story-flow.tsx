@@ -4,7 +4,7 @@ import { startTransition, useEffect, useLayoutEffect, useRef, useState, useSyncE
 import { createPortal } from 'react-dom'
 import { useLocale } from '@/lib/i18n'
 import { STORY_CHAPTERS } from '@/lib/story-chapters'
-import { storyFlow } from '@/lib/story-flow-store'
+import { cameBackJustNow, storyFlow } from '@/lib/story-flow-store'
 import { PixelGracie, type PixelGracieStrip } from '@/components/motion/pixel-gracie'
 import './story.css'
 
@@ -27,8 +27,37 @@ const CHAPTER_POSE: Record<string, PixelGracieStrip> = {
   '/experience': 'writing', '/blog': 'thinking', '/life': 'walk-e', '/movie': 'rest', '/pets': 'carry', '/arcade': 'celebrate',
 }
 
+let settleStop: (() => void) | null = null
+
+/**
+ * Scroll to a chapter and stay on it: chapters above can still grow (just built, images arriving),
+ * which would leave a long jump short. Until the reader takes over, re-aim once the scroll rests.
+ */
 function scrollToChapter(section: HTMLElement | null | undefined) {
-  section?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })
+  if (!section) return
+  settleStop?.()
+  section.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })
+  const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+  let lastY = window.scrollY
+  let still = 0
+  const timer = window.setInterval(() => {
+    const y = window.scrollY
+    still = y === lastY ? still + 1 : 0
+    lastY = y
+    if (still < 2) return
+    const off = section.getBoundingClientRect().top - margin
+    if (Math.abs(off) > 6) { section.scrollIntoView({ behavior: 'auto', block: 'start' }); still = 0; lastY = window.scrollY }
+  }, 120)
+  const stop = () => {
+    window.clearInterval(timer); window.clearTimeout(limit)
+    window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); window.removeEventListener('keydown', stop)
+    if (settleStop === stop) settleStop = null
+  }
+  const limit = window.setTimeout(stop, 10000)
+  window.addEventListener('wheel', stop, { passive: true, once: true })
+  window.addEventListener('touchstart', stop, { passive: true, once: true })
+  window.addEventListener('keydown', stop, { once: true })
+  settleStop = stop
 }
 
 /**
@@ -87,6 +116,32 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
     requestAnimationFrame(() => scrollToChapter(sections.current[target]))
   }, [mounted])
 
+  // Leaving the story remembers the chapter and the offset into it; Back restores both.
+  const returnTo = useRef<{ index: number; offset: number } | null>(null)
+  const position = useRef<{ index: number; offset: number }>({ index: 0, offset: 0 })
+  useEffect(() => {
+    let saved: { index: number; offset: number } | null = null
+    try { saved = JSON.parse(sessionStorage.getItem('story-return') ?? 'null'); sessionStorage.removeItem('story-return') } catch { /* private mode */ }
+    if (saved && cameBackJustNow() && saved.index > 0 && saved.index < chapters.length) {
+      returnTo.current = saved
+      startTransition(() => setMounted((count) => Math.max(count, saved.index + 1)))
+    }
+    const kept = position
+    return () => {
+      try { sessionStorage.setItem('story-return', JSON.stringify(kept.current)) } catch { /* private mode */ }
+    }
+  }, [chapters.length])
+  useEffect(() => {
+    const target = returnTo.current
+    if (!target || mounted <= target.index) return
+    returnTo.current = null
+    // Two frames: let Next finish its own scroll handling first.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const section = sections.current[target.index]
+      if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + target.offset, behavior: 'instant' })
+    }))
+  }, [mounted])
+
   const goTo = (index: number) => {
     if (index < mounted) { scrollToChapter(sections.current[index]); return }
     pendingJump.current = index
@@ -112,8 +167,14 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
       const y = window.scrollY
       tops = sections.current.map((section) => (section ? section.getBoundingClientRect().top + y : Infinity))
       // The bar sits right under the header, whatever height the header has at this size.
-      const head = document.querySelector('.portfolio-header')?.getBoundingClientRect().height
-      if (head) document.documentElement.style.setProperty('--story-head', `${Math.round(head)}px`)
+      // Only its top row counts: the phone menu, when open, also makes the header taller.
+      const header = document.querySelector<HTMLElement>('.portfolio-header')
+      const row = header?.firstElementChild?.getBoundingClientRect()
+      if (header && row) {
+        const style = getComputedStyle(header)
+        const head = row.bottom - header.getBoundingClientRect().top + parseFloat(style.paddingBottom) + parseFloat(style.borderBottomWidth)
+        document.documentElement.style.setProperty('--story-head', `${Math.round(head)}px`)
+      }
       const box = root.current?.getBoundingClientRect()
       end = box ? box.bottom + y : 1
     }
@@ -128,6 +189,7 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
       const to = index + 1 < tops.length ? tops[index + 1] : end - window.innerHeight * 0.55
       const t = Math.min(1, Math.max(0, (line - from) / Math.max(1, to - from)))
       const pos = Math.min(1, (index + t) / Math.max(1, chapters.length - 1))
+      position.current = { index, offset: Math.round(y - from) }
       const nav = navRef.current
       if (nav) {
         nav.style.setProperty('--pos', pos.toFixed(4))
@@ -157,6 +219,9 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
     const relayout = () => { measure(); schedule() }
     const observer = new ResizeObserver(relayout)
     if (root.current) observer.observe(root.current)
+    // The sticky header grows while the phone menu is open and pushes the whole story down.
+    const header = document.querySelector('.portfolio-header')
+    if (header) observer.observe(header)
     relayout()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', relayout)
@@ -177,8 +242,9 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
       if (url.origin !== window.location.origin || url.search || url.hash) return
       const index = chapters.findIndex((chapter) => chapter.href === url.pathname)
       if (index < 0) return
+      // Only preventDefault: the link's own handlers (closing the phone menu) still run, and
+      // Next's Link skips navigation for a prevented click.
       event.preventDefault()
-      event.stopPropagation()
       goToRef.current(index)
     }
     document.addEventListener('click', onClick, true)
