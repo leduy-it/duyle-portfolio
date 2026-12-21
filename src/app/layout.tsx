@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono } from 'next/font/google'
+import { JetBrains_Mono, VT323 } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LocaleProvider } from '@/lib/i18n'
 import { Header } from '@/components/header'
@@ -18,10 +18,19 @@ import { BackToTop } from '@/components/story/back-to-top'
 import { CompanionDodge } from '@/components/motion/companion-dodge'
 import { PetSaveProvider } from '@/lib/pets/pet-save-provider'
 import './globals.css'
+import './pixel-type.css'
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
+})
+
+// Pixel face for display text and labels only; covers Vietnamese diacritics.
+const pixelFont = VT323({
+  weight: '400',
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-pixel',
+  display: 'swap',
 })
 
 import { buildMetadataOg } from '@/lib/og-meta'
@@ -45,7 +54,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: TERMINAL_INTRO_SCRIPT }} />
       </head>
-      <body className={`${jetbrainsMono.variable} font-mono antialiased`}>
+      <body className={`${jetbrainsMono.variable} ${pixelFont.variable} font-mono antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <LocaleProvider>
             <PetSaveProvider>
