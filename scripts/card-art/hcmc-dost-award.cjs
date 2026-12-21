@@ -7,7 +7,7 @@
 // Every motion is periodic in the 24-frame loop, so the last frame runs straight into the first.
 // Logical canvas 384x384, drawn in 3 px cells (Gracie's own pixel at 1.5x), then scaled 2x nearest.
 const sharp = require('sharp')
-const ROOT = 'public/pets/hatch-pet-plus/bunny'
+const ROOT = process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny'
 const OUT = process.argv[2] || 'public/images/experience/art'
 const SLUG = 'hcmc-dost-award'
 const N = 24 // frames

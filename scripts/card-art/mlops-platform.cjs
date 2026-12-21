@@ -14,7 +14,7 @@ const sharp = require('sharp')
 const fs = require('fs')
 const path = require('path')
 
-const ROOT = 'public/pets/hatch-pet-plus/bunny'
+const ROOT = process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny'
 const OUT = process.argv[2] || 'public/images/experience/art'
 const SLUG = 'mlops-platform'
 const N = 24 // frames in the loop

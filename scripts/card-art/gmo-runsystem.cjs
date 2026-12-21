@@ -11,7 +11,7 @@ const fs = require('fs')
 const path = require('path')
 const sharp = require('sharp')
 
-const SHEET = 'public/pets/hatch-pet-plus/bunny/spritesheet.webp'
+const SHEET = (process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny') + '/spritesheet.webp'
 const OUT = process.argv[2] || 'public/images/experience/art'
 const FRAMES_DIR = process.argv[3] || ''
 const SLUG = 'gmo-runsystem'

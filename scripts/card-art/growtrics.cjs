@@ -9,7 +9,7 @@
 // Palette, background and the Gracie frame cut are copied from scripts/compose-card-art.cjs.
 const sharp = require('sharp')
 const path = require('path')
-const ROOT = 'public/pets/hatch-pet-plus/bunny'
+const ROOT = process.env.GRACIE_ROOT || 'public/pets/hatch-pet-plus/bunny'
 const OUT = process.argv[2] || 'public/images/experience/art'
 const N = 24 // frames in the loop
 const MS = 120 // ms a frame, the sprite's own pace
