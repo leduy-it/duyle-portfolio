@@ -10,6 +10,9 @@ export interface Publication {
   status: 'published' | 'accepted'
   authors?: string[]
   url?: string
+  doi?: string
+  note?: string
+  note_vi?: string
 }
 
 /** Source: CV (leduy-it/leduy-resume) and LinkedIn Publications, December 2026. */
@@ -25,7 +28,10 @@ export const publications: Publication[] = [
     year: 2026,
     status: 'published',
     authors: ['Ngô Minh Vũ', 'Lê Văn Duy', 'Nguyễn Thế Huy', 'Vương Thúy Ngọc'],
-    url: 'https://submit-jabes.ueh.edu.vn/index.php/jabes/en/article/view/1511',
+    url: 'https://doi.org/10.24311/jabes/2026.37.9.1',
+    doi: '10.24311/jabes/2026.37.9.1',
+    note: 'Second of four authors. The original paper is in Vietnamese.',
+    note_vi: 'Tác giả thứ 2/4. Bản gốc viết bằng tiếng Việt.',
   },
   {
     id: 'idt-credit-scoring',

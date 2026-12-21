@@ -5,43 +5,13 @@ import { ExperienceCard } from '@/components/experience/experience-card'
 import { ExperienceTimelineReveal } from '@/components/experience/experience-timeline-reveal'
 import { useLocale } from '@/lib/i18n'
 import experienceData from '@/data/experience.json'
-import { PublicationList } from '@/components/publications/publication-list'
+import { WorkLedger, HonorsLedger } from '@/components/experience/experience-ledger'
 import { ExperienceEvolution } from '@/components/experience/experience-evolution'
 import styles from '@/components/experience/experience-page.module.css'
 
 const HERO_CHECKSUM = '0x7D3'
 const LAST_UPDATED = '2026-05'
 const CURRENT_YEAR = 2026
-
-const BENTO_CARD_LAYOUT: Record<
-  string,
-  { className: string; variant: 'wide' | 'narrow' }
-> = {
-  'gmo-runsystem': {
-    className: 'lg:col-span-7',
-    variant: 'wide',
-  },
-  smartpay: {
-    className: 'lg:col-span-5',
-    variant: 'narrow',
-  },
-  'mlops-platform': {
-    className: 'lg:col-span-5',
-    variant: 'narrow',
-  },
-  'zalo-ai-challenge': {
-    className: 'lg:col-span-7',
-    variant: 'wide',
-  },
-  'soict-hackathon': {
-    className: 'lg:col-span-5',
-    variant: 'narrow',
-  },
-  'hcmc-dost-award': {
-    className: 'lg:col-span-7',
-    variant: 'wide',
-  },
-}
 
 function parseArchiveStartYear() {
   const years = experienceData.flatMap((entry) => {
@@ -57,7 +27,6 @@ export default function ExperiencePage() {
   const entryCount = Math.max(0, experienceData.length - 1)
   const featured = experienceData[0]
   const whatsNext = experienceData[experienceData.length - 1]
-  const grid = experienceData.slice(1, -1)
   const archiveStartYear = parseArchiveStartYear()
   const uptimeYears = String(
     Math.max(1, CURRENT_YEAR - archiveStartYear)
@@ -175,38 +144,10 @@ export default function ExperiencePage() {
 
       <ExperienceEvolution />
 
-      {/* Cards section — width + padding match the hero band exactly for edge-aligned composition */}
-      <div className="mx-auto max-w-[1440px] px-6 pb-20 pt-12 sm:px-8 lg:px-12 lg:pt-14">
-        {featured ? (
-          <ExperienceTimelineReveal className="mb-8" direction="left">
-            <ExperienceCard entry={featured} featured />
-          </ExperienceTimelineReveal>
-        ) : null}
+      <WorkLedger />
+      <HonorsLedger />
 
-        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-12 xl:gap-8">
-          {grid.map((entry, index) => {
-            const layout = BENTO_CARD_LAYOUT[entry.slug] ?? {
-              className: 'lg:col-span-6',
-              variant: 'narrow' as const,
-            }
-
-            return (
-              <ExperienceTimelineReveal
-                key={entry.id}
-                className={`min-w-0 ${layout.className}`}
-                delay={Math.min(index * 0.04, 0.12)}
-                direction={index % 2 === 0 ? 'left' : 'right'}
-              >
-                <ExperienceCard
-                  entry={entry}
-                  variant={layout.variant}
-                  sectionNumber={String(index + 1).padStart(2, '0')}
-                />
-              </ExperienceTimelineReveal>
-            )
-          })}
-        </div>
-
+      <div className="mx-auto max-w-[1440px] px-6 pb-20 pt-10 sm:px-8 lg:px-12">
         {whatsNext ? (
           <ExperienceTimelineReveal
             delay={0.08}
@@ -215,11 +156,6 @@ export default function ExperiencePage() {
             <ExperienceCard entry={whatsNext} />
           </ExperienceTimelineReveal>
         ) : null}
-
-        <PublicationList
-          headingId="experience-publications-heading"
-          className="mt-8 rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.65)] p-5 sm:p-7"
-        />
       </div>
     </main>
   )
