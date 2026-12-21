@@ -24,7 +24,12 @@ export function CompanionDodge() {
       [...document.querySelectorAll<HTMLElement>(UNDER)].some((el) => {
         if (el.closest('.gracie-companion, header')) return false
         const r = el.getBoundingClientRect()
-        if (!r.width || r.left >= box.right || r.right <= box.left || r.top >= box.bottom || r.bottom <= box.top) return false
+        const w = Math.min(r.right, box.right) - Math.max(r.left, box.left), h = Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top)
+        if (!r.width || w <= 0 || h <= 0) return false
+        // A big card with one corner under her is still easy to press; a button, link or field is not.
+        const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2
+        const centreCovered = cx > box.left && cx < box.right && cy > box.top && cy < box.bottom
+        if (!el.hasAttribute('data-companion-avoid') && !centreCovered && (w * h) / (r.width * r.height) < 0.25) return false
         const st = getComputedStyle(el)
         return st.visibility !== 'hidden' && parseFloat(st.opacity) > 0.1
       })
