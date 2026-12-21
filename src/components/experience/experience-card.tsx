@@ -99,6 +99,14 @@ const logoFrameConfig: Record<
   },
 }
 
+/** Card pictures (scenes with their own dark ground) fill a slightly larger frame edge to edge. */
+const artFrame: Record<PixelLogoSize, string> = {
+  featured: 'h-56 w-56 rounded-[28px]',
+  compact: 'h-44 w-44 rounded-[22px]',
+  detail: 'h-56 w-56 rounded-[24px]',
+}
+const isCardArt = (src: string) => src.startsWith('/images/experience/art/')
+
 const cardTransitionStyle = {
   transitionTimingFunction: 'var(--ease-out-expo)',
 } as const
@@ -261,16 +269,19 @@ function buildPixelMask(seedChar: string) {
 
 function LogoFrameShell({
   size,
+  art = false,
   children,
 }: {
   size: PixelLogoSize
+  art?: boolean
   children: ReactNode
 }) {
   const config = logoFrameConfig[size]
+  const frame = art ? artFrame[size] : config.frame
 
   return (
     <div
-      className={`relative flex ${config.frame} items-center justify-center overflow-hidden border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.72)]`}
+      className={`relative flex ${frame} items-center justify-center overflow-hidden border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay)/0.72)]`}
       style={{ boxShadow: 'inset 0 1px 0 rgb(var(--foreground) / 0.06)' }}
     >
       <div
@@ -352,16 +363,18 @@ function ExperienceLogo({
     return <PixelLogoFallback entry={entry} size={size} />
   }
 
+  const art = isCardArt(entry.image)
+
   return (
-    <LogoFrameShell size={size}>
+    <LogoFrameShell size={size} art={art}>
       <div className="relative h-full w-full">
         <Image
           src={entry.image}
           alt={title}
           fill
           unoptimized
-          className={`object-contain ${config.imagePadding}`}
-          sizes={config.imageSizes}
+          className={art ? 'object-cover' : `object-contain ${config.imagePadding}`}
+          sizes={art ? '224px' : config.imageSizes}
           style={{ imageRendering: 'pixelated' }}
         />
       </div>
