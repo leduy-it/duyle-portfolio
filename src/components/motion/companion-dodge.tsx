@@ -14,15 +14,20 @@ export function CompanionDodge() {
   useEffect(() => {
     const root = document.documentElement
     let last = window.scrollY, idle: number | undefined, frame = 0
-    // What sits right under her? Sample a few points of the launcher and look beneath it.
+    // Anything you can press that overlaps her box makes her step aside.
     const UNDER = 'a[href], button, input, textarea, select, [role="button"], [data-companion-avoid]'
     const check = () => {
       frame = 0
       const row = document.querySelector<HTMLElement>('.gracie-launcher-row')
       const box = row?.getBoundingClientRect()
       if (!row || !box || !box.width) { root.removeAttribute('data-companion-yield'); return }
-      const points: [number, number][] = [[.5, .5], [.1, .1], [.5, .1], [.9, .1], [.1, .5], [.9, .5], [.1, .9], [.5, .9], [.9, .9]].map(([x, y]) => [box.left + box.width * x, box.top + box.height * y])
-      const hit = points.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !row.contains(el) && !el.closest('.gracie-companion') && !!el.closest(UNDER)))
+      const hit = [...document.querySelectorAll<HTMLElement>(UNDER)].some((el) => {
+        if (el.closest('.gracie-companion, header')) return false
+        const r = el.getBoundingClientRect()
+        if (!r.width || r.left >= box.right || r.right <= box.left || r.top >= box.bottom || r.bottom <= box.top) return false
+        const st = getComputedStyle(el)
+        return st.visibility !== 'hidden' && parseFloat(st.opacity) > 0.1
+      })
       root.toggleAttribute('data-companion-yield', hit)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(check) }

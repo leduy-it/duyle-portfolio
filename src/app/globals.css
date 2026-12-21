@@ -189,6 +189,7 @@ h1, h2, h3 {
   }
   .tap-zone-y::after, .tap-row > a::after { width: 100%; }
   /* EN / VI sit side by side: wide enough to aim at, tall through their tap zone. */
+  .terminal-chat-field { padding-block: 12px; margin-block: -12px; }
   .locale-switch button { min-width: 34px; justify-content: center; }
 }
 

@@ -855,7 +855,7 @@ export function TerminalChat() {
                     onKeyDown={(event) => event.key === 'Enter' && sendMessage(input)}
                     placeholder={busy ? t('chat.placeholderBusy') : t('chat.placeholder')}
                     disabled={busy}
-                    className="-my-3 flex-1 bg-transparent py-3 font-mono text-sm text-[rgb(var(--text-primary))] outline-none sm:my-0 sm:py-0 caret-[rgb(var(--accent))] placeholder-[rgb(var(--text-muted))] disabled:opacity-60"
+                    className="terminal-chat-field flex-1 bg-transparent font-mono text-sm text-[rgb(var(--text-primary))] outline-none sm:my-0 sm:py-0 caret-[rgb(var(--accent))] placeholder-[rgb(var(--text-muted))] disabled:opacity-60"
                   />
                   <button
                     type="button"
