@@ -391,7 +391,7 @@ export function ExperienceDetailView({ entry }: Props) {
                   <span className="font-mono text-xs font-bold text-[color:var(--color-accent)]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <p className="font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
+                  <p className="measure font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
                     {mission}
                   </p>
                 </li>

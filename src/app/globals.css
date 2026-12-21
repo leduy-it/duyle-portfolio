@@ -163,3 +163,31 @@ h1, h2, h3 {
   .site-mobile-controls .theme-switch { width: 44px; --theme-slide: 1.0625rem; flex-shrink: 0; }
   .site-mobile-controls .mobile-menu-toggle { width: 30px; flex-shrink: 0; }
 }
+
+/* ---------- Responsive primitives (shared by every page) ---------- */
+
+/* Wide screens: scale the whole rem-based UI with the window instead of leaving one 1280 px column
+   adrift. 16 px up to 1600 px wide, then growing to 20 px at 2560 px. Pages built in rem (Tailwind)
+   follow automatically, header included. */
+@media (min-width: 1600px) {
+  html { font-size: clamp(16px, calc(9.33px + 0.4167vw), 20px); }
+}
+
+/* Comfortable reading measure for long text, on any width. */
+.measure { max-width: 70ch; }
+
+/* Touch: give small controls a 44 px hit area without moving anything around them.
+   .tap-zone grows both ways; .tap-zone-y only grows vertically (for controls sitting side by side). */
+.tap-zone, .tap-zone-y { position: relative; }
+@media (pointer: coarse), (max-width: 1023px) {
+  .tap-zone::after, .tap-zone-y::after {
+    content: ''; position: absolute; left: 50%; top: 50%;
+    width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+  .tap-zone-y::after { width: 100%; }
+}
+
+/* Room at the end of every page so the last content can scroll clear of the floating companion. */
+:root { --companion-clearance: 0px; }
+@media (max-width: 1023px) { :root { --companion-clearance: 88px; } }
+#site-main { padding-bottom: var(--companion-clearance); }

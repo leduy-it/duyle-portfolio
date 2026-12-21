@@ -167,13 +167,13 @@ export default function PhotoCard({ film, index }: PhotoCardProps) {
                   </span>
                 ))}
               </div>
-              <Link href={href} className="font-mono text-[10px] text-[rgb(var(--accent))] hover:underline">
+              <Link href={href} className="tap-zone-y font-mono text-[10px] text-[rgb(var(--accent))] hover:underline">
                 {t('cinema.viewNotes')}
               </Link>
             </div>
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[rgb(var(--border))] pt-3 font-mono text-[11px] text-[rgb(var(--text-muted))]">
-              <a href={film.imdbUrl} target="_blank" rel="noopener noreferrer" data-track={`cinema:imdb:${film.slug}`} aria-label={`${title} on IMDb`} className="hover:text-[rgb(var(--accent))]">IMDb ↗</a>
-              <a href={`${film.imdbUrl}#watchoptions`} target="_blank" rel="noopener noreferrer" data-track={`cinema:watch:${film.slug}`} className="hover:text-[rgb(var(--accent))]">{locale === 'vi' ? 'Nơi xem ↗' : 'Watch options ↗'}</a>
+              <a href={film.imdbUrl} target="_blank" rel="noopener noreferrer" data-track={`cinema:imdb:${film.slug}`} aria-label={`${title} on IMDb`} className="tap-zone-y hover:text-[rgb(var(--accent))]">IMDb ↗</a>
+              <a href={`${film.imdbUrl}#watchoptions`} target="_blank" rel="noopener noreferrer" data-track={`cinema:watch:${film.slug}`} className="tap-zone-y hover:text-[rgb(var(--accent))]">{locale === 'vi' ? 'Nơi xem ↗' : 'Watch options ↗'}</a>
             </div>
           </article>
         </motion.div>

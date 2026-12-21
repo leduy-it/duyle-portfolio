@@ -241,12 +241,13 @@ export function TerminalChat() {
   const lastMessage = messages[messages.length - 1]
   const replyPhase: 'idle' | 'thinking' | 'streaming' = !busy || !lastMessage?.streaming ? 'idle' : lastMessage.text ? 'streaming' : 'thinking'
 
-  // Auto-scroll on new content; jump (not smooth) while tokens stream so scrolling never queues up.
+  // Auto-scroll the chat log on new content; jump (not smooth) while tokens stream so scrolling never
+  // queues up. Only the log scrolls: scrollIntoView also moved the page, which on phones pulled the
+  // home page past the intro on load.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion || replyPhase === 'streaming' ? 'auto' : 'smooth',
-      block: 'end',
-    })
+    const log = messagesEndRef.current?.closest<HTMLElement>('.terminal-log')
+    if (!log) return
+    log.scrollTo({ top: log.scrollHeight, behavior: prefersReducedMotion || replyPhase === 'streaming' ? 'auto' : 'smooth' })
   }, [messages, prefersReducedMotion, replyPhase])
 
   // Listen for "send-this" events from suggestion pills (and other emitters).
@@ -677,7 +678,7 @@ export function TerminalChat() {
                 setWindowState('closed')
               }}
               aria-label="Close"
-              className="group relative h-6 w-6 shrink-0 rounded-full bg-[radial-gradient(circle,rgb(239,68,68)_6px,transparent_6px)]"
+              className="group tap-zone-y relative h-6 w-6 shrink-0 rounded-full bg-[radial-gradient(circle,rgb(239,68,68)_6px,transparent_6px)]"
               whileHover={reducedMotion ? undefined : { scale: 1.08 }}
               whileTap={reducedMotion ? undefined : { scale: 0.94 }}
               transition={reducedMotion ? { duration: 0.12 } : { type: 'spring', ...SOFT_SPRING }}
@@ -692,7 +693,7 @@ export function TerminalChat() {
                 setWindowState('minimized')
               }}
               aria-label="Minimize"
-              className="group relative h-6 w-6 shrink-0 rounded-full bg-[radial-gradient(circle,rgb(234,179,8)_6px,transparent_6px)]"
+              className="group tap-zone-y relative h-6 w-6 shrink-0 rounded-full bg-[radial-gradient(circle,rgb(234,179,8)_6px,transparent_6px)]"
               whileHover={reducedMotion ? undefined : { scale: 1.08 }}
               whileTap={reducedMotion ? undefined : { scale: 0.94 }}
               transition={reducedMotion ? { duration: 0.12 } : { type: 'spring', ...SOFT_SPRING }}
@@ -706,7 +707,7 @@ export function TerminalChat() {
               onDoubleClick={handleGreenDblClick}
               aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
               title="Click to maximize/restore · Double-click to recenter"
-              className="group relative h-6 w-6 shrink-0 rounded-full bg-[radial-gradient(circle,rgb(34,197,94)_6px,transparent_6px)]"
+              className="group tap-zone-y relative h-6 w-6 shrink-0 rounded-full bg-[radial-gradient(circle,rgb(34,197,94)_6px,transparent_6px)]"
               whileHover={reducedMotion ? undefined : { scale: 1.08 }}
               whileTap={reducedMotion ? undefined : { scale: 0.94 }}
               transition={reducedMotion ? { duration: 0.12 } : { type: 'spring', ...SOFT_SPRING }}
@@ -725,7 +726,7 @@ export function TerminalChat() {
               />
               <span aria-live="polite">{!busy ? t('chat.statusIdle') : replyPhase === 'streaming' ? t('chat.statusStreaming') : t('chat.statusBusy')}</span>
             </span>
-            <button type="button" onClick={resetPosition} className="terminal-restore" aria-label={locale === 'vi' ? 'Về kích thước ban đầu' : 'Reset window size'} title={locale === 'vi' ? 'Thu gọn về ban đầu' : 'Restore compact window'}>↙</button>
+            <button type="button" onClick={resetPosition} className="terminal-restore tap-zone" aria-label={locale === 'vi' ? 'Về kích thước ban đầu' : 'Reset window size'} title={locale === 'vi' ? 'Thu gọn về ban đầu' : 'Restore compact window'}>↙</button>
           </div>
 
           <AnimatePresence mode="wait">

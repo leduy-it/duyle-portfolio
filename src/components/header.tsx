@@ -60,7 +60,7 @@ export function Header() {
       <div className="container mx-auto flex justify-between items-center max-w-7xl px-4 sm:px-5 md:px-6 lg:px-8">
         {/* Logo */}
         <Magnetic strength={4}>
-          <SmoothLink href="/" className="group">
+          <SmoothLink href="/" className="group tap-zone-y">
             <span className="inline-flex items-center text-xl xl:text-2xl font-semibold font-mono tracking-tight">
               {brandName}
               <span className="text-[rgb(var(--accent))]">.{brandExt}</span>
@@ -141,7 +141,7 @@ export function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="mobile-menu-toggle w-9 h-9 flex flex-col items-center justify-center gap-1.5"
+            className="mobile-menu-toggle tap-zone w-9 h-9 flex flex-col items-center justify-center gap-1.5"
           >
             {mobileOpen ? (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinecap="round">

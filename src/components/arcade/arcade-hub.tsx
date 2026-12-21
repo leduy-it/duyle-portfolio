@@ -74,9 +74,9 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
   return (
     <div className="arcade-page">
       <nav className="arcade-topbar" aria-label={vi ? 'Điều hướng Arcade' : 'Arcade navigation'}>
-        <Link href="/" className="arcade-brand">leduy<span>.py_</span></Link>
+        <Link href="/" className="arcade-brand tap-zone-y">leduy<span>.py_</span></Link>
         <span>✳ &nbsp; THE ARCADE &nbsp; ✳</span>
-        <Link href="/pets">{vi ? '← Về Pocket World' : '← Back to Pocket World'}</Link>
+        <Link href="/pets" className="tap-zone-y">{vi ? '← Về Pocket World' : '← Back to Pocket World'}</Link>
       </nav>
       <section className="arcade-hero">
         <div className="arcade-hero-sky" aria-hidden="true" />

@@ -22,7 +22,7 @@ export function PublicationList({ headingId, heading = 'Publications', className
           const venue = paper.venueShort ? `${paper.venue} (${paper.venueShort})` : paper.venue
           const by = paper.publisher ? `${venue}, ${paper.publisher}` : venue
           return (
-            <li key={paper.id} className="border-l-2 border-[rgb(var(--accent)/0.5)] pl-4">
+            <li key={paper.id} className="measure border-l-2 border-[rgb(var(--accent)/0.5)] pl-4">
               <p className="text-sm font-semibold leading-snug text-[rgb(var(--text-primary))] sm:text-base">
                 {paper.url ? (
                   <a className="hover:text-[rgb(var(--accent))] hover:underline" href={paper.url} target="_blank" rel="noopener noreferrer">
