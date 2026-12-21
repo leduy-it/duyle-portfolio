@@ -294,3 +294,17 @@ html:not([data-intro='seen']) .gracie-boot { display: none; }
   .story-timeline[data-pose] .story-timeline-gracie.is-rest { display: block; }
 }
 .story-flow-placeholder { min-height: 120vh; }
+
+/* Gracie's insight under each chapter title: a terminal reply, counted from the chapter's own data. */
+.story-flow-insight {
+  position: relative; margin: 12px 0 0; max-width: 62ch; padding: 10px 14px;
+  border: 1px solid rgb(var(--accent) / .35); border-radius: 10px;
+  background: rgb(var(--accent) / .06);
+  font-size: 13px; line-height: 1.6; color: rgb(var(--text-primary));
+}
+.story-flow-insight::before {
+  content: ''; position: absolute; top: -6px; left: 22px; width: 10px; height: 10px;
+  border-left: 1px solid rgb(var(--accent) / .35); border-top: 1px solid rgb(var(--accent) / .35);
+  background: rgb(var(--background)); transform: rotate(45deg);
+}
+.story-flow-insight-who { color: rgb(var(--accent)); }

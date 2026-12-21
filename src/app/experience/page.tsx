@@ -6,6 +6,7 @@ import { ExperienceTimelineReveal } from '@/components/experience/experience-tim
 import { useLocale } from '@/lib/i18n'
 import experienceData from '@/data/experience.json'
 import { PublicationList } from '@/components/publications/publication-list'
+import { ExperienceEvolution } from '@/components/experience/experience-evolution'
 import styles from '@/components/experience/experience-page.module.css'
 
 const HERO_CHECKSUM = '0x7D3'
@@ -171,6 +172,8 @@ export default function ExperiencePage() {
           <SystemHeader className="mt-5" count={entryCount} checksum={HERO_CHECKSUM} />
         </div>
       </section>
+
+      <ExperienceEvolution />
 
       {/* Cards section — width + padding match the hero band exactly for edge-aligned composition */}
       <div className="mx-auto max-w-[1440px] px-6 pb-20 pt-12 sm:px-8 lg:px-12 lg:pt-14">
