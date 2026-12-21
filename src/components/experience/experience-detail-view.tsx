@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { OrgLogo, TalotraceNote, MascotTag } from './org-logo'
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useLocale } from '@/lib/i18n'
@@ -216,7 +217,15 @@ export function ExperienceDetailView({ entry }: Props) {
     ? pickLocalized(entry as unknown as Record<string, unknown>, 'insight', locale)
     : null
 
-  const heroImage = entry.image ? (
+  const heroImage = entry.image?.startsWith('/images/experience/art/') ? (
+    <div className="flex flex-col items-center">
+      <picture className="block h-40 w-40 overflow-hidden rounded-2xl border border-[rgb(var(--border))] sm:h-48 sm:w-48">
+        <source media="(prefers-reduced-motion: reduce)" srcSet={entry.image} />
+        <img src={entry.image.replace(/\.webp$/, '-motion.webp')} alt={title} className="h-full w-full object-cover" style={{ imageRendering: 'pixelated' }} />
+      </picture>
+      <MascotTag id={entry.slug} vi={locale === 'vi'} />
+    </div>
+  ) : entry.image ? (
     <div className="relative h-32 w-32 overflow-hidden rounded-xl">
       <Image
         src={entry.image}
@@ -305,7 +314,8 @@ export function ExperienceDetailView({ entry }: Props) {
                 className="font-mono text-base font-semibold text-[color:var(--color-accent)]"
                 variants={shouldReduceMotion ? undefined : heroItemVariants}
               >
-                {entry.company}
+                <span className="inline-flex flex-wrap items-center gap-2"><OrgLogo id={entry.slug} size="md" />{entry.company}</span>
+                {entry.slug === 'growtrics' ? <span className="mt-2 block"><TalotraceNote vi={locale === 'vi'} /></span> : null}
               </motion.p>
             </motion.div>
           </div>
