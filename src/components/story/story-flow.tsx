@@ -4,6 +4,7 @@ import { startTransition, useEffect, useLayoutEffect, useRef, useState, useSyncE
 import { createPortal } from 'react-dom'
 import { useLocale } from '@/lib/i18n'
 import { STORY_CHAPTERS } from '@/lib/story-chapters'
+import { STORY_INSIGHTS } from '@/lib/story-insights'
 import { cameBackJustNow, storyFlow } from '@/lib/story-flow-store'
 import { PixelGracie, type PixelGracieStrip } from '@/components/motion/pixel-gracie'
 import './story.css'
@@ -313,6 +314,11 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
                 <span className="story-flow-chapter-no">{lang === 'vi' ? 'Chương' : 'Chapter'} {String(index + 1).padStart(2, '0')}</span>
                 <span className="story-flow-chapter-title">{meta.title[lang]}</span>
                 <span className="story-flow-chapter-blurb">{meta.blurb[lang]}</span>
+                {STORY_INSIGHTS[chapter.href] ? (
+                  <p className="story-flow-insight">
+                    <span className="story-flow-insight-who">gracie ›</span> {STORY_INSIGHTS[chapter.href][lang]}
+                  </p>
+                ) : null}
               </header>
             ) : null}
             {index < mounted ? chapter.content : <div className="story-flow-placeholder" aria-hidden="true" />}
