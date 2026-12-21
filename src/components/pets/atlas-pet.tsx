@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import catalog from '@/data/pets/atlas-catalog.json'
 import { LANES, atlasFrameTimes, lookSector, type PetLane } from '@/lib/pets/motion'
+import { gracieRoot, onLevelChange } from '@/components/motion/gracie-level'
 import './atlas-pet.css'
 
 export { LANES, type PetLane }
@@ -119,9 +120,12 @@ export function AtlasPet({
       pointerY = event.clientY
       if (!pointerTick) pointerTick = requestAnimationFrame(updateLook)
     }
+    // Gracie (the bunny) reads the sheet of her current level; other pets keep their own.
+    const sheetUrl = () => `url('${pet === 'bunny' && file === 'spritesheet.webp' ? gracieRoot() : `/pets/hatch-pet-plus/${pet}`}/${file}')`
+    const stopLevel = onLevelChange(() => { if (visible) el.style.backgroundImage = sheetUrl() })
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
-      if (visible) el.style.backgroundImage = `url('/pets/hatch-pet-plus/${pet}/${file}')`
+      if (visible) el.style.backgroundImage = sheetUrl()
       restart()
     })
     observer.observe(el)
@@ -141,6 +145,7 @@ export function AtlasPet({
       el.removeEventListener('pointerleave', leave)
       window.removeEventListener('pointermove', pointer)
       document.removeEventListener('visibilitychange', restart)
+      stopLevel()
       media.removeEventListener('change', restart)
     }
   }, [lane, follow, reducedMotion, pet, file])

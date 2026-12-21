@@ -9,7 +9,7 @@
  * then slides under it. Nothing here handles events or blocks clicks: the trail owns the listeners.
  */
 
-import { eatCarrot, readCarrots, LEVEL_STEPS } from './gracie-level'
+import { eatCarrot, currentLevel, gracieRoot } from './gracie-level'
 
 type Cell = { cx: number; cy: number }
 type Carrot = Cell & { x0: number; y0: number; x: number; y: number; born: number; tilt: number; eaten: number }
@@ -34,7 +34,7 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3
 
 export function createCarrotPlay(cell: number, free: (cx: number, cy: number) => boolean, onLevelUp?: (level: number) => void) {
   // Her level now; from level 3 she glitters as she runs. A level-up shows "LV n" for a moment.
-  let level = 1 + LEVEL_STEPS.filter((n) => readCarrots() >= n).length
+  let level = currentLevel()
   let banner: { text: string; x: number; y: number; born: number } | null = null
   let glitterAt = 0
   const carrots: Carrot[] = []
@@ -49,7 +49,7 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
   // Images load on the first play, so a visitor who never clicks downloads nothing.
   const load = () => {
     if (sheet) return
-    sheet = new Image(); sheet.src = '/pets/hatch-pet-plus/bunny/spritesheet.webp'
+    sheet = new Image(); sheet.src = `${gracieRoot(level)}/spritesheet.webp`
     carrot = new Image(); carrot.src = '/cursors/carrot.svg'
   }
 
@@ -158,6 +158,8 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
       const up = eatCarrot()
       if (up) {
         level = up
+        const next = new Image(); next.src = `${gracieRoot(up)}/spritesheet.webp`
+        next.onload = () => { sheet = next }
         spray(r.x, r.y - 14, now, 'star', 14, 1.35)
         banner = { text: `LV ${up}`, x: r.x, y: r.y - 26, born: now }
         onLevelUp?.(up)

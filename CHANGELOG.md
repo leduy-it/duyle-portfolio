@@ -2,6 +2,14 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.6.1 · 2026-12-22 · Gracie's level without the glitch
+
+PR #32.
+
+- The outfit pieces drawn on top of Gracie are gone: they slipped when she moved. Each level will be a whole new Gracie atlas instead, made with the hatch-pet evolution pipeline; the site already swaps her sheet by level and falls back to today's Gracie until a level's art ships.
+- Levels come quicker: 3, 8 and 15 carrots for levels 2, 3 and 4.
+- The level is saved in a first-party cookie for a year, so it survives reloads and new tabs. Counts saved by v2.6.0 move over on the next visit.
+
 ## v2.6.0 · 2026-12-22 · Big cards again, pre-Gracie, Gracie levels up
 
 PR #31.
