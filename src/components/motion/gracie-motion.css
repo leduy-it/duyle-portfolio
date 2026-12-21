@@ -103,3 +103,26 @@
 .gracie-companion .gracie-launcher-row { transition: opacity .35s ease, transform .35s cubic-bezier(.16,1,.3,1); }
 html[data-gracie-guiding] .gracie-companion:not([data-open='true']) .gracie-launcher-row { opacity: 0; transform: translateY(18px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .gracie-companion .gracie-launcher-row { transition: none; } }
+
+/* ---------- Pixel grid, pointer trail, pixel cursor (task 9) ---------- */
+/* The faint 24px grid the trail lights up; fixed, so its cells line up with the trail canvas. */
+.living-bg {
+  background-image:
+    linear-gradient(rgb(var(--accent) / .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / .035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pixel-trail { position: fixed; inset: 0; z-index: 20; width: 100vw; height: 100vh; pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url('/cursors/pixel-arrow.svg') 1 1, auto; }
+  /* Zero specificity: any component that sets its own cursor (grab, not-allowed, crosshair) still wins. */
+  :where(a[href], button:not(:disabled), [role='button'], summary, label[for], select, [data-cursor='pointer']) {
+    cursor: url('/cursors/pixel-hand.svg') 8 1, pointer;
+  }
+  :where(input:not([type='button'], [type='submit'], [type='checkbox'], [type='radio'], [type='range'], [type='color']), textarea, [contenteditable='true']) {
+    cursor: text;
+  }
+  /* Games and players keep the system cursor. */
+  :where(canvas, iframe, video, [data-native-cursor]) { cursor: auto; }
+}
