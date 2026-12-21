@@ -300,7 +300,7 @@ export function GracieCompanion() {
             {turns.map((turn, i) => (
               <div key={i} className={`gracie-message gracie-message-${turn.role}`}>
                 {turn.content ? (
-                  turn.role === 'user' ? turn.content : <><ChatReplyText sources={turn.sources} text={turn.content.replace(/^\[(?:Michael's agent|Duy's agent|trợ lí của Duy)\]\s*/i, '')} onNavigate={navigate} /><ChatReplyCards text={turn.content} question={turns.slice(0,i).reverse().find(t => t.role === 'user')?.content} vi={vi} streaming={busy && i === turns.length-1} onNavigate={navigate} /></>
+                  turn.role === 'user' ? turn.content : <><ChatReplyText sources={turn.sources} text={turn.content.replace(/^\[(?:Michael's agent|Duy's agent|trợ lí của Duy)\]\s*/i, '')} onNavigate={navigate} writing={busy && i === turns.length - 1} still={prefersReducedMotion} /><ChatReplyCards text={turn.content} question={turns.slice(0,i).reverse().find(t => t.role === 'user')?.content} vi={vi} streaming={busy && i === turns.length-1} onNavigate={navigate} /></>
                 ) : (
                   <span className="gracie-typing" aria-label={vi ? 'Đang nghĩ' : 'Thinking'}>
                     <i />
