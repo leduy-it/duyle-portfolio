@@ -245,7 +245,7 @@ export function BlogPostView({ post, prevPost, nextPost }: Props) {
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 text-[rgb(var(--accent))] transition-colors duration-200 hover:text-[rgb(var(--accent-hover))]"
+              className="tap-zone-y inline-flex items-center gap-1 text-[rgb(var(--accent))] transition-colors duration-200 hover:text-[rgb(var(--accent-hover))]"
             >
               <motion.span
                 className="inline-flex items-center gap-1"
@@ -578,7 +578,7 @@ export function BlogPostView({ post, prevPost, nextPost }: Props) {
           <div className="mt-8 font-mono text-xs text-[rgb(var(--text-muted))]">
             <Link
               href="/blog"
-              className="transition-colors hover:text-[rgb(var(--accent))]"
+              className="tap-zone-y transition-colors hover:text-[rgb(var(--accent))]"
             >
               <motion.span
                 className="inline-flex"

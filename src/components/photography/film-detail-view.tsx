@@ -115,7 +115,7 @@ export function FilmDetailView({ film }: Props) {
         >
           <Link
             href="/movie"
-            className="inline-flex items-center gap-2 font-mono text-xs text-[rgb(var(--text-muted))] transition-colors hover:text-[rgb(var(--accent))]"
+            className="tap-zone-y inline-flex items-center gap-2 font-mono text-xs text-[rgb(var(--text-muted))] transition-colors hover:text-[rgb(var(--accent))]"
           >
             <motion.span
               aria-hidden
@@ -282,7 +282,7 @@ export function FilmDetailView({ film }: Props) {
           >
             <Link
               href="/movie"
-              className="transition-colors hover:text-[rgb(var(--accent))]"
+              className="tap-zone-y transition-colors hover:text-[rgb(var(--accent))]"
             >
               <motion.span
                 className="inline-block"

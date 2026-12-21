@@ -21,7 +21,7 @@ export function CompanionDodge() {
       const row = document.querySelector<HTMLElement>('.gracie-launcher-row')
       const box = row?.getBoundingClientRect()
       if (!row || !box || !box.width) { root.removeAttribute('data-companion-yield'); return }
-      const points: [number, number][] = [[.5, .5], [.2, .25], [.8, .25], [.2, .8], [.8, .8]].map(([x, y]) => [box.left + box.width * x, box.top + box.height * y])
+      const points: [number, number][] = [[.5, .5], [.1, .1], [.5, .1], [.9, .1], [.1, .5], [.9, .5], [.1, .9], [.5, .9], [.9, .9]].map(([x, y]) => [box.left + box.width * x, box.top + box.height * y])
       const hit = points.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !row.contains(el) && !el.closest('.gracie-companion') && !!el.closest(UNDER)))
       root.toggleAttribute('data-companion-yield', hit)
     }
