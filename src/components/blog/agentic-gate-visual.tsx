@@ -230,7 +230,7 @@ export default function AgenticGateVisual() {
             <span className="text-[11px] text-[#c4d5cf]">{locale === 'vi' ? 'trên mỗi câu hỏi dùng được' : 'per usable question'}</span>
           </div>
         </div>
-        <p className="mb-0 mt-3 text-[11px] leading-relaxed text-[#9fb8b2]">{locale === 'vi' ? '50k+ là số câu hỏi đã populate, chưa xác nhận là số câu hỏi dùng được cùng kỳ. Tổng chi phí nên gồm crawl + model + review + hạ tầng; chỉ nhập tiền API thì kết quả chỉ là chi phí API/câu hỏi.' : '50k+ is a populated count, not a verified same-period usable count. Total cost should include crawl + model + review + infrastructure; API spend alone yields API cost per question.'}</p>
+        <p className="measure mb-0 mt-3 text-[11px] leading-relaxed text-[#9fb8b2]">{locale === 'vi' ? '50k+ là số câu hỏi đã populate, chưa xác nhận là số câu hỏi dùng được cùng kỳ. Tổng chi phí nên gồm crawl + model + review + hạ tầng; chỉ nhập tiền API thì kết quả chỉ là chi phí API/câu hỏi.' : '50k+ is a populated count, not a verified same-period usable count. Total cost should include crawl + model + review + infrastructure; API spend alone yields API cost per question.'}</p>
       </div>
     </figure>
   )

@@ -24,7 +24,7 @@ export function ThemeToggle() {
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label="Toggle theme"
-      className="theme-switch relative w-14 h-7 border border-[rgb(var(--border))] rounded-lg transition-colors duration-300 bg-[rgb(var(--surface-overlay))]"
+      className="theme-switch tap-zone-y relative w-14 h-7 border border-[rgb(var(--border))] rounded-lg transition-colors duration-300 bg-[rgb(var(--surface-overlay))]"
     >
       {/* Sliding indicator — left = dark (sun shown), right = light (moon shown) */}
       <div

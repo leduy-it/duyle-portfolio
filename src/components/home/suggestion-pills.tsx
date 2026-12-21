@@ -27,7 +27,7 @@ export function SuggestionPills() {
             key={s}
             type="button"
             onClick={() => dispatch(s)}
-            className="rounded-full border border-[rgb(var(--accent)/0.25)] bg-[rgb(var(--accent)/0.06)] px-3 py-1 font-mono text-[11px] text-[rgb(var(--text-secondary))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:bg-[rgb(var(--accent)/0.14)] hover:border-[rgb(var(--accent)/0.55)] hover:text-[rgb(var(--accent))] active:scale-[0.97]"
+            className="tap-zone-y rounded-full border border-[rgb(var(--accent)/0.25)] bg-[rgb(var(--accent)/0.06)] px-3 py-2 sm:py-1 font-mono text-[11px] text-[rgb(var(--text-secondary))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:bg-[rgb(var(--accent)/0.14)] hover:border-[rgb(var(--accent)/0.55)] hover:text-[rgb(var(--accent))] active:scale-[0.97]"
           >
             &ldquo;{s}&rdquo;
           </button>

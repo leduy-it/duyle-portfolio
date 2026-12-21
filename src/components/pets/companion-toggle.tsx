@@ -18,7 +18,7 @@ export function CompanionToggle() {
       aria-label={label}
       title={`${label}: ${visible ? 'on' : 'off'}`}
       onClick={() => setVisible(!visible)}
-      className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay))] text-[rgb(var(--text-secondary))] transition-colors hover:border-[rgb(var(--accent))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--accent))]"
+      className="tap-zone relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--surface-overlay))] text-[rgb(var(--text-secondary))] transition-colors hover:border-[rgb(var(--accent))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--accent))]"
     >
       <CompanionIcon hidden={!visible} />
       {visible && (

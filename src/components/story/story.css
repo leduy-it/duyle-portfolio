@@ -295,6 +295,9 @@ html:not([data-intro='seen']) .gracie-boot { display: none; }
 }
 .story-flow-placeholder { min-height: 120vh; }
 
+/* The secret hint card shares the bottom-left corner: while it is open, back-to-top steps aside. */
+html:has([data-secret-hint]) .back-to-top { opacity: 0; pointer-events: none; }
+
 /* Gracie's insight under each chapter title: a terminal reply, counted from the chapter's own data. */
 .story-flow-insight {
   position: relative; margin: 12px 0 0; max-width: 62ch; padding: 10px 14px;

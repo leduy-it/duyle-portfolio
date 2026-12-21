@@ -145,7 +145,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
           )}
 
           {/* Excerpt */}
-          <p className="mb-6 flex-1 text-sm leading-relaxed text-[rgb(var(--text-secondary))] sm:text-base">
+          <p className="measure mb-6 flex-1 text-sm leading-relaxed text-[rgb(var(--text-secondary))] sm:text-base">
             {excerpt}
           </p>
 

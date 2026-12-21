@@ -15,6 +15,7 @@ import { ScrollUnfold } from '@/components/motion/scroll-unfold'
 import { TerminalIntro, TERMINAL_INTRO_SCRIPT } from '@/components/story/terminal-intro'
 import { StoryBridge } from '@/components/story/story-bridge'
 import { BackToTop } from '@/components/story/back-to-top'
+import { CompanionDodge } from '@/components/motion/companion-dodge'
 import { PetSaveProvider } from '@/lib/pets/pet-save-provider'
 import './globals.css'
 
@@ -54,7 +55,7 @@ export default function RootLayout({
             <GracieBoot />
             <GracieRouteBar />
             <Header />
-            <main className="min-h-screen">
+            <main id="site-main" className="min-h-screen">
               <PageTransition>{children}</PageTransition>
               <StoryBridge />
             </main>
@@ -64,6 +65,7 @@ export default function RootLayout({
             <SecretHint />
             <GracieCompanion />
             <ScrollUnfold />
+            <CompanionDodge />
           </PetSaveProvider>
           </LocaleProvider>
         </ThemeProvider>

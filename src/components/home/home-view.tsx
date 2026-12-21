@@ -31,6 +31,7 @@ export function HomeView() {
 
           <motion.div
             id="terminal-chat"
+            data-companion-avoid=""
             className="w-full flex-1 scroll-mt-24"
             initial={revealInitial}
             animate={revealAnimate}

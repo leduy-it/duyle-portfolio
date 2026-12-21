@@ -625,7 +625,7 @@
 .gracie-launcher:active { cursor:grabbing; }
 .gracie-launcher:hover { transform:none; }
 .gracie-art.atlas-pet { min-height:0; }
-@media(max-width:640px) { .gracie-launcher { width:88px; } }
+@media(max-width:640px) { .gracie-launcher { width:68px; } }
 /* Dock chat beside the mascot; closing restores the saved free-drag position. */
 .gracie-companion[data-open='true'] { right:22px;bottom:20px;left:auto;top:auto; }
 .gracie-chat { bottom:164px;max-height:calc(100dvh - 204px); }

@@ -153,6 +153,7 @@ export function SecretHint() {
           animate={{ opacity: 1, x: 0, y: 0 }}
           exit={{ opacity: 0, x: -12, y: 8, transition: { duration: 0.2 } }}
           transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          data-secret-hint=""
           className="fixed bottom-5 left-5 z-[55] pointer-events-auto w-[min(360px,calc(100vw-2.5rem))] font-mono"
           aria-live="polite"
           role="status"

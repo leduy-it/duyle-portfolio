@@ -115,7 +115,7 @@ export function FilmDetailView({ film }: Props) {
         >
           <Link
             href="/movie"
-            className="inline-flex items-center gap-2 font-mono text-xs text-[rgb(var(--text-muted))] transition-colors hover:text-[rgb(var(--accent))]"
+            className="tap-zone-y inline-flex items-center gap-2 font-mono text-xs text-[rgb(var(--text-muted))] transition-colors hover:text-[rgb(var(--accent))]"
           >
             <motion.span
               aria-hidden
@@ -232,7 +232,7 @@ export function FilmDetailView({ film }: Props) {
               <span className="text-[rgb(var(--accent))]">##</span> {t('cinema.notes')}
             </h2>
             <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--surface-card))] p-6 sm:p-8">
-              <p className="text-base leading-relaxed text-[rgb(var(--text-secondary))]">
+              <p className="measure text-base leading-relaxed text-[rgb(var(--text-secondary))]">
                 {story}
               </p>
             </div>
@@ -282,7 +282,7 @@ export function FilmDetailView({ film }: Props) {
           >
             <Link
               href="/movie"
-              className="transition-colors hover:text-[rgb(var(--accent))]"
+              className="tap-zone-y transition-colors hover:text-[rgb(var(--accent))]"
             >
               <motion.span
                 className="inline-block"

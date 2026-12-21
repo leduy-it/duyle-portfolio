@@ -236,7 +236,7 @@ function StoryRow({ story, index, locale, active, onReach }: { story: LifeStory;
         {story.attachments?.map(item => <figure data-unfold="frame" className={styles.attachment} key={item.image}>
           <Image src={item.image} alt={item.alt} width={800} height={566} sizes="(max-width: 780px) 85vw, 520px" />
         </figure>)}
-        <div className={styles.storyFooter}>
+        <div className={`${styles.storyFooter} tap-row`}>
           {story.kind === 'video' ? <small>{copy.storyNote}</small> : (
             <a href={story.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackLifeAction('life_source_click', story.id)}>
               {story.kind === 'external-video' ? copy.watch : copy.source} <span aria-hidden="true">↗</span>
@@ -355,7 +355,7 @@ export function LifePage() {
           <a href="https://www.linkedin.com/in/leduy-it/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
         </div>
       </section>
-      <div className={styles.back}><Link href="/">← {copy.back}</Link></div>
+      <div className={`${styles.back} tap-row`}><Link href="/">← {copy.back}</Link></div>
     </div>
   )
 }

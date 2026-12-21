@@ -381,7 +381,7 @@ export function GracieCompanion() {
       <div className="gracie-launcher-row">
         <button
           type="button"
-          data-track="pet:hide" className="gracie-hide"
+          data-track="pet:hide" className="gracie-hide tap-zone"
           onClick={() => {
             setOpen(false)
             setVisible(false)

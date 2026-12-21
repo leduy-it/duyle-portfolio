@@ -20,7 +20,7 @@ export function LocaleToggle() {
         onClick={() => setLocale('en')}
         aria-label={t('locale.en')}
         aria-pressed={locale === 'en'}
-        className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tracking-tight transition-colors duration-200"
+        className="tap-zone-y flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tracking-tight transition-colors duration-200"
         style={{
           backgroundColor:
             locale === 'en' ? 'rgb(var(--accent) / 0.18)' : 'transparent',
@@ -38,7 +38,7 @@ export function LocaleToggle() {
         onClick={() => setLocale('vi')}
         aria-label={t('locale.vi')}
         aria-pressed={locale === 'vi'}
-        className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tracking-tight transition-colors duration-200"
+        className="tap-zone-y flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tracking-tight transition-colors duration-200"
         style={{
           backgroundColor:
             locale === 'vi' ? 'rgb(var(--accent) / 0.18)' : 'transparent',

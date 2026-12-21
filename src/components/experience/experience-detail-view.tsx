@@ -237,7 +237,7 @@ export function ExperienceDetailView({ entry }: Props) {
         <MagneticLink
           href="/experience"
           direction="left"
-          className="group relative mb-8 inline-flex items-center gap-2 pb-1 font-mono text-xs text-[color:var(--color-text-muted)] transition-colors hover:text-[color:var(--color-accent)] motion-reduce:transition-none"
+          className="group tap-zone-y relative mb-8 inline-flex items-center gap-2 pb-1 font-mono text-xs text-[color:var(--color-text-muted)] transition-colors hover:text-[color:var(--color-accent)] motion-reduce:transition-none"
         >
           <span aria-hidden>←</span>
           <span>{t('experience.cdBack')}</span>
@@ -391,7 +391,7 @@ export function ExperienceDetailView({ entry }: Props) {
                   <span className="font-mono text-xs font-bold text-[color:var(--color-accent)]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <p className="font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
+                  <p className="measure font-mono text-sm leading-relaxed tabular-nums text-[color:var(--color-text-secondary)]">
                     {mission}
                   </p>
                 </li>
@@ -552,7 +552,7 @@ export function ExperienceDetailView({ entry }: Props) {
           <MagneticLink
             href="/experience"
             direction="left"
-            className="group relative inline-flex pb-1 transition-colors hover:text-[color:var(--color-accent)] motion-reduce:transition-none"
+            className="group tap-zone-y relative inline-flex pb-1 transition-colors hover:text-[color:var(--color-accent)] motion-reduce:transition-none"
           >
             {t('experience.backToDex')}
           </MagneticLink>
