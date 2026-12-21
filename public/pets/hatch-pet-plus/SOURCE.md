@@ -6,7 +6,7 @@ The optional motion packs have their own source manifest in motion-source.json.
 
 Small strips in `bunny/strips/` are cut unchanged from the bunny spritesheet (resized to 96x104 per frame): `thinking` row 8, `writing` row 7, `walk` row 1, `wave` row 3, `idle` row 0.
 
-The Rainwood, Ember Ridge, Tideline, and Saltwind wildlife packs and the corrected Cobble, Sprig, and Wisp atlases come from hatch-pet-plus at 77a3f05daf7b83200e9b0c59ff9943376e0d1759. Sync the field-guide packs with `node scripts/sync-field-guide-pets.mjs ../hatch-pet-plus`.
+The Rainwood, Ember Ridge, Tideline, and Saltwind wildlife packs and the corrected Sprig atlas come from hatch-pet-plus at 77a3f05daf7b83200e9b0c59ff9943376e0d1759. Cobble’s repaired jump and Wisp’s rebuilt jump come from 672fd9a31d0ebcd71ca8dd3b257058982f6526cc (the Cobble fix landed in 8fbe095); their pet.json files did not change. Sync the field-guide packs with `node scripts/sync-field-guide-pets.mjs ../hatch-pet-plus`.
 
 Glasswake and Knotling assets come from hatch-pet-plus at a5f002d4be430a5b9a5febdb85380e8b756550a8. The six archived standalone Sprocket packs retain their original IDs.
 
