@@ -83,6 +83,15 @@
   transition: clip-path .85s cubic-bezier(.65,0,.2,1) var(--unfold-delay, 0ms);
 }
 [data-unfold='frame'] img { transition: transform 1.1s cubic-bezier(.16,1,.3,1) var(--unfold-delay, 0ms); }
+/* Cards: scattered and tilted, then they snap into the grid with a small overshoot. */
+[data-unfold='assemble'][data-unfold-state='pending'] { opacity: 0; transform: translate(var(--ax, 0), var(--ay, 40px)) rotate(var(--ar, 0deg)) scale(.92); }
+[data-unfold='assemble'][data-unfold-state='shown'] {
+  transition: opacity .45s ease-out var(--unfold-delay, 0ms), transform .9s cubic-bezier(.2,1.35,.35,1) var(--unfold-delay, 0ms);
+}
+/* Section headings type themselves in, left to right, like a terminal line. The start keeps a sliver
+   visible so IntersectionObserver still sees the element. */
+[data-unfold='type'][data-unfold-state='pending'] { opacity: 1; transform: none; clip-path: inset(0 94% 0 0); }
+[data-unfold='type'][data-unfold-state='shown'] { clip-path: inset(0 0 0 0); transition: clip-path .55s steps(18, end) var(--unfold-delay, 0ms); }
 
 @media (prefers-reduced-motion: reduce) {
   .gracie-boot, .gracie-route-bar { display: none; }

@@ -109,7 +109,7 @@ export function ArcadeHub({initialGame}: {initialGame?:string}) {
         </div>
         <div className="arcade-grid">
           {shown.map((game, index) => (
-            <article data-unfold="" className={`arcade-card arcade-card-${game.category} ${game.local ? '' : 'has-preview'}`} key={game.id} style={{ '--game-accent': game.accent, '--card-index': index } as React.CSSProperties}>
+            <article data-unfold="assemble" className={`arcade-card arcade-card-${game.category} ${game.local ? '' : 'has-preview'}`} key={game.id} style={{ '--game-accent': game.accent, '--card-index': index } as React.CSSProperties}>
               <div className="arcade-card-art" aria-hidden="true" data-unfold="frame">{!game.local && <Image className="arcade-card-image" src={`/arcade/previews/${game.id}.${game.id === 'surge' || game.id === 'astra-floor' ? 'png' : 'jpg'}`} alt="" fill sizes="(max-width: 720px) 100vw, (max-width: 1020px) 50vw, 33vw" />}<span className="arcade-card-art-mark">{game.mark}</span><span className="arcade-card-art-ring" /><span className="arcade-card-art-index">{String(index + 1).padStart(2, '0')} / {String(shown.length).padStart(2, '0')}</span></div>
               <div className="arcade-card-body">
                 <div className="arcade-card-meta"><span>{game.category.toUpperCase()}</span><span>{game.device === 'desktop' ? (vi ? 'MÁY TÍNH' : 'DESKTOP') : (vi ? 'MỌI THIẾT BỊ' : 'DESKTOP + TOUCH')}</span></div>

@@ -29,12 +29,25 @@ export function ScrollUnfold() {
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 })
 
+    let scattered = 0
     const scan = () => {
       const fold = window.innerHeight
+      // Every section heading types itself in, unless it already sits inside something that animates.
+      document.querySelectorAll<HTMLElement>('main h2:not([data-unfold])').forEach((heading) => {
+        if (!heading.closest('[data-unfold], .story-bridge, [data-no-unfold]')) heading.dataset.unfold = 'type'
+      })
       document.querySelectorAll<HTMLElement>('[data-unfold]').forEach((el) => {
         if (seen.has(el)) return
         seen.add(el)
         if (el.getBoundingClientRect().top < fold) return
+        if (el.dataset.unfold === 'assemble') {
+          // Cards start scattered (a fixed pseudo-random offset and tilt each) and snap into the grid.
+          const n = scattered++
+          const wobble = (seed: number) => Math.sin(seed * 12.9898 + n * 78.233) * 43758.5453 % 1
+          el.style.setProperty('--ax', `${Math.round(wobble(1) * 70)}px`)
+          el.style.setProperty('--ay', `${Math.round(48 + Math.abs(wobble(2)) * 50)}px`)
+          el.style.setProperty('--ar', `${(wobble(3) * 7).toFixed(1)}deg`)
+        }
         el.dataset.unfoldState = 'pending'
         observer.observe(el)
       })

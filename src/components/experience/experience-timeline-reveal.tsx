@@ -39,13 +39,6 @@ export function ExperienceTimelineReveal({
   delay = 0,
   direction = 'left',
 }: ExperienceTimelineRevealProps) {
-  return (
-    <ExperienceReveal
-      className={className}
-      delay={delay}
-      index={direction === 'right' ? 1 : 0}
-    >
-      {children}
-    </ExperienceReveal>
-  )
+  void direction
+  return <div className={className} data-unfold="assemble" data-unfold-delay={Math.round(delay * 1000)}>{children}</div>
 }
