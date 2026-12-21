@@ -7,12 +7,15 @@ import { usePathname } from 'next/navigation'
 import { useEffect,useState,type PropsWithChildren } from 'react'
 import { MotionSeedContext,entrancePose,nextMotionSeed,motionPattern } from './entrance-patterns'
 import { easeInOutQuart, easeOutExpo, motionDurations } from './easings'
+import { useStoryFlowRoot } from '@/lib/story-flow-store'
 
 // Retain the last choice across client remounts. Server rendering always starts at zero.
 let lastClientSeed=0
 
 export function PageTransition({ children }: PropsWithChildren) {
-  const pathname = usePathname()
+  const routePath = usePathname()
+  // In the full-scroll story the URL follows the chapter; keep the story mounted as one page.
+  const pathname = useStoryFlowRoot() ?? routePath
   const { prefersReducedMotion: reducedMotion } = useHomeMotionPreferences()
 
   const [seed,setSeed]=useState(0)

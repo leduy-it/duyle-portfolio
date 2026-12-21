@@ -1,6 +1,5 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import './gracie-motion.css'
 
@@ -11,8 +10,6 @@ import './gracie-motion.css'
  * Elements entering together are staggered one after another; `data-unfold-delay` (ms) adds a fixed delay.
  */
 export function ScrollUnfold() {
-  const pathname = usePathname()
-
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -84,7 +81,7 @@ export function ScrollUnfold() {
       // Anything still waiting is shown, so a fast route change can never leave it hidden.
       document.querySelectorAll<HTMLElement>('[data-unfold-state="pending"]').forEach((el) => { el.dataset.unfoldState = 'shown' })
     }
-  }, [pathname])
+  }, [])
 
   return null
 }

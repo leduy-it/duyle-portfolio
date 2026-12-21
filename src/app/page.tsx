@@ -1,4 +1,11 @@
 import { HomeView } from '@/components/home/home-view'
+import { StoryFlow } from '@/components/story/story-flow'
+import ExperiencePage from '@/app/experience/page'
+import BlogPage from '@/app/blog/page'
+import LifePage from '@/app/life/page'
+import CinemaPage from '@/app/movie/page'
+import PetsPage from '@/app/pets/page'
+import ArcadePage from '@/app/arcade/page'
 
 const profile = {
   '@context': 'https://schema.org',
@@ -19,5 +26,13 @@ const profile = {
 
 
 export default function HomePage() {
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} /><HomeView /></>
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} /><StoryFlow chapters={[
+    { href: '/', content: <HomeView /> },
+    { href: '/experience', content: <ExperiencePage /> },
+    { href: '/blog', content: <BlogPage /> },
+    { href: '/life', content: <LifePage /> },
+    { href: '/movie', content: <CinemaPage /> },
+    { href: '/pets', content: <PetsPage /> },
+    { href: '/arcade', content: <ArcadePage searchParams={Promise.resolve({})} /> },
+  ]} /></>
 }
