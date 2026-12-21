@@ -1,41 +1,86 @@
-/* Evolution: one dotted line through the years, stops hanging under each year. Scrolls sideways
-   (touch, trackpad, drag via scrollbar, keys) whenever the years do not fit. */
+/* Evolution: one month-by-month axis. Roles are bars as long as they lasted, stepping down like a
+   ladder; awards are single marks below. Scrolls sideways whenever the chart does not fit. */
 .evo { max-width: 1440px; margin: 0 auto; padding: 48px 24px 8px; }
 @media (min-width: 640px) { .evo { padding-inline: 32px; } }
 @media (min-width: 1024px) { .evo { padding-inline: 48px; } }
 .evo-head { display: grid; gap: 6px; margin-bottom: 22px; }
 .evo-kicker { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: rgb(var(--accent)); }
 .evo-title { margin: 0; font-size: clamp(26px, 4vw, 40px); font-weight: 600; letter-spacing: -.03em; color: rgb(var(--text-primary)); }
-.evo-sub { margin: 0; font-size: 13px; color: rgb(var(--text-secondary)); }
+.evo-sub { margin: 0; max-width: 72ch; font-size: 13px; line-height: 1.5; color: rgb(var(--text-secondary)); }
 
 .evo-track {
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  overflow-x: auto; overscroll-behavior-x: contain;
   padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: rgb(var(--border)) transparent;
 }
 .evo-track:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 4px; border-radius: 12px; }
-.evo-years { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; min-width: 100%; }
-/* The line runs behind the year labels, from the first to the last. */
-.evo-years::before {
-  content: ''; position: absolute; left: 6px; right: 0; top: 13px; height: 2px;
-  background: linear-gradient(90deg, rgb(var(--accent) / .25), rgb(var(--accent)));
+
+/* 17px a month on phones and 22px from tablets up, at least, so a six-month role is still wide enough to read. Year lines run the
+   full height; quarter ticks sit on the axis only. */
+.evo-chart {
+  --month: 17px; --line: rgb(var(--border) / .8);
+  position: relative; min-width: calc(var(--years) * 12 * var(--month)); padding-bottom: 6px;
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / calc(100% / var(--years)) 100% repeat-x;
 }
-.evo-year { position: relative; scroll-snap-align: start; padding-right: 18px; }
-.evo-year-label {
-  position: relative; display: inline-block; padding: 2px 10px 2px 0; font-size: 20px; font-weight: 600;
-  color: rgb(var(--text-primary)); background: rgb(var(--surface-page, var(--background)));
+.evo-axis {
+  display: grid; grid-template-columns: repeat(var(--years), 1fr); margin: 0; padding: 0 0 8px; list-style: none;
+  border-bottom: 2px solid rgb(var(--accent) / .45);
+  background: linear-gradient(90deg, rgb(var(--accent) / .35) 1px, transparent 1px) 0 100% / calc(100% / var(--years) / 4) 7px repeat-x;
 }
-.evo-stops { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
-.evo-stop {
-  position: relative; display: grid; gap: 3px; padding: 12px 14px 13px 28px;
-  border: 1px solid rgb(var(--border)); border-radius: 12px; background: rgb(var(--surface-overlay, 18 26 36) / .7);
-  transition: border-color .2s ease, transform .25s cubic-bezier(.2,1.4,.4,1);
+.evo-axis li { padding-left: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: rgb(var(--text-primary)); }
+
+.evo-roles, .evo-awards { position: relative; margin: 0; padding: 0; list-style: none; }
+.evo-roles { display: grid; gap: 10px; padding-top: 18px; container-type: inline-size; }
+/* The link's own width is unknown, so bars are sized against the chart (100cqi). */
+/* A role's link starts at its first month and may run to the right edge, so the words are never
+   squeezed into a short bar; the bar itself is exactly as long as the role. */
+.evo-role { margin-left: var(--from); }
+.evo-role-link {
+  display: grid; gap: 7px; width: fit-content; max-width: 100%; min-width: calc(var(--len-n) * 100cqi);
+  padding: 4px 0; color: inherit; text-decoration: none;
 }
-.evo-stop:hover, .evo-stop:focus-visible { border-color: rgb(var(--accent) / .7); transform: translateY(-2px); }
-.evo-dot { position: absolute; left: 11px; top: 17px; width: 9px; height: 9px; border-radius: 2px; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent) / .6); }
-li[data-kind='award'] .evo-dot { background: rgb(var(--accent-warm, 255 153 51)); box-shadow: 0 0 8px rgb(var(--accent-warm, 255 153 51) / .6); }
-.evo-meta { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: rgb(var(--text-muted)); }
-li[data-kind='award'] .evo-meta { color: rgb(var(--accent-warm, 255 153 51)); }
-.evo-stop-title { font-size: 14px; font-weight: 600; line-height: 1.35; color: rgb(var(--text-primary)); }
+.evo-role-text { display: grid; gap: 2px; padding-left: 2px; }
+.evo-bar {
+  position: relative; display: block; width: calc(var(--len-n) * 100cqi);
+  height: 12px; border-radius: 3px; background: rgb(var(--accent) / .75);
+  box-shadow: 0 0 10px rgb(var(--accent) / .35); transition: background-color .2s ease, box-shadow .2s ease;
+}
+.evo-role-link[data-running] .evo-bar {
+  background: linear-gradient(90deg, rgb(var(--accent) / .75) 70%, rgb(var(--accent) / .25));
+  border-top-right-radius: 0; border-bottom-right-radius: 0;
+}
+.evo-role-link:hover .evo-bar, .evo-role-link:focus-visible .evo-bar { background-color: rgb(var(--accent)); box-shadow: 0 0 16px rgb(var(--accent) / .6); }
+.evo-role-link:hover .evo-stop-title, .evo-role-link:focus-visible .evo-stop-title { color: rgb(var(--accent)); }
+.evo-role-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+.evo-gracie { position: absolute; right: 4px; bottom: 9px; }
+
+.evo-awards { height: 116px; margin-top: 20px; border-top: 1px dashed var(--line); }
+.evo-award { position: absolute; top: 0; left: var(--at); width: min(260px, 40%); }
+.evo-award[data-flip] { left: auto; right: calc(100% - var(--at)); text-align: right; }
+.evo-award-link {
+  position: relative; display: grid; gap: 2px; padding: 14px 0 0 14px; color: inherit; text-decoration: none;
+}
+.evo-award[data-flip] .evo-award-link { padding: 14px 14px 0 0; }
+.evo-award-link:hover .evo-stop-title, .evo-award-link:focus-visible .evo-stop-title { color: rgb(var(--accent-warm, 255 153 51)); }
+.evo-award-link:focus-visible { outline: 2px solid rgb(var(--accent-warm, 255 153 51)); outline-offset: 3px; border-radius: 6px; }
+.evo-dot {
+  position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg);
+  background: rgb(var(--accent-warm, 255 153 51)); box-shadow: 0 0 8px rgb(var(--accent-warm, 255 153 51) / .6);
+}
+.evo-award[data-flip] .evo-dot { left: auto; right: -5px; }
+
+.evo-meta { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: rgb(var(--text-muted)); white-space: nowrap; }
+.evo-award .evo-meta { color: rgb(var(--accent-warm, 255 153 51)); }
+.evo-stop-title { font-size: 14px; font-weight: 600; line-height: 1.3; color: rgb(var(--text-primary)); transition: color .2s ease; }
+.evo-role .evo-stop-title { white-space: nowrap; }
 .evo-company { font-size: 12px; color: rgb(var(--text-secondary)); }
-.evo-gracie { display: block; margin: 12px 0 0 6px; }
-@media (prefers-reduced-motion: reduce) { .evo-stop { transition: none; } .evo-stop:hover { transform: none; } }
+.evo-role .evo-company { white-space: nowrap; }
+
+@media (min-width: 768px) { .evo-chart { --month: 22px; } }
+
+/* "Now": a dashed line through the chart at the end of the current month. */
+.evo-now { position: absolute; top: 0; bottom: 0; left: var(--at); width: 0; border-left: 1px dashed rgb(var(--accent) / .7); pointer-events: none; }
+.evo-now span {
+  position: absolute; top: 4px; right: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .16em;
+  color: rgb(var(--accent));
+}
+@media (prefers-reduced-motion: reduce) { .evo-bar, .evo-stop-title { transition: none; } }
