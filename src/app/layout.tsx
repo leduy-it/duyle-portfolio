@@ -10,6 +10,7 @@ import { MysteryBox } from '@/components/mystery-box'
 import { GracieCompanion } from '@/components/pets/gracie-companion'
 import { GracieBoot, GracieRouteBar } from '@/components/motion/gracie-loader'
 import { LivingBackground } from '@/components/motion/living-background'
+import { PixelTrail } from '@/components/motion/pixel-trail'
 import { ScrollUnfold } from '@/components/motion/scroll-unfold'
 import { TerminalIntro, TERMINAL_INTRO_SCRIPT } from '@/components/story/terminal-intro'
 import { StoryBridge } from '@/components/story/story-bridge'
@@ -48,6 +49,7 @@ export default function RootLayout({
           <LocaleProvider>
             <PetSaveProvider>
             <LivingBackground />
+            <PixelTrail />
             <TerminalIntro />
             <GracieBoot />
             <GracieRouteBar />
