@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { useLocale } from '@/lib/i18n'
 import { STORY_CHAPTERS } from '@/lib/story-chapters'
 import { storyFlow } from '@/lib/story-flow-store'
-import { PixelGracie } from '@/components/motion/pixel-gracie'
+import { PixelGracie, type PixelGracieStrip } from '@/components/motion/pixel-gracie'
 import './story.css'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -18,6 +18,13 @@ const noopSubscribe = () => () => {}
 /** True after hydration: the timeline is portalled to <body>, out of the page transition's transform. */
 function useIsClient() {
   return useSyncExternalStore(noopSubscribe, () => true, () => false)
+}
+
+/** Gracie on the story line: walks the way you scroll, sits when you stop, naps if you wander off, cheers at the end. */
+const RIDER_POSES = [['on', 'walk-e'], ['back', 'walk-w'], ['rest', 'idle'], ['sleep', 'sleep'], ['cheer', 'celebrate']] as const
+/** Each chapter opens with its own Gracie. */
+const CHAPTER_POSE: Record<string, PixelGracieStrip> = {
+  '/experience': 'writing', '/blog': 'thinking', '/life': 'walk-e', '/movie': 'rest', '/pets': 'carry', '/arcade': 'celebrate',
 }
 
 function scrollToChapter(section: HTMLElement | null | undefined) {
@@ -100,6 +107,7 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
     let last = -1
     let lastY = window.scrollY
     let idle = 0
+    let nap = 0
     const measure = () => {
       const y = window.scrollY
       tops = sections.current.map((section) => (section ? section.getBoundingClientRect().top + y : Infinity))
@@ -123,11 +131,15 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
       const nav = navRef.current
       if (nav) {
         nav.style.setProperty('--pos', pos.toFixed(4))
-        if (y !== lastY) {
-          nav.dataset.moving = 'true'
-          nav.dataset.dir = y < lastY ? 'back' : 'on'
-          window.clearTimeout(idle)
-          idle = window.setTimeout(() => { delete nav.dataset.moving }, 220)
+        if (pos >= 0.995) {
+          window.clearTimeout(idle); window.clearTimeout(nap)
+          nav.dataset.pose = 'cheer'
+        } else if (y !== lastY) {
+          nav.dataset.pose = y < lastY ? 'back' : 'on'
+          window.clearTimeout(idle); window.clearTimeout(nap)
+          const settle = (pose: string) => () => { if (nav.dataset.pose !== 'cheer') nav.dataset.pose = pose }
+          idle = window.setTimeout(settle('rest'), 260)
+          nap = window.setTimeout(settle('sleep'), 9000)
         }
       }
       lastY = y
@@ -149,7 +161,7 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', relayout)
     return () => {
-      cancelAnimationFrame(frame); window.clearTimeout(idle); observer.disconnect()
+      cancelAnimationFrame(frame); window.clearTimeout(idle); window.clearTimeout(nap); observer.disconnect()
       document.documentElement.style.removeProperty('--story-head')
       window.removeEventListener('scroll', schedule); window.removeEventListener('resize', relayout)
     }
@@ -175,7 +187,7 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
 
   const current = STORY_CHAPTERS.find((c) => c.href === chapters[active]?.href)
   const timeline = (
-    <nav ref={navRef} className="story-timeline" aria-label={lang === 'vi' ? 'Dòng thời gian câu chuyện' : 'Story timeline'}>
+    <nav ref={navRef} data-pose="rest" className="story-timeline" aria-label={lang === 'vi' ? 'Dòng thời gian câu chuyện' : 'Story timeline'}>
       <span className="story-timeline-label" aria-hidden="true">~/story</span>
       <span className="story-timeline-current" aria-hidden="true">
         <b>{String(active + 1).padStart(2, '0')}</b> {current?.title[lang]}
@@ -184,8 +196,9 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
         <div className="story-timeline-rail" aria-hidden="true">
           <i className="story-timeline-fill" />
           <span className="story-timeline-rider">
-            <PixelGracie strip="walk" className="story-timeline-gracie is-walk" size={22} />
-            <PixelGracie strip="idle" className="story-timeline-gracie is-idle" size={22} />
+            {RIDER_POSES.map(([pose, strip]) => (
+              <PixelGracie key={pose} strip={strip} className={`story-timeline-gracie is-${pose}`} size={22} />
+            ))}
           </span>
         </div>
         <ol className="story-timeline-list">
@@ -229,6 +242,7 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
           >
             {index > 0 && meta ? (
               <header className="story-flow-divider" data-unfold="">
+                {CHAPTER_POSE[chapter.href] ? <PixelGracie strip={CHAPTER_POSE[chapter.href]} className="story-flow-gracie" size={56} /> : null}
                 <span className="story-flow-prompt">{STORY_CHAPTERS[index - 1]?.dir ?? '~'} $ cd {meta.dir}</span>
                 <span className="story-flow-chapter-no">{lang === 'vi' ? 'Chương' : 'Chapter'} {String(index + 1).padStart(2, '0')}</span>
                 <span className="story-flow-chapter-title">{meta.title[lang]}</span>
@@ -240,6 +254,7 @@ export function StoryFlow({ chapters }: { chapters: { href: string; content: Rea
         )
       })}
       <footer className="story-flow-end" data-unfold="">
+        <PixelGracie strip="wave" className="story-flow-gracie" size={64} />
         <span className="story-flow-prompt">~/arcade $ exit</span>
         <p>{lang === 'vi' ? 'Hết câu chuyện. Cảm ơn bạn đã đọc tới đây.' : 'That is the whole story. Thanks for reading this far.'}</p>
         <button type="button" onClick={() => scrollToChapter(sections.current[0])}>{lang === 'vi' ? '↑ Đọc lại từ đầu' : '↑ Start again'}</button>

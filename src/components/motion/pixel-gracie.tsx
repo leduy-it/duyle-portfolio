@@ -8,6 +8,13 @@ const strips = {
   idle: { frames: 6, ms: 1300 },
   thinking: { frames: 6, ms: 1500 },
   writing: { frames: 6, ms: 840 },
+  // From Gracie's motion pack (bunny/motion), halved to 96x104 per frame.
+  'walk-e': { frames: 8, ms: 960 },
+  'walk-w': { frames: 8, ms: 960 },
+  rest: { frames: 8, ms: 1760 },
+  sleep: { frames: 8, ms: 1760 },
+  celebrate: { frames: 4, ms: 700 },
+  carry: { frames: 8, ms: 1280 },
 } as const
 
 export type PixelGracieStrip = keyof typeof strips

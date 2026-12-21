@@ -9,3 +9,5 @@ Small strips in `bunny/strips/` are cut unchanged from the bunny spritesheet (re
 The Rainwood, Ember Ridge, Tideline, and Saltwind wildlife packs and the corrected Cobble, Sprig, and Wisp atlases come from hatch-pet-plus at 77a3f05daf7b83200e9b0c59ff9943376e0d1759. Sync the field-guide packs with `node scripts/sync-field-guide-pets.mjs ../hatch-pet-plus`.
 
 Glasswake and Knotling assets come from hatch-pet-plus at a5f002d4be430a5b9a5febdb85380e8b756550a8. The six archived standalone Sprocket packs retain their original IDs.
+
+`bunny/strips/{walk-e,walk-w,rest,sleep,celebrate,carry}.webp` are Gracie's motion clips from `bunny/motion/` (revision in motion-source.json), resized to half (96x104 per frame) with a Lanczos filter; frames and timing are unchanged.
