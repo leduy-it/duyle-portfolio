@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { PublicationList } from '@/components/publications/publication-list'
 import { HeroSection } from '@/components/home/hero-section'
 import { HomeBackgroundWrapper } from '@/components/home/home-background-wrapper'
 import { SuggestionPills } from '@/components/home/suggestion-pills'
@@ -64,7 +63,6 @@ export function HomeView() {
             </motion.div>
           </motion.div>
         </div>
-        <PublicationList headingId="publication-heading" className="mx-auto mt-14 max-w-3xl border-t border-[rgb(var(--border))] pt-7" />
       </div>
     </div>
   )
