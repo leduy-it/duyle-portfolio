@@ -157,10 +157,12 @@ html[data-companion-yield='tuck'] .gracie-companion:not([data-open='true']) :is(
 
 
 /* ---------- Gracie's level (gracie-level.ts sets html[data-gracie-level]) ----------
-   Each level is a whole Gracie atlas, swapped in by the components; nothing is layered on her. */
+   Each level is a whole Gracie atlas, swapped in by the companion; nothing is layered on her.
+   The small Gracies along the page stay the original one, with all of her own clips. */
 html[data-gracie-level='2'] .gracie-name::after { content: ' · Lv 2'; }
 html[data-gracie-level='3'] .gracie-name::after { content: ' · Lv 3'; }
 html[data-gracie-level='4'] .gracie-name::after { content: ' · Lv 4'; }
+html[data-gracie-level='5'] .gracie-name::after { content: ' · Lv 5'; }
 html[data-gracie-level] .gracie-name::after { color: #ffd54a; white-space: pre; }
 .light .gracie-name::after { color: #9a6b00; }
 /* The moment she levels up: a warm glow and a hop. */
@@ -173,11 +175,3 @@ html[data-gracie-level] .gracie-name::after { color: #ffd54a; white-space: pre; 
   45% { translate: 0 0; }
   100% { filter: drop-shadow(0 0 0 rgb(255 213 74 / 0)); }
 }
-
-/* Small Gracies on the page wear the same level (sheets in public/pets/gracie-stages). */
-html[data-gracie-level] .pixel-gracie[data-strip='idle']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/idle.webp') !important; }
-html[data-gracie-level] .pixel-gracie:is([data-strip='walk'], [data-strip='walk-e']):not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/walk.webp') !important; }
-html[data-gracie-level] .pixel-gracie[data-strip='walk-w']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/walk-w.webp') !important; }
-html[data-gracie-level] .pixel-gracie[data-strip='thinking']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/thinking.webp') !important; }
-html[data-gracie-level] .pixel-gracie[data-strip='sleep']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/sleep.webp') !important; }
-html[data-gracie-level] .pixel-gracie:is([data-strip='wave'], [data-strip='celebrate'], [data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/wave.webp') !important; }

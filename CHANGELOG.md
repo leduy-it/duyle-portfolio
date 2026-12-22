@@ -2,6 +2,16 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.8.0 · 2026-12-22 · Five Gracies, and the first one stays
+
+PR #34.
+
+- Gracie now has all five levels, each with its own look: the original, a red scarf, a violet cape, a golden crown and a night-sky cape with a crescent moon. Levels come at 3, 8, 15 and 25 carrots.
+- The original Gracie is back. The small Gracies along the page are always her, with all of her own moves, and levelling up no longer replaces them.
+- Tap "Lv" in Gracie's chat to see all five forms and wear any one already reached, the original included. The choice is remembered.
+- Every form has its own sleeping pose.
+- Levels 3 to 5 breathe, hop, lean and tilt from one whole drawing. Fully drawn walks and waves will follow.
+
 ## v2.7.0 · 2026-12-22 · Gracie's first new form
 
 PR #33.

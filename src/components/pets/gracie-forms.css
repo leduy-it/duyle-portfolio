@@ -1,0 +1,44 @@
+/* Gracie's forms, folded under the chat header until asked for. */
+.gracie-chat-header { flex-wrap: wrap; }
+.gracie-forms-toggle {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffd54a;
+  font-size: 12px;
+  font-weight: 700;
+}
+.gracie-forms { order: 5; flex: 1 0 100%; padding-top: 10px; }
+.gracie-forms ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.gracie-forms button {
+  width: 100%;
+  min-height: 76px;
+  padding: 4px 0 6px;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  border: 1px solid #b9edda24;
+  border-radius: 10px;
+  color: #c6e4d9;
+  font-size: 11px;
+  transition: border-color .2s, background-color .2s;
+}
+.gracie-forms button[aria-pressed='true'] { border-color: #ffd54a; background: #ffd54a14; color: #ffd54a; }
+.gracie-forms i {
+  width: 48px;
+  aspect-ratio: 96 / 104;
+  background: url('/pets/gracie-stages/forms.webp') 0 0 / 500% 100% no-repeat;
+}
+/* A form still to come shows as a silhouette. */
+.gracie-forms button:disabled { cursor: default; color: #c6e4d999; }
+.gracie-forms button:disabled i { filter: brightness(0) invert(.55); opacity: .45; }
+.gracie-forms p { margin: 8px 2px 0; font-size: 11px; line-height: 1.5; color: #c5d8d1; }
+@media (hover: hover) { .gracie-forms button:not(:disabled):hover { border-color: #b9edda88; } }
+.light .gracie-forms-toggle, .light .gracie-forms button[aria-pressed='true'] { color: #8a5f00; }
+.light .gracie-forms button { color: #28423a; border-color: #28423a2b; }
+.light .gracie-forms button[aria-pressed='true'] { border-color: #b98200; background: #ffd54a2e; }
+.light .gracie-forms button:disabled { color: #28423a99; }
+.light .gracie-forms p { color: #3c544c; }
