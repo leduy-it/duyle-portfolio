@@ -111,5 +111,13 @@
     "descriptionVi": "Ngọn lửa của Wisp soi lối xuống hốc đá ven biển. Khi thành Tollwarden, chóa đồng đưa ánh xanh ấy xuyên sương cửa cảng, còn hai chuông nhỏ báo đường về.",
     "motionStyle": "float",
     "pixelArt": false
+  },
+  "galequill": {
+    "region": "emberridge",
+    "element": { "en": "Wind", "vi": "Gió" },
+    "habitat": { "en": "Windward passages between basalt spires", "vi": "Lối đón gió giữa các trụ bazan" },
+    "description": "Galequill scurries low between basalt spires. In a crosswind, it plants all four paws and lets its blue cheek quills flare.",
+    "descriptionVi": "Galequill chạy sát đất giữa những trụ bazan. Khi gió thổi ngang, nó ghì cả bốn chân và xòe hàng lông xanh hai bên má.",
+    "motionStyle": "nimble"
   }
 }

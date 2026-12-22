@@ -85,7 +85,7 @@ test('archived robot variants stay in saves without appearing in new egg pools',
 test('regional eggs persist and discover species native to each habitat', () => {
   const regions = [
     ['rainwood', ['mistrill', 'bramblekin', 'lumenwing', 'knotling']],
-    ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp']],
+    ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp', 'galequill']],
     ['tideline', ['reefgleam', 'aurorail', 'glasswake', 'wisp']],
     ['saltwind', ['siltpuff', 'saltorch', 'fennelark']],
   ] as const
@@ -119,6 +119,7 @@ test('regional evolution resolves the second atlas and growth can reuse the last
   }
   assert.equal(petAppearance('lumenwing', 2).file, 'spritesheet.webp')
   assert.equal(petAppearance('fennelark', 2).file, 'spritesheet.webp')
+  assert.equal(petAppearance('galequill', 2).file, 'spritesheet.webp')
 })
 
 test('v1 migration preserves owned pets and adds Inko exactly once', () => {

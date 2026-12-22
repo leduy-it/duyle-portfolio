@@ -145,6 +145,11 @@ export const PETS = {
     color: '#c1e9ed', accent: '#558eaf', drop: 'Drift pearls',
     forms: ['Glasswake', 'Glasswake II', 'Glasswake III'], hp: 5, speed: 148, power: 2,
   },
+  galequill: {
+    name: 'Galequill', species: 'Ridge stoat', vi: 'Chồn sống núi',
+    color: '#c6d5df', accent: '#6f88a5', drop: 'Ridge down',
+    forms: ['Galequill', 'Galequill', 'Galequill'], hp: 6, speed: 172, power: 2,
+  },
   fennelark: {
     name: 'Fennelark', species: 'Saltwind seed bird', vi: 'Chim nhặt hạt đồng muối',
     color: '#f2dfb7', accent: '#718768', drop: 'Fennel seeds',
@@ -202,7 +207,7 @@ export const EGGS = {
     price: 125,
     wait: 60_000,
     color: '#e19b78',
-    roster: ['cinderfin', 'basaltuff', 'kitewisp'],
+    roster: ['cinderfin', 'basaltuff', 'kitewisp', 'galequill'],
   },
   tideline: {
     name: 'Tideline egg',
