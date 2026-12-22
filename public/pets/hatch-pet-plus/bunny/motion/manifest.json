@@ -103,6 +103,13 @@
       "frameMs": 175,
       "loop": false,
       "direction": "s"
+    },
+    "doze": {
+      "file": "doze.webp",
+      "frames": 8,
+      "frameMs": 240,
+      "loop": true,
+      "direction": "s"
     }
   }
 }

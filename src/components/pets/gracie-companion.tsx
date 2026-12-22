@@ -19,6 +19,7 @@ import { usePetSave } from '@/lib/pets/pet-save-provider'
 import { useCompanionPreference } from '@/lib/pets/companion-preference'
 import { GracieSprite, type GraciePose } from './gracie-sprite'
 import { GracieForms } from './gracie-forms'
+import { gracieRoot } from '@/components/motion/gracie-level'
 import './gracie.css'
 import { CompanionDiscovery } from './companion-discovery'
 import { useCompanionSelection } from '@/lib/pets/companion-selection'
@@ -112,17 +113,20 @@ export function GracieCompanion() {
   }, [])
   useEffect(() => {
     if (pose === 'idle' || busy) return
-    const timer = setTimeout(() => setPose('idle'), pose === 'sleep' ? 9000 : pose === 'rest' ? 5000 : 2400)
+    // She nods off sitting up, then flops onto her back and sleeps.
+    const [next, wait]: [GraciePose, number] = pose === 'doze' ? ['sleep', 5760] : ['idle', pose === 'sleep' ? 12320 : pose === 'rest' ? 5000 : 2400]
+    if (pose === 'doze') new Image().src = `${gracieRoot()}/motion/sleep.webp`
+    const timer = setTimeout(() => setPose(next), wait)
     return () => clearTimeout(timer)
   }, [pose, busy])
 
   useEffect(() => {
     if (open || busy || dragPose || !visible || prefersReducedMotion) return
     const timer = setInterval(() => {
-      if (!document.hidden) setPose(Math.random() < .25 ? 'sleep' : 'rest')
+      if (!document.hidden) setPose(Math.random() < .35 ? (companion.pet.id === 'bunny' ? 'doze' : 'sleep') : 'rest')
     }, 38000)
     return () => clearInterval(timer)
-  }, [open, busy, dragPose, visible, prefersReducedMotion])
+  }, [open, busy, dragPose, visible, prefersReducedMotion, companion.pet.id])
 
   function fullChat() {
     trackAction('chat_open','pet:full-chat')

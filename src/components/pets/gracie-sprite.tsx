@@ -6,9 +6,9 @@ import { gracieRoot, onLevelChange } from '@/components/motion/gracie-level'
 
 const BASE = '/pets/hatch-pet-plus/bunny'
 export type GraciePose =
-  'rest' | 'sleep' | 'idle' | 'greeting' | 'thinking' | 'ready' | 'error' | 'left' | 'right' | 'waiting'
+  'rest' | 'doze' | 'sleep' | 'idle' | 'greeting' | 'thinking' | 'ready' | 'error' | 'left' | 'right' | 'waiting'
 const lanes: Record<GraciePose, PetLane> = {
-  rest: 'idle', sleep: 'idle',
+  rest: 'idle', doze: 'idle', sleep: 'idle',
   idle: 'idle',
   greeting: 'waving',
   thinking: 'running',
@@ -32,11 +32,11 @@ export function GracieSprite({
   reducedMotion?: boolean
   className?: string
 }) {
-  // A levelled-up Gracie is a different atlas. Of the motion clips she has only her nap so far.
+  // A levelled-up Gracie is a different atlas. Of the motion clips she has only her two naps so far.
   const root = useSyncExternalStore(onLevelChange, () => gracieRoot(), () => BASE)
   const levelled = pet === 'bunny' && root !== BASE
   const tags = `gracie-pet-${pet} gracie-pose-${pose}`
-  if (!reducedMotion && (pose === 'sleep' || (pose === 'rest' && !levelled)) && motionCatalog[pet]?.[pose]) return <span className={`gracie-art ${tags} ${className}`}><MotionPet pet={pet} clip={pose} root={levelled ? root : undefined} /></span>
+  if (!reducedMotion && (pose === 'doze' || pose === 'sleep' || (pose === 'rest' && !levelled)) && motionCatalog[pet]?.[pose]) return <span className={`gracie-art ${tags} ${className}`}><MotionPet pet={pet} clip={pose} root={levelled ? root : undefined} /></span>
   return (
     <AtlasPet
       pet={pet}

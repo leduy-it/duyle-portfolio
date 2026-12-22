@@ -2,7 +2,7 @@
   "repository": "https://github.com/leduy-it/hatch-pet-plus",
   "revision": "4443782818ee6b96925316b5b86876d6fe9c176f",
   "files": {
-    "bunny/motion/manifest.json": "9acf7915f0f766f364f43c1a7a89ff5e7c5f3ded7c7d1bb85c6111def29288e9",
+    "bunny/motion/manifest.json": "b0fec6af5e8c80dad0255690815d83b7bcf8eb35507aa05de5dbd6d9f4053edd",
     "bunny/motion/walk-se.webp": "24ba1c2e496a81983f78e17d2e2ffb5be0cbf418594529a08dd9d23445a7a2f8",
     "bunny/motion/walk-n.webp": "cb183772a3bbc08f1bf3f288d15015efa8e937206fd4711b677e37fb4c899d5b",
     "bunny/motion/walk-ne.webp": "508f636583baa56f727097bea6659e0ddf00374848bb7b90b3ab269269b43f02",
@@ -11,7 +11,7 @@
     "bunny/motion/walk-w.webp": "293c8d28a2f929e81dd146b862ca188e991464176d5d3b7a6077933b0e965011",
     "bunny/motion/walk-nw.webp": "8bea42656c37e21aa78ef31781b249545b9d74d7eda1fee94e792aecf8549f1e",
     "bunny/motion/walk-sw.webp": "62d5a872710c1185689cfdfa923346d2873a4049fe80b8a45d1c455ce6f9cba7",
-    "bunny/motion/sleep.webp": "d0fbfe0f6ee8ed9bead50fa86550f4323bc789a7bd249e817ba8ed277c6b0112",
+    "bunny/motion/sleep.webp": "8a25df84a91dd106cae686cf6c9131da843cc4daa15a411384947cf72d92b2c0",
     "bunny/motion/start-s.webp": "71db630c3472abb36d35997dd734f0bde5e2faaa23534dd729a7a6e7a39e99fb",
     "bunny/motion/stop-s.webp": "0796df3838512d5992e1229e7fbfb5e9d5967c9abfcd69340b72d8dc29b939f6",
     "bunny/motion/carry.webp": "5afa333018fea7849a010455bd64bbb8b2f23ccbee638ae5e9e557fe2803bd91",
@@ -31,6 +31,7 @@
     "inko/motion/sleep.webp": "5d923a77df18b2faaa2c911982768fc8da56b9f2c325345fcc8d993acd8fac44",
     "inko/motion/start-s.webp": "e49ad2d710b0e99c4385835c2e3c30caf1920836f7551ef92854b71dc30015f9",
     "inko/motion/stop-s.webp": "e484de1b4f170c878463c8c9dc0f609430fc0e345f599b64255cceadcbee3a94",
-    "inko/motion/carry.webp": "88261ddc5770c448e18c85d32b4581f14e26a11a41f62bb47e452db4c73478c9"
+    "inko/motion/carry.webp": "88261ddc5770c448e18c85d32b4581f14e26a11a41f62bb47e452db4c73478c9",
+    "bunny/motion/doze.webp": "04637562a9678aafcb0cfb2fb81e74e34b380bfb1d27a2f2bc02d07986521347"
   }
 }

@@ -11,7 +11,7 @@ Each folder here is one later form: a whole 8x11 atlas in the hatch-pet format (
 | `lv4` | Gold crown, gold ear tips | Same as level 3 |
 | `lv5` | Night-sky cape with a crescent moon | Same as level 3 |
 
-- `motion/sleep.webp`: one drawing of that form asleep, in eight breathing frames.
+- `motion/doze.webp` and `motion/sleep.webp`: that form nodding off with a carrot, then asleep on her back. One drawing each, in eight frames.
 - `forms.webp`: the first idle frame of all five forms, for the picker.
 
 Levels 3 to 5 breathe, hop, lean and tilt, but do not yet move their arms. Their pipeline atlases can replace `spritesheet.webp` without a code change.

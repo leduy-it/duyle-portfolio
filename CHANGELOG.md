@@ -2,6 +2,12 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.8.1 · 2026-12-22 · Carrot nap
+
+PR #35.
+
+- Gracie sleeps in a new way at every level: she nods off sitting up with a carrot in her arms, then flops onto her back and keeps hold of it. Her scarf, cape and crown stay on, and the crown slips to one side.
+
 ## v2.8.0 · 2026-12-22 · Five Gracies, and the first one stays
 
 PR #34.
