@@ -39,19 +39,19 @@ export function readCarrots(): number {
 }
 
 const YEAR = 31536000
-function saveCookie(name: string, value: number, age = YEAR) {
-  document.cookie = `${name}=${value}; Max-Age=${age}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
+function saveCookie(name: string, value: number) {
+  document.cookie = `${name}=${value}; Max-Age=${YEAR}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
 }
 function writeCarrots(n: number) { saveCookie(COOKIE, n) }
 
 export function currentLevel() { return levelFor(readCarrots()) }
 
 /**
- * The form she wears. Levelling up never takes an earlier form away: a visitor can go back to any
- * form they have reached, the original included. With no choice made she wears her newest one.
+ * The form she wears. Every form is free to pick from the start, whatever her level. Until a
+ * visitor picks one she wears the form of her level, so carrots still change her look.
  */
 export function pickForm(level: number, chosen: number | null) {
-  return chosen && chosen >= 1 && chosen <= level ? chosen : level
+  return chosen && chosen >= 1 && chosen <= MAX_LEVEL ? chosen : level
 }
 function readChoice() {
   if (typeof document === 'undefined') return null
@@ -60,12 +60,11 @@ function readChoice() {
 }
 export function currentForm() { return pickForm(currentLevel(), readChoice()) }
 
-/** Wears a form already reached. Choosing the newest one clears the choice, so she keeps evolving. */
+/** Wears any of the five forms and keeps it, also when she levels up later. */
 export function chooseForm(form: number) {
-  const level = currentLevel()
-  if (form < 1 || form > level) return
-  saveCookie(FORM_COOKIE, form, form === level ? 0 : YEAR)
-  showLevel(level)
+  if (form < 1 || form > MAX_LEVEL) return
+  saveCookie(FORM_COOKIE, form)
+  showLevel()
 }
 
 /** Where a form's art lives. */

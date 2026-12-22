@@ -18,9 +18,9 @@ test('carrots raise the level one step at a time', () => {
   assert.equal(levelFor(999), 5)
 })
 
-test('earlier forms stay available and later ones stay locked', () => {
+test('every form is free to wear at any level', () => {
   assert.equal(pickForm(4, null), 4)
-  assert.equal(pickForm(4, 1), 1)
-  assert.equal(pickForm(4, 5), 4)
+  for (const level of [1, 3, 5]) for (const form of [1, 2, 3, 4, 5]) assert.equal(pickForm(level, form), form)
+  assert.equal(pickForm(4, 6), 4)
   assert.equal(pickForm(2, 0), 2)
 })
