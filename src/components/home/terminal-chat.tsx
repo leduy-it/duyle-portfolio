@@ -18,6 +18,8 @@ import { chatResponseError, chatErrorMessage } from '@/lib/chat/errors'
 import { consumeChatStream } from '@/lib/chat/stream'
 import { chatRequestTurns, CHAT_HANDOFF_EVENT, consumeChatHandoff } from '@/lib/chat/handoff'
 // Try the new locale-aware export; fall back to the legacy export if the data agent hasn't landed yet.
+import { ChatFollowUps, StopIcon } from '@/components/chat/follow-ups'
+import { hasAnswer } from '@/lib/chat/followups'
 import { CANNED_RESPONSES } from '@/data/terminal-suggestions'
 import { MagneticButton } from './magnetic-button'
 import {
@@ -437,6 +439,23 @@ export function TerminalChat() {
     }
   }
 
+  /** Keep what is already written. If nothing is, hand the question back. */
+  function stopReply() {
+    if (!chatInFlight.current) return
+    chatGeneration.current += 1
+    chatRequest.current?.abort()
+    chatInFlight.current = false
+    setBusy(false)
+    const last = messages.at(-1), question = messages.at(-2)
+    if (last?.streaming && hasAnswer(last.text)) {
+      setMessages([...messages.slice(0, -1), { ...last, streaming: false, text: `${last.text.trimEnd()}…` }])
+    } else {
+      setMessages(messages.slice(0, -2))
+      if (question?.isUser) setInput(question.text)
+    }
+    requestAnimationFrame(() => { if (matchMedia('(pointer: fine)').matches) terminalInputRef.current?.focus({ preventScroll: true }) })
+  }
+
   async function openCompose() {
     trackAction('contact_open','contact:compose')
     setCompose({
@@ -796,6 +815,9 @@ export function TerminalChat() {
                             </p>
                           )}
                           {!msg.isUser && !isStatus && <ChatReplyCards text={msg.text} question={messages.slice(0,i).reverse().find(m => m.isUser)?.text} vi={locale === 'vi'} streaming={msg.streaming} onNavigate={persistChat} />}
+                          {i === messages.length - 1 && !msg.isUser && !msg.streaming && !busy && (
+                            <ChatFollowUps asked={messages.filter(m => m.isUser).map(m => m.text)} vi={locale === 'vi'} onAsk={question => void sendMessage(question)} />
+                          )}
                         </motion.div>
                       )
                     })}
@@ -836,12 +858,13 @@ export function TerminalChat() {
                   <button
                     type="button"
                     data-track="chat:send"
-                    onClick={() => sendMessage(input)}
-                    disabled={busy || !input.trim()}
-                    aria-label="Send chat"
-                    title="Send chat (Enter)"
+                    onClick={() => (busy ? stopReply() : sendMessage(input))}
+                    disabled={!busy && !input.trim()}
+                    aria-label={busy ? (locale === 'vi' ? 'Dừng trả lời' : 'Stop reply') : 'Send chat'}
+                    title={busy ? undefined : 'Send chat (Enter)'}
                     className="tap-zone inline-flex h-8 w-8 items-center justify-center rounded-full bg-[rgb(var(--accent))] text-[rgb(var(--surface-page))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:brightness-110 active:scale-[0.94] disabled:cursor-not-allowed disabled:opacity-40"
                   >
+                    {busy ? <StopIcon /> : (
                     <svg
                       width="14"
                       height="14"
@@ -856,6 +879,7 @@ export function TerminalChat() {
                       <line x1="22" y1="2" x2="11" y2="13" />
                       <polygon points="22 2 15 22 11 13 2 9 22 2" />
                     </svg>
+                    )}
                   </button>
                 </motion.div>
 

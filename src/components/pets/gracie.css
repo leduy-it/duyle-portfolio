@@ -284,6 +284,8 @@
   color: #858ca1;
 }
 .gracie-form button {
+  display: grid;
+  place-items: center;
   border: 0;
   background: #bbedda;
   color: #173b2d;
