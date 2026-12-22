@@ -746,12 +746,6 @@ export function TerminalChat() {
                   <AnimatePresence initial={!reducedMotion}>
                     {messages.map((msg, i) => {
                       const isStatus = msg.text.startsWith('STATUS:')
-                      const isAgentReply =
-                        !msg.isUser &&
-                        !isStatus &&
-                        !msg.streaming &&
-                        msg.text.trim().length > 0 &&
-                        i > 1
 
                       return (
                         <motion.div
@@ -802,21 +796,6 @@ export function TerminalChat() {
                             </p>
                           )}
                           {!msg.isUser && !isStatus && <ChatReplyCards text={msg.text} question={messages.slice(0,i).reverse().find(m => m.isUser)?.text} vi={locale === 'vi'} streaming={msg.streaming} onNavigate={persistChat} />}
-                          {isAgentReply && (
-                            <div className="mt-1.5 ml-[5.5rem] flex items-center gap-2 text-[10px] font-mono text-[rgb(var(--text-muted))]">
-                              <span aria-hidden>↗</span>
-                              <MagneticButton
-                                onClick={openCompose}
-                                pull={4}
-                                className="rounded-full border border-[rgb(var(--accent)/0.3)] px-2 py-0.5 text-[rgb(var(--accent))] transition-all duration-200 ease-[var(--ease-out-quart)] hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--accent)/0.1)]"
-                              >
-                                {t('compose.button')}
-                              </MagneticButton>
-                              <span className="opacity-70">
-                                {locale === 'vi' ? '— gửi cuộc trò chuyện này đến Duy' : '— relay this thread to Michael’s inbox'}
-                              </span>
-                            </div>
-                          )}
                         </motion.div>
                       )
                     })}
@@ -824,9 +803,6 @@ export function TerminalChat() {
                   <div ref={messagesEndRef} />
                 </div>
 
-                <p className="px-4 py-1.5 text-[10px] leading-relaxed text-[rgb(var(--text-muted))]" data-chat-storage-notice>
-                  {locale === 'vi' ? 'Hội thoại được lưu để Duy xem lại và cải thiện trợ lý. Đừng gửi mật khẩu hay thông tin nhạy cảm.' : 'Conversations are saved for Michael to review and improve the assistant. Please avoid passwords or sensitive information.'}
-                </p>
                 <motion.div
                   className="flex items-center gap-2 border-t px-4 py-3"
                   style={{
@@ -883,37 +859,23 @@ export function TerminalChat() {
                   </button>
                 </motion.div>
 
-                {/* Email-Duy row — visually distinct from chat (amber, envelope icon) */}
+                {/* One quiet row under the input: what happens to the chat, and a way to reach Duy himself. */}
                 <div
-                  className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5"
+                  className="flex items-center justify-between gap-3 border-t px-4 py-2"
                   style={{
                     borderColor: 'rgb(var(--border) / 0.4)',
                     backgroundColor: 'rgb(var(--surface-overlay) / 0.45)',
                     flexShrink: 0,
                   }}
                 >
-                  <span className="flex items-center gap-2 font-mono text-[10px] tracking-wide text-[rgb(var(--text-muted))]">
-                    <svg
-                      width="11"
-                      height="11"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                    Want Michael himself? Send him an email →
-                  </span>
+                  <p className="min-w-0 text-[10px] leading-snug text-[rgb(var(--text-muted))]" data-chat-storage-notice>
+                    {locale === 'vi' ? 'Duy có xem lại chat. Đừng gửi mật khẩu nhé.' : 'Michael reads saved chats. No passwords, please.'}
+                  </p>
                   <MagneticButton
                     onClick={openCompose}
                     disabled={busy}
                     pull={5}
-                    className="tap-zone-y inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-mono transition-all duration-200 ease-[var(--ease-out-quart)] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="tap-zone-y inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-mono transition-all duration-200 ease-[var(--ease-out-quart)] disabled:cursor-not-allowed disabled:opacity-40"
                     style={{
                       borderColor: 'rgb(var(--accent-warm) / 0.55)',
                       color: 'rgb(var(--accent-warm))',
