@@ -20,6 +20,7 @@ export const MAX_LEVEL = LEVEL_STEPS.length + 1
  */
 const STAGES: Record<number, string> = {
   1: '/pets/hatch-pet-plus/bunny',
+  2: '/pets/gracie-stages/lv2',
 }
 
 export const levelFor = (eaten: number) => 1 + LEVEL_STEPS.filter((n) => eaten >= n).length

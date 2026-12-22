@@ -2,6 +2,14 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.7.0 · 2026-12-22 · Gracie's first new form
+
+PR #33.
+
+- Level 2 is a real new Gracie: a red knitted scarf and a flower pin, drawn into all her poses, not placed on top. Three carrots are enough. The companion, the small Gracies in the story and the one that eats carrots all change together.
+- She has a new sleeping pose: curled up, two floppy ears, rosy cheeks, breathing softly over eight frames. At level 2 she keeps her scarf on.
+- Levels 3 and 4 still show the level 2 form until their art is ready.
+
 ## v2.6.1 · 2026-12-22 · Gracie's level without the glitch
 
 PR #32.

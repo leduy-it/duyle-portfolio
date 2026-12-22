@@ -173,3 +173,11 @@ html[data-gracie-level] .gracie-name::after { color: #ffd54a; white-space: pre; 
   45% { translate: 0 0; }
   100% { filter: drop-shadow(0 0 0 rgb(255 213 74 / 0)); }
 }
+
+/* Small Gracies on the page wear the same level (sheets in public/pets/gracie-stages). */
+html[data-gracie-level] .pixel-gracie[data-strip='idle']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/idle.webp') !important; }
+html[data-gracie-level] .pixel-gracie:is([data-strip='walk'], [data-strip='walk-e']):not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/walk.webp') !important; }
+html[data-gracie-level] .pixel-gracie[data-strip='walk-w']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/walk-w.webp') !important; }
+html[data-gracie-level] .pixel-gracie[data-strip='thinking']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/thinking.webp') !important; }
+html[data-gracie-level] .pixel-gracie[data-strip='sleep']:not([data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/sleep.webp') !important; }
+html[data-gracie-level] .pixel-gracie:is([data-strip='wave'], [data-strip='celebrate'], [data-carrot-over]) { background-image: url('/pets/gracie-stages/lv2/strips/wave.webp') !important; }
