@@ -638,5 +638,26 @@
     "descriptionVi": "Galequill ch\u1ea1y s\u00e1t \u0111\u1ea5t gi\u1eefa nh\u1eefng tr\u1ee5 bazan. Khi gi\u00f3 th\u1ed5i ngang, n\u00f3 gh\u00ec c\u1ea3 b\u1ed1n ch\u00e2n v\u00e0 x\u00f2e h\u00e0ng l\u00f4ng xanh hai b\u00ean m\u00e1.",
     "pixelArt": true,
     "motionStyle": "nimble"
+  },
+  {
+    "id": "spindlefin",
+    "name": "Spindlefin",
+    "file": "stage-1.webp",
+    "description": "Spindlefin is a young river dragon with ivory gill ribbons that trail as it slips between flooded roots. Its evolved form, Loomwake, spreads sail fins and a pleated keel to shelter young swimmers from the current.",
+    "stages": [
+      {
+        "name": "Spindlefin",
+        "minLevel": 0,
+        "spritesheetPath": "stage-1.webp"
+      },
+      {
+        "name": "Loomwake",
+        "minLevel": 11,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Spindlefin l\u00e0 r\u1ed3ng n\u01b0\u1edbc non, v\u1edbi hai d\u1ea3i mang m\u00e0u ng\u00e0 bay theo khi l\u01b0\u1ee3n qua r\u1ec5 c\u00e2y ng\u1eadp n\u01b0\u1edbc. Khi th\u00e0nh Loomwake, n\u00f3 x\u00f2e v\u00e2y nh\u01b0 c\u00e1nh bu\u1ed3m v\u00e0 d\u00f9ng v\u00e2y b\u1ee5ng x\u1ebfp n\u1ebfp \u0111\u1ec3 che \u0111\u00e0n con kh\u1ecfi d\u00f2ng xi\u1ebft.",
+    "pixelArt": false,
+    "motionStyle": "float"
   }
 ]

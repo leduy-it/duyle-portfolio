@@ -119,5 +119,14 @@
     "description": "Galequill scurries low between basalt spires. In a crosswind, it plants all four paws and lets its blue cheek quills flare.",
     "descriptionVi": "Galequill chạy sát đất giữa những trụ bazan. Khi gió thổi ngang, nó ghì cả bốn chân và xòe hàng lông xanh hai bên má.",
     "motionStyle": "nimble"
+  },
+  "spindlefin": {
+    "region": "rainwood",
+    "element": { "en": "Water", "vi": "Nước" },
+    "habitat": { "en": "Flooded caves under the Rainwood roots", "vi": "Hang ngập nước dưới rễ cây Rừng Mưa" },
+    "description": "Spindlefin is a young river dragon with ivory gill ribbons that trail as it slips between flooded roots. Its evolved form, Loomwake, spreads sail fins and a pleated keel to shelter young swimmers from the current.",
+    "descriptionVi": "Spindlefin là rồng nước non, với hai dải mang màu ngà bay theo khi lượn qua rễ cây ngập nước. Khi thành Loomwake, nó xòe vây như cánh buồm và dùng vây bụng xếp nếp để che đàn con khỏi dòng xiết.",
+    "motionStyle": "float",
+    "pixelArt": false
   }
 }

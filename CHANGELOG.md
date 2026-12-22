@@ -2,6 +2,15 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.11.0 · 2026-12-22 · River dragons and ridge winds
+
+PR #41.
+
+- Meet Galequill, a wind-bracing stoat from Ember Ridge.
+- Discover Spindlefin in Rainwood and preview its level-11 evolution, Loomwake. The long fins and sweeping crest make the two forms easy to tell apart in motion.
+- Mossback and Kiln have new five-frame jumps with clear takeoffs and softer landings. Mossback uses the same repaired art in the Grove line.
+- Nimbus checks a small forecast gauge when it works.
+
 ## v2.10.0 · 2026-12-22 · New companions at Saltwind and Tideline
 
 PR #40.

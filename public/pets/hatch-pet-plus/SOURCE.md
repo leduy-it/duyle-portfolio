@@ -18,3 +18,4 @@ Fennelark comes from hatch-pet-plus at e99120d5edeba68e9202ef247f30c02149e2298a.
 
 Galequill comes from 507e9e804376d584832df1714807b7675b42518b. The same Mossback atlas from 2c80f2aa8f38c94c69cd8e10811560dc37237685 is used in its own pack and as Grove stage 2. Nimbus's forecast-gauge work animation comes from f81c0fa2763333699fda9c7225e9973030d71e7d.
 Kiln’s redrawn jump comes from 9cab5b779a78eeed6a401e1743b4b96b2b6f5eb6.
+The Spindlefin and Loomwake atlases and their shared manifest come from b72b891ca69298812fd7688f4d29f42a1dbc482a.
