@@ -20,7 +20,7 @@ type Region = keyof typeof regions
 const notesFor = (id: string) => Object.hasOwn(fieldGuide, id)
   ? fieldGuide[id as keyof typeof fieldGuide]
   : undefined
-const featuredIds = new Set(['glasswake', 'knotling'])
+const featuredIds = new Set(['fennelark', 'wisp'])
 const featuredPets = catalog.filter(({ id }) => featuredIds.has(id))
 const discoverablePets = catalog.filter(({ id }) => isDiscoverablePet(id))
 const browsePets = [
@@ -55,10 +55,12 @@ export function SourceGallery({ vi }: { vi: boolean }) {
   useEffect(() => {
     let frame = 0
     const openGuide = () => {
-      const id = new URLSearchParams(window.location.hash.slice(1)).get('companion')
-      if (!catalog.some(p => p.id === id)) return
-      setSelected(id!)
-      setStage(0)
+      const params = new URLSearchParams(window.location.hash.slice(1))
+      const entry = catalog.find(p => p.id === params.get('companion'))
+      if (!entry) return
+      const formIndex = Number(params.get('form')) - 1
+      setSelected(entry.id)
+      setStage(Number.isInteger(formIndex) && entry.stages[formIndex] ? formIndex : 0)
       setLane('idle')
       setMotionClip('')
       setEvolving(false)
@@ -175,7 +177,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
                 <AtlasPet pet={pet.id} file={f.spritesheetPath} />
                 <span>
                   <small>
-                    FORM {i + 1} · LV {f.minLevel}
+                    {vi ? 'DẠNG' : 'FORM'} {i + 1} · LV {f.minLevel}
                   </small>
                   <strong>{f.name}</strong>
                 </span>
@@ -226,7 +228,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
               .filter((p) => p.stages.length > 1)
               .map((p) => (
                 <button key={p.id} aria-pressed={selected === p.id} onClick={() => choose(p.id)}>
-                  {p.id === 'grove-evo' ? 'Grove' : p.name} <span>{p.stages.length} forms</span>
+                  {p.id === 'grove-evo' ? 'Grove' : p.name} <span>{p.stages.length} {vi ? 'hình thái' : 'forms'}</span>
                 </button>
               ))}
           </div>
@@ -246,11 +248,11 @@ export function SourceGallery({ vi }: { vi: boolean }) {
       <div className="studio-roster-heading">
         <h3>{vi ? 'Chọn bạn đồng hành' : 'The whole curious family'}</h3>
         <a
-          href="https://github.com/leduy-it/hatch-pet-plus"
+          href="https://github.com/leduy-it/hatch-pet-plus/blob/main/docs/FIELD-GUIDE.md"
           target="_blank"
           rel="noopener noreferrer"
         >
-          hatch-pet-plus ↗
+          {vi ? 'Sổ tay trên GitHub' : 'Field guide on GitHub'} ↗
         </a>
       </div>
       <div className="pet-source-controls studio-region-picker" role="group" aria-label={vi ? 'Lọc theo vùng' : 'Filter by region'}>

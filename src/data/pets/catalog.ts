@@ -85,7 +85,11 @@ export const PETS = {
   "classic-pip": {"name": "Pip", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Pip", "Pip II", "Pip III"], "hp": 6, "speed": 145, "power": 2},
   "sprig": {"name": "Sprig", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Sprig", "Sprig II", "Sprig III"], "hp": 6, "speed": 145, "power": 2},
   "sprocket-evo": {"name": "Sprocket", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Sprocket 8-bit", "Sprocket Vector", "Sprocket HD"], "hp": 6, "speed": 145, "power": 2},
-  "wisp": {"name": "Wisp", "species": "Pocket companion", "vi": "B\u1ea1n nh\u1ecf", "color": "#d5dfbe", "accent": "#84b39c", "drop": "Stardust", "forms": ["Wisp", "Wisp II", "Wisp III"], "hp": 6, "speed": 145, "power": 2},
+  wisp: {
+    name: 'Wisp', species: 'Harbor lantern spirit', vi: 'Linh hồn đèn hải cảng',
+    color: '#d3c6ed', accent: '#816db2', drop: 'Blue embers',
+    forms: ['Wisp', 'Tollwarden', 'Tollwarden'], hp: 6, speed: 145, power: 2,
+  },
   mistrill: {
     name: 'Mistrill', species: 'Rainpool amphibian', vi: 'Lưỡng cư hồ mưa',
     color: '#c1e9e7', accent: '#549aa7', drop: 'Rain glass',
@@ -140,6 +144,11 @@ export const PETS = {
     name: 'Glasswake', species: 'Tide jelly', vi: 'Sứa bờ triều',
     color: '#c1e9ed', accent: '#558eaf', drop: 'Drift pearls',
     forms: ['Glasswake', 'Glasswake II', 'Glasswake III'], hp: 5, speed: 148, power: 2,
+  },
+  fennelark: {
+    name: 'Fennelark', species: 'Saltwind seed bird', vi: 'Chim nhặt hạt đồng muối',
+    color: '#f2dfb7', accent: '#718768', drop: 'Fennel seeds',
+    forms: ['Fennelark', 'Fennelark', 'Fennelark'], hp: 5, speed: 176, power: 2,
   },
   knotling: {
     name: 'Knotling', species: 'Forest thread weaver', vi: 'Bọ dệt tơ rừng',
@@ -201,7 +210,7 @@ export const EGGS = {
     price: 135,
     wait: 60_000,
     color: '#8cbbd4',
-    roster: ['reefgleam', 'aurorail', 'glasswake'],
+    roster: ['reefgleam', 'aurorail', 'glasswake', 'wisp'],
   },
   saltwind: {
     name: 'Saltwind egg',
@@ -209,7 +218,7 @@ export const EGGS = {
     price: 135,
     wait: 60_000,
     color: '#ddaf90',
-    roster: ['siltpuff', 'saltorch'],
+    roster: ['siltpuff', 'saltorch', 'fennelark'],
   },
 } as const
 export type EggTier = keyof typeof EGGS

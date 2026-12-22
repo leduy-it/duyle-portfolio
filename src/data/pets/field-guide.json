@@ -94,5 +94,22 @@
     "description": "Knotling scurries on six little feet and ties shelters together with bark-colored thread. It tests each knot with a quick tug before moving on.",
     "descriptionVi": "Knotling chạy lúp xúp bằng sáu chân nhỏ và dùng sợi tơ màu vỏ cây để buộc chỗ trú. Nó giật thử từng nút rồi mới đi tiếp.",
     "motionStyle": "nimble"
+  },
+  "fennelark": {
+    "region": "saltwind",
+    "element": { "en": "Wind", "vi": "Gió" },
+    "habitat": { "en": "Salt flats and sheltered dune burrows", "vi": "Ruộng muối và hang khuất gió dưới cồn cát" },
+    "description": "Fennelark gathers seeds on the salt flats. It leaves a few at the entrances to Siltpuff’s burrows, where they have a chance to sprout after rain.",
+    "descriptionVi": "Fennelark nhặt hạt trên ruộng muối. Nó để lại vài hạt ở cửa hang của Siltpuff, nơi hạt có thể nảy mầm sau cơn mưa.",
+    "motionStyle": "nimble"
+  },
+  "wisp": {
+    "region": "tideline",
+    "element": { "en": "Lantern spirit", "vi": "Linh hồn đèn lồng" },
+    "habitat": { "en": "Fog above the rock pools and the harbor mouth", "vi": "Làn sương trên hốc đá và cửa cảng" },
+    "description": "Wisp’s flame lights the path to the tide pools. As Tollwarden, its brass reflector carries that same blue light through harbor mist, and its bells mark the way home.",
+    "descriptionVi": "Ngọn lửa của Wisp soi lối xuống hốc đá ven biển. Khi thành Tollwarden, chóa đồng đưa ánh xanh ấy xuyên sương cửa cảng, còn hai chuông nhỏ báo đường về.",
+    "motionStyle": "float",
+    "pixelArt": false
   }
 }
