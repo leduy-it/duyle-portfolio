@@ -768,7 +768,7 @@ export function TerminalChat() {
                             </p>
                           ) : (
                             <p className="relative whitespace-pre-wrap leading-relaxed text-[rgb(var(--text-primary))]">
-                              <span className="mr-2 text-[rgb(var(--text-muted))]">
+                              <span data-chat-time className="mr-2 text-[rgb(var(--text-muted))]">
                                 [{msg.time}]
                               </span>
                               {msg.streaming && !msg.text ? (

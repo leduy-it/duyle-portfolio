@@ -4,7 +4,8 @@ import { validChatSources, type ChatSource } from '@/lib/chat/sources'
 import { replyLanguage } from '@/lib/chat/language'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { readMarkdown, type TextSpan } from '@/lib/chat/markdown'
 import { cardsFromReply, safeChatHref, type ChatCard } from '@/lib/chat/catalog'
 import './rich-message.css'
 import './chat-ink.css'
@@ -82,27 +83,36 @@ export function ChatReplyText({ text, sources, onNavigate, trailing, writing = f
   const animate = !still
   const ink = useInk(clean.length, writing && animate)
   const anchor = useRef<HTMLSpanElement>(null)
-  const pieces: ReactNode[] = []
-  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g
-  let cursor = 0
-  for (const match of clean.matchAll(pattern)) {
-    pieces.push(clean.slice(cursor, match.index))
-    const href = safeChatHref(match[2]) || verified.find(source => source.url === match[2])?.url
-    pieces.push(href ? <Link className="chat-inline-link" href={href} key={match.index} onClick={() => onNavigate?.()}>{match[1]}</Link> : match[1])
-    cursor = match.index! + match[0].length
-  }
-  // Fresh ink only ever lives in the trailing plain text, after the last link.
-  const tail = clean.slice(cursor)
-  const live = animate ? ink.filter(chunk => chunk.end > cursor) : []
-  if (live.length) {
-    const from = Math.max(cursor, live[0].start)
-    pieces.push(clean.slice(cursor, from))
-    for (const chunk of live) {
-      const start = Math.max(from, chunk.start)
-      if (chunk.end > start) pieces.push(<span className="chat-ink" key={`ink-${chunk.start}`}>{clean.slice(start, chunk.end)}</span>)
+  const fresh = animate ? ink : []
+  // Fresh ink is tracked by position in the source text, so a span is cut where a chunk begins or ends.
+  const inked = ({ start, end }: TextSpan) => {
+    const parts: ReactNode[] = []
+    let cursor = start
+    for (const chunk of fresh) {
+      const from = Math.max(cursor, chunk.start), to = Math.min(end, chunk.end)
+      if (to <= from) continue
+      parts.push(clean.slice(cursor, from), <span className="chat-ink" key={`ink-${chunk.start}`}>{clean.slice(from, to)}</span>)
+      cursor = to
     }
-  } else pieces.push(tail)
-  return <>{pieces}{trailing}{animate && (writing || ink.length > 0) && <span ref={anchor} className="chat-ink-anchor" />}{animate && <GracieWriter anchor={anchor} writing={writing} />}{verified.length > 0 && <span className="mt-3 block space-y-1 border-t border-[rgb(var(--border))] pt-2 text-xs" data-web-sources>{verified.map((source,index) => <a key={source.url} className="chat-inline-link block" href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title} ↗</a>)}</span>}</>
+    parts.push(clean.slice(cursor, end))
+    return parts
+  }
+  const drawn = (lines: TextSpan[][]) => lines.map((spans, line) => <Fragment key={line}>{line > 0 && '\n'}{spans.map(span => {
+    let node: ReactNode = inked(span)
+    if (span.code) node = <code>{node}</code>
+    if (span.em) node = <em>{node}</em>
+    if (span.strong) node = <strong>{node}</strong>
+    const href = span.href === undefined ? undefined : safeChatHref(span.href) || verified.find(source => source.url === span.href)?.url
+    return href ? <Link className="chat-inline-link" href={href} key={span.start} onClick={() => onNavigate?.()}>{node}</Link> : <Fragment key={span.start}>{node}</Fragment>
+  })}</Fragment>)
+  const blocks = readMarkdown(clean)
+  // The caret and Gracie's anchor sit right after the last word, inside its block.
+  const caret = <>{trailing}{animate && (writing || ink.length > 0) && <span ref={anchor} className="chat-ink-anchor" />}</>
+  return <>{blocks.map((block, index) => {
+    const last = index === blocks.length - 1
+    if (!block.items) return <span className={`chat-block${block.type === 'h' ? ' chat-heading' : ''}`} key={index}>{drawn(block.lines)}{last && caret}</span>
+    return <span className="chat-block chat-list" role="list" key={index}>{block.items.map((item, i) => <span className="chat-item" role="listitem" data-mark={item.value === undefined ? '•' : `${item.value}.`} data-inner={item.depth > 0 || undefined} key={i}><span>{drawn(item.lines)}{last && i === block.items.length - 1 && caret}</span></span>)}</span>
+  })}{blocks.length === 0 && caret}{animate && <GracieWriter anchor={anchor} writing={writing} />}{verified.length > 0 && <span className="mt-3 block space-y-1 border-t border-[rgb(var(--border))] pt-2 text-xs" data-web-sources>{verified.map((source,index) => <a key={source.url} className="chat-inline-link block" href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title} ↗</a>)}</span>}</>
 }
 
 export function ChatReplyCards({ text, question, vi, onNavigate, streaming = false }: {

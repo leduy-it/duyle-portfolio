@@ -20,3 +20,12 @@ video.chat-card-media { height: 230px; }
 .chat-media-dialog p { font-size: 12px; margin-top: 12px; text-align: center; }
 .chat-cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
 .chat-media-dialog img { max-width:min(100%,800px); }
+/* Markdown inside a reply. The first block shares its line with the timestamp. */
+.chat-block { display: block; margin-top: 10px; }
+[data-chat-time] + .chat-block:not(.chat-list) { display: inline; margin-top: 0; }
+.chat-list { display: grid; gap: 7px; }
+.chat-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
+.chat-item[data-inner] { margin-left: 18px; }
+.chat-item::before { content: attr(data-mark); color: rgb(var(--accent)); }
+.chat-block strong, .chat-heading { font-weight: 700; }
+.chat-block code { padding: 1px 5px; border-radius: 5px; background: rgb(var(--accent) / .12); }
