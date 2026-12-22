@@ -56,3 +56,4 @@
 .motion-pet { animation: motion-strip 960ms steps(8) infinite; }
 @keyframes motion-strip { from { background-position: 0 0; } to { background-position: var(--motion-end) 0; } }
 @media(prefers-reduced-motion:reduce) { .motion-pet { animation: none !important; } }
+.gracie-form{display:block;flex:0 0 48px;width:48px;aspect-ratio:96 / 104;background:url('/pets/gracie-stages/forms.webp') 0 0 / 500% 100% no-repeat;}

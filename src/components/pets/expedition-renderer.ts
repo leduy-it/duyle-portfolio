@@ -13,9 +13,9 @@ import {
   type Scenery,
 } from "@/lib/pets/expedition/world";
 import type { Enemy, Expedition } from "@/lib/pets/expedition/engine";
-import { petAppearance } from "@/lib/pets/appearance";
+import { petAppearance, sheetPath } from "@/lib/pets/appearance";
 import { LANES, atlasFrameTimes, frameAt, type PetLane } from "@/lib/pets/motion";
-import { motionCatalog } from "./motion-pet";
+import { clipsFor } from "./motion-pet";
 
 type Ctx = CanvasRenderingContext2D;
 function ellipse(
@@ -283,9 +283,9 @@ export class ExpeditionRenderer {
     this.frameTimes = Object.fromEntries(
       LANES.map((lane) => [lane, atlasFrameTimes(this.appearance.pet, lane, this.appearance.file)]),
     ) as Record<PetLane, number[]>;
-    this.atlas.src = `/pets/hatch-pet-plus/${this.appearance.pet}/${this.appearance.file}`;
+    this.atlas.src = sheetPath(this.appearance.pet, this.appearance.file);
     for (const [name, clip] of Object.entries(
-      motionCatalog[this.appearance.pet] || {},
+      clipsFor(this.appearance.pet, this.appearance.file) || {},
     ))
       if (name.startsWith("walk-")) {
         const img = new Image();

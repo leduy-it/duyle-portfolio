@@ -1,5 +1,5 @@
-import { EGGS, EVOLUTION, type EggTier } from '@/data/pets/catalog'
-import type { PetWorldSave } from './save'
+import { EGGS, nextGrowth, type EggTier } from '@/data/pets/catalog'
+import type { OwnedPet, PetWorldSave } from './save'
 export const FACTORY_CAP_MS = 8 * 3600_000
 const clamp = (n: number) => Math.min(999_999_999, Math.max(0, n))
 export function factoryYield(s: PetWorldSave, now: number) {
@@ -94,8 +94,8 @@ export function placePet(s: PetWorldSave, id: string, slot: number, position?: {
 }
 export function evolvePet(s: PetWorldSave, id: string, now = Date.now()): PetWorldSave {
   const pet = s.pets.find((p) => p.id === id)
-  if (!pet || pet.stage >= 2) return s
-  const cost = EVOLUTION[pet.stage]
+  if (!pet) return s
+  const cost = nextGrowth(pet.species, pet.stage)
   if (!cost || pet.xp < cost.xp || s.materials < cost.materials || s.coins < cost.coins) return s
   const settled = settleFactoryChange(s, now)
   return {
@@ -103,7 +103,7 @@ export function evolvePet(s: PetWorldSave, id: string, now = Date.now()): PetWor
     factoryAt: now,
     coins: settled.coins - cost.coins,
     materials: settled.materials - cost.materials,
-    pets: s.pets.map((p) => (p.id === id ? { ...p, stage: (p.stage + 1) as 1 | 2 } : p)),
+    pets: s.pets.map((p) => (p.id === id ? { ...p, stage: (p.stage + 1) as OwnedPet['stage'] } : p)),
   }
 }
 export function cheerPet(s: PetWorldSave, id: string, now: number): PetWorldSave {

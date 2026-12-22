@@ -1,10 +1,10 @@
-import { AREAS, EGGS, SPECIES, type Area, type EggTier, type Species } from '@/data/pets/catalog'
+import { AREAS, EGGS, SPECIES, topStage, type Area, type EggTier, type Species } from '@/data/pets/catalog'
 export const PET_SAVE_KEY = 'duy:pet-world:v1'
 export const PET_V1_BACKUP_KEY = 'duy:pet-world:backup:v1'
 export interface OwnedPet {
   id: string
   species: Species
-  stage: 0 | 1 | 2
+  stage: 0 | 1 | 2 | 3 | 4
   xp: number
   slot: number
   position?: { x: number; y: number }
@@ -82,7 +82,9 @@ export function readPetSave(raw: string | null, now = Date.now()): PetWorldSave 
           typeof p.id === 'string' &&
           p.id.length <= 80 &&
           SPECIES.includes(p.species) &&
-          [0, 1, 2].includes(p.stage) &&
+          Number.isInteger(p.stage) &&
+          p.stage >= 0 &&
+          p.stage <= topStage(p.species) &&
           finite(p.xp) &&
           Number.isInteger(p.slot) &&
           p.slot >= 0 &&

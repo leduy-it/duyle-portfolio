@@ -1,10 +1,10 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import type { Species } from '@/data/pets/catalog'
-import { petAppearance } from '@/lib/pets/appearance'
+import { formClips, petAppearance } from '@/lib/pets/appearance'
 import { petCadence } from '@/lib/pets/motion'
 import { AtlasPet, type PetLane } from './atlas-pet'
-import { MotionPet, motionCatalog } from './motion-pet'
+import { MotionPet, clipsFor } from './motion-pet'
 
 const directions = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 const forward = 4
@@ -24,7 +24,7 @@ function LivingPetMotion({ pet, file, enabled }: ReturnType<typeof petAppearance
     const node = root.current
     if (!node || !enabled) return
     const media = matchMedia('(prefers-reduced-motion: reduce)')
-    const clips = motionCatalog[pet]
+    const clips = clipsFor(pet, file)
     const cadence = petCadence(pet, file)
     let position = origin
     let visible = false
@@ -113,6 +113,6 @@ function LivingPetMotion({ pet, file, enabled }: ReturnType<typeof petAppearance
     transform: `translate(${position.x}px, ${position.y}px)`,
     transitionDuration: `${position.duration}ms`,
   }}>
-    {pose.clip ? <MotionPet pet={pet} clip={pose.clip} still={pose.still} /> : <AtlasPet pet={pet} file={file} follow={pose.lane === 'idle'} lane={pose.lane} />}
+    {pose.clip ? <MotionPet pet={pet} clip={pose.clip} still={pose.still} root={formClips(file).root} /> : <AtlasPet pet={pet} file={file} follow={pose.lane === 'idle'} lane={pose.lane} />}
   </span>
 }

@@ -2,6 +2,11 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.14.0 · 2026-12-22 · Gracie's full evolution
+
+- The Evolution Studio on the pets page now shows all five of Gracie's forms. Before, it listed only the first one. Preview any of them, then set it as your companion: she wears it on every page.
+- Gracie grows through all five forms in Pocket World too. Before, she had three ranks and looked the same in each. Her card shows the whole line and the form that comes next. Pets you already raised keep their rank.
+
 ## v2.13.0 · 2026-12-22 · Gracie's wardrobe
 
 PR #43.

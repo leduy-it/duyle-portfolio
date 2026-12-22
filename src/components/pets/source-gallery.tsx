@@ -6,7 +6,9 @@ import catalog from '@/data/pets/atlas-catalog.json'
 import fieldGuide from '@/data/pets/field-guide.json'
 import { isDiscoverablePet } from '@/data/pets/catalog'
 import { AtlasPet, LANES, type PetLane } from './atlas-pet'
-import { MotionPet, motionCatalog } from './motion-pet'
+import { formClips } from '@/lib/pets/appearance'
+import { GracieForm } from './gracie-form'
+import { MotionPet, clipsFor } from './motion-pet'
 import './field-guide.css'
 
 const regions = {
@@ -78,6 +80,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
   }, [])
   const pet = catalog.find((p) => p.id === selected)!
   const form = pet.stages[stage] || pet.stages[0]
+  const clips = clipsFor(pet.id, form.spritesheetPath) ?? {}
   const notes = notesFor(pet.id)
   const language = vi ? 'vi' : 'en'
   const visiblePets = region === 'all' ? browsePets : browsePets.filter((p) => notesFor(p.id)?.region === region)
@@ -129,8 +132,8 @@ export function SourceGallery({ vi }: { vi: boolean }) {
           <div className="studio-orbit orbit-one" />
           <div className="studio-orbit orbit-two" />
           <div className={`studio-pet${evolving ? ' studio-pet--evolving' : ''}`} key={`${selected}:${stage}`}>
-            {motionClip && motionCatalog[pet.id]?.[motionClip] ? (
-              <MotionPet key={clipReplay} pet={pet.id} clip={motionClip} />
+            {motionClip && clips[motionClip] ? (
+              <MotionPet key={clipReplay} pet={pet.id} clip={motionClip} root={formClips(form.spritesheetPath).root} />
             ) : (
               <AtlasPet pet={pet.id} file={form.spritesheetPath} lane={lane} follow />
             )}
@@ -175,7 +178,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
           <div className="evolution-forms">
             {pet.stages.map((f, i) => (
               <button key={f.spritesheetPath} aria-pressed={stage === i} onClick={() => evolve(i)}>
-                <AtlasPet pet={pet.id} file={f.spritesheetPath} />
+                {pet.id === 'bunny' ? <GracieForm index={i} /> : <AtlasPet pet={pet.id} file={f.spritesheetPath} />}
                 <span>
                   <small>
                     {vi ? 'DẠNG' : 'FORM'} {i + 1} · LV {f.minLevel}
@@ -238,7 +241,7 @@ export function SourceGallery({ vi }: { vi: boolean }) {
       <div className="studio-motion-bar">
         <span>{vi ? 'CHUYỂN ĐỘNG' : 'MOTION LAB'}</span>
         <div className="pet-source-controls" aria-label="Animation states">
-          {Object.keys(motionCatalog[pet.id] || {}).map(clip => <button key={clip} aria-pressed={motionClip === clip} onClick={() => { setMotionClip(clip); setClipReplay(v => v + 1) }}>{stateNames[clip]?.[vi ? 1 : 0] || clip} ✦</button>)}
+          {Object.keys(clips).map(clip => <button key={clip} aria-pressed={motionClip === clip} onClick={() => { setMotionClip(clip); setClipReplay(v => v + 1) }}>{stateNames[clip]?.[vi ? 1 : 0] || clip} ✦</button>)}
           {LANES.map((value) => (
             <button key={value} aria-pressed={!motionClip && lane === value} onClick={() => { setMotionClip(''); setLane(value) }}>
               {stateNames[value]?.[vi ? 1 : 0] || value}

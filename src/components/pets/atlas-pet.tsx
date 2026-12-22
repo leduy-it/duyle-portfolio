@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import catalog from '@/data/pets/atlas-catalog.json'
+import { sheetPath } from '@/lib/pets/appearance'
 import { LANES, atlasFrameTimes, lookSector, type PetLane } from '@/lib/pets/motion'
 import { gracieRoot, onLevelChange } from '@/components/motion/gracie-level'
 import './atlas-pet.css'
@@ -120,8 +121,8 @@ export function AtlasPet({
       pointerY = event.clientY
       if (!pointerTick) pointerTick = requestAnimationFrame(updateLook)
     }
-    // Gracie (the bunny) reads the sheet of her current level; other pets keep their own.
-    const sheetUrl = () => `url('${pet === 'bunny' && file === 'spritesheet.webp' ? gracieRoot() : `/pets/hatch-pet-plus/${pet}`}/${file}')`
+    // Gracie (the bunny) wears her current outfit, unless a form is named by its full path.
+    const sheetUrl = () => `url('${pet === 'bunny' && file === 'spritesheet.webp' ? `${gracieRoot()}/${file}` : sheetPath(pet, file)}')`
     const stopLevel = onLevelChange(() => { if (visible) el.style.backgroundImage = sheetUrl() })
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
