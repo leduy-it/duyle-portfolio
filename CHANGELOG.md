@@ -2,6 +2,14 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.9.0 · 2026-12-22 · A roomier chat
+
+PRs #37 and #38.
+
+- The chat window gives answers about twice the reading space on phones and a third more on desktop. The notice and "Send to Michael" share one row, and the button no longer repeats under every reply.
+- Replies show real bold text, bullets, numbered lists and code. The marks stay hidden while a reply is streaming.
+- Gracie stays right beside the newest word as she writes, and no longer covers it.
+
 ## v2.8.2 · 2026-12-22 · Gracie knows more
 
 PR #36.
