@@ -1,9 +1,17 @@
-# Gracie's levels
+# Gracie's five forms
 
-Each folder is one level of Gracie: a whole 8x11 atlas in the hatch-pet format (192x208 cells), never pieces drawn over her. `src/components/motion/gracie-level.ts` picks the folder.
+Level 1 is the original Gracie in `../hatch-pet-plus/bunny`. She is never replaced: the small Gracies along the page are always her, and a visitor can wear her again at any level.
 
-- `lv2`: red knitted scarf with a pink flower pin. Made on 2026-12-22 with OpenAI image generation through the hatch-pet evolution pipeline, starting from Gracie's own idle frame. Green left over from the background was removed afterwards.
-- `lv2/motion/sleep.webp`: one drawing of her asleep, warped slightly into eight breathing frames.
-- `lv2/strips/`: rows of the atlas and the nap at half size (96x104 per frame) for the small Gracies.
+Each folder here is one later form: a whole 8x11 atlas in the hatch-pet format (192x208 cells), never pieces drawn over her. `src/components/motion/gracie-level.ts` picks the folder. All art was made on 2026-12-22 with OpenAI image generation, each form starting from the one before it.
 
-Levels 3 and 4 are counted already and show level 2 until their atlases are added.
+| Folder | Form | Atlas |
+| --- | --- | --- |
+| `lv2` | Red knitted scarf, pink flower pin | Every pose drawn by the hatch-pet evolution pipeline |
+| `lv3` | Violet cape with gold stars | One whole drawing, bent as a single piece into every row |
+| `lv4` | Gold crown, gold ear tips | Same as level 3 |
+| `lv5` | Night-sky cape with a crescent moon | Same as level 3 |
+
+- `motion/sleep.webp`: one drawing of that form asleep, in eight breathing frames.
+- `forms.webp`: the first idle frame of all five forms, for the picker.
+
+Levels 3 to 5 breathe, hop, lean and tilt, but do not yet move their arms. Their pipeline atlases can replace `spritesheet.webp` without a code change.

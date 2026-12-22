@@ -8,20 +8,21 @@
  */
 const COOKIE = 'gracie_carrots'
 const OLD_KEY = 'gracie.carrots.v1'
+const FORM_COOKIE = 'gracie_form'
 const EVENT = 'gracie-level'
 
-/** Carrots needed to reach level 2, 3 and 4. Kept small: a few clicks each. */
-export const LEVEL_STEPS = [3, 8, 15]
+/** Carrots needed to reach levels 2 to 5. Kept small: a few clicks each. */
+export const LEVEL_STEPS = [3, 8, 15, 25]
 export const MAX_LEVEL = LEVEL_STEPS.length + 1
 
-/**
- * Levels whose atlas exists. A level not listed falls back to the highest listed one below it,
- * so a level can be counted before its art ships.
- */
-const STAGES: Record<number, string> = {
-  1: '/pets/hatch-pet-plus/bunny',
-  2: '/pets/gracie-stages/lv2',
-}
+/** One folder per level, each shaped like hatch-pet-plus/bunny. The first is the original Gracie. */
+const STAGES = [
+  '/pets/hatch-pet-plus/bunny',
+  '/pets/gracie-stages/lv2',
+  '/pets/gracie-stages/lv3',
+  '/pets/gracie-stages/lv4',
+  '/pets/gracie-stages/lv5',
+]
 
 export const levelFor = (eaten: number) => 1 + LEVEL_STEPS.filter((n) => eaten >= n).length
 
@@ -37,16 +38,39 @@ export function readCarrots(): number {
   } catch { return 0 }
 }
 
-function writeCarrots(n: number) {
-  document.cookie = `${COOKIE}=${n}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
+const YEAR = 31536000
+function saveCookie(name: string, value: number, age = YEAR) {
+  document.cookie = `${name}=${value}; Max-Age=${age}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
 }
+function writeCarrots(n: number) { saveCookie(COOKIE, n) }
 
 export function currentLevel() { return levelFor(readCarrots()) }
 
-/** Where this level's Gracie lives: a folder shaped like hatch-pet-plus/bunny. */
-export function gracieRoot(level = currentLevel()) {
-  for (let l = level; l >= 1; l--) if (STAGES[l]) return STAGES[l]
-  return STAGES[1]
+/**
+ * The form she wears. Levelling up never takes an earlier form away: a visitor can go back to any
+ * form they have reached, the original included. With no choice made she wears her newest one.
+ */
+export function pickForm(level: number, chosen: number | null) {
+  return chosen && chosen >= 1 && chosen <= level ? chosen : level
+}
+function readChoice() {
+  if (typeof document === 'undefined') return null
+  const m = document.cookie.match(/(?:^|;\s*)gracie_form=(\d+)/)
+  return m ? Number(m[1]) : null
+}
+export function currentForm() { return pickForm(currentLevel(), readChoice()) }
+
+/** Wears a form already reached. Choosing the newest one clears the choice, so she keeps evolving. */
+export function chooseForm(form: number) {
+  const level = currentLevel()
+  if (form < 1 || form > level) return
+  saveCookie(FORM_COOKIE, form, form === level ? 0 : YEAR)
+  showLevel(level)
+}
+
+/** Where a form's art lives. */
+export function gracieRoot(form = currentForm()) {
+  return STAGES[Math.min(STAGES.length, Math.max(1, form)) - 1]
 }
 
 /** Shows the level on <html data-gracie-level> and tells every Gracie to swap her sheet. */

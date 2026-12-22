@@ -9,7 +9,7 @@
  * then slides under it. Nothing here handles events or blocks clicks: the trail owns the listeners.
  */
 
-import { eatCarrot, currentLevel, gracieRoot } from './gracie-level'
+import { eatCarrot, currentLevel, currentForm, gracieRoot } from './gracie-level'
 
 type Cell = { cx: number; cy: number }
 type Carrot = Cell & { x0: number; y0: number; x: number; y: number; born: number; tilt: number; eaten: number }
@@ -47,9 +47,19 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
   const onScreen = ({ cx, cy }: Cell) => cx >= 0 && cy >= 0 && (cx + 1) * cell <= window.innerWidth && (cy + 1) * cell <= window.innerHeight
 
   // Images load on the first play, so a visitor who never clicks downloads nothing.
+  // She runs in the form the visitor picked, so the sheet follows that choice.
+  let wearing = 0
+  const dress = () => {
+    const form = currentForm()
+    if (form === wearing) return
+    wearing = form
+    const next = new Image(); next.src = `${gracieRoot(form)}/spritesheet.webp`
+    if (sheet) next.onload = () => { if (wearing === form) sheet = next }
+    else sheet = next
+  }
   const load = () => {
-    if (sheet) return
-    sheet = new Image(); sheet.src = `${gracieRoot(level)}/spritesheet.webp`
+    dress()
+    if (carrot) return
     carrot = new Image(); carrot.src = '/cursors/carrot.svg'
   }
 
@@ -158,8 +168,7 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
       const up = eatCarrot()
       if (up) {
         level = up
-        const next = new Image(); next.src = `${gracieRoot(up)}/spritesheet.webp`
-        next.onload = () => { sheet = next }
+        dress()
         spray(r.x, r.y - 14, now, 'star', 14, 1.35)
         banner = { text: `LV ${up}`, x: r.x, y: r.y - 26, born: now }
         onLevelUp?.(up)

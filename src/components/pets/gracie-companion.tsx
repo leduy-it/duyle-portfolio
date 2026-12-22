@@ -18,6 +18,7 @@ import { useHomeMotionPreferences } from '@/components/home/home-motion'
 import { usePetSave } from '@/lib/pets/pet-save-provider'
 import { useCompanionPreference } from '@/lib/pets/companion-preference'
 import { GracieSprite, type GraciePose } from './gracie-sprite'
+import { GracieForms } from './gracie-forms'
 import './gracie.css'
 import { CompanionDiscovery } from './companion-discovery'
 import { useCompanionSelection } from '@/lib/pets/companion-selection'
@@ -263,6 +264,7 @@ export function GracieCompanion() {
               </span>
               <h2>{vi ? `${companion.name}, chuyện lớn.` : `${companion.name}. Big opinions.`}</h2>
             </div>
+            {companion.pet.id === 'bunny' && <GracieForms vi={vi} />}
             <button
               type="button"
               onClick={() => {
