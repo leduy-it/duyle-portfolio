@@ -20,6 +20,13 @@ video.chat-card-media { height: 230px; }
 .chat-media-dialog p { font-size: 12px; margin-top: 12px; text-align: center; }
 .chat-cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
 .chat-media-dialog img { max-width:min(100%,800px); }
+/* Questions to ask next, and the stop mark on the send button. */
+.chat-next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; white-space: normal; }
+.chat-next button { min-height: 38px; padding: 7px 13px; border: 1px solid rgb(var(--accent) / .35); border-radius: 19px; background: rgb(var(--accent) / .06); color: rgb(var(--accent)); font-size: 12px; line-height: 1.35; text-align: left; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.chat-next button:active { background: rgb(var(--accent) / .16); }
+.chat-next button:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+@media (hover: hover) { .chat-next button:hover { background: rgb(var(--accent) / .14); border-color: rgb(var(--accent)); } }
+.chat-stop { display: block; width: 11px; height: 11px; border-radius: 2px; background: currentColor; }
 /* Markdown inside a reply. The first block shares its line with the timestamp. */
 .chat-block { display: block; margin-top: 10px; }
 [data-chat-time] + .chat-block:not(.chat-list) { display: inline; margin-top: 0; }

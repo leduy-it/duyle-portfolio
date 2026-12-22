@@ -2,6 +2,8 @@
 
 import type { ChatSource } from '@/lib/chat/sources'
 
+import { ChatFollowUps, StopIcon } from '@/components/chat/follow-ups'
+import { hasAnswer } from '@/lib/chat/followups'
 import { ChatReplyText, ChatReplyCards } from '@/components/chat/rich-message'
 import { readChatSession, saveChatSession } from '@/lib/chat/session'
 import { CompanionIcon } from './companion-icon'
@@ -168,8 +170,25 @@ export function GracieCompanion() {
     if (!busy) setPose('greeting')
   }
 
-  async function send() {
-    const text = input.trim()
+  /** Keep what is already written. If nothing is, hand the question back. */
+  function stop() {
+    if (!busy) return
+    requestId.current += 1
+    controller.current?.abort()
+    const written = turnsRef.current, last = written.at(-1)
+    if (last?.role === 'assistant' && hasAnswer(last.content)) {
+      updateTurns([...written.slice(0, -1), { ...last, content: `${last.content.trimEnd()}…` }])
+    } else {
+      updateTurns(beforeRequest.current)
+      setInput(pendingText.current)
+    }
+    pendingText.current = ''
+    setBusy(false)
+    setPose('ready')
+  }
+
+  async function send(question = input) {
+    const text = question.trim()
     if (!text || busy) return
     const id = ++requestId.current
     const previous = turnsRef.current
@@ -333,6 +352,9 @@ export function GracieCompanion() {
                 )}
               </div>
             ))}
+            {!busy && !error && turns.at(-1)?.role === 'assistant' && (
+              <ChatFollowUps asked={turns.filter(turn => turn.role === 'user').map(turn => turn.content)} vi={vi} onAsk={question => void send(question)} />
+            )}
           </div>
           {error && (
             <p role="alert" className="gracie-error">
@@ -344,7 +366,8 @@ export function GracieCompanion() {
             className="gracie-form"
             onSubmit={(event) => {
               event.preventDefault()
-              void send()
+              if (busy) stop()
+              else void send()
             }}
           >
             <label className="sr-only" htmlFor="gracie-input">
@@ -368,10 +391,10 @@ export function GracieCompanion() {
             />
             <button
               data-track="pet:send-chat" type="submit"
-              disabled={busy || !input.trim()}
-              aria-label={vi ? 'Gửi tin nhắn' : 'Send message'}
+              disabled={!busy && !input.trim()}
+              aria-label={busy ? (vi ? 'Dừng trả lời' : 'Stop reply') : vi ? 'Gửi tin nhắn' : 'Send message'}
             >
-              {busy ? '···' : '↑'}
+              {busy ? <StopIcon /> : '↑'}
             </button>
           </form>
           <footer className="gracie-chat-footer">
