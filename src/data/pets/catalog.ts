@@ -6,7 +6,7 @@ export const PETS = {
     color: '#c8ecd8',
     accent: '#72ba94',
     drop: 'Moon dust',
-    forms: ['Cotton', 'Moonbeam', 'Lunar guardian'],
+    forms: ['Classic', 'Red scarf', 'Violet cape', 'Gold crown', 'Night sky'],
     hp: 6,
     speed: 145,
     power: 2,
@@ -239,6 +239,13 @@ export const EVOLUTION: ReadonlyArray<{
 }> = [
   { xp: 35, materials: 12, coins: 60 },
   { xp: 100, materials: 35, coins: 150 },
+  { xp: 200, materials: 60, coins: 260 },
+  { xp: 320, materials: 90, coins: 400 },
 ] as const
+/** The last growth step of a species. Most have three ranks; Gracie has all five of her forms. */
+export const topStage = (species: Species) => PETS[species].forms.length - 1
+/** What the next growth step costs, or undefined for a pet that is fully grown. */
+export const nextGrowth = (species: Species, stage: number) =>
+  stage < topStage(species) ? EVOLUTION[stage] : undefined
 export const AREAS = ['habitat', 'hatchery', 'factory', 'arena'] as const
 export type Area = (typeof AREAS)[number]

@@ -7,7 +7,7 @@ import {
   PETS,
   SPECIES,
   EGGS,
-  EVOLUTION,
+  nextGrowth,
   isDiscoverablePet,
   type Area,
   type EggTier,
@@ -35,6 +35,7 @@ import { LivingPet } from "./living-pet";
 import { AtlasPet } from "./atlas-pet";
 import { WorldTransfer } from "./world-transfer";
 import { petAppearance } from "@/lib/pets/appearance";
+import { GracieForm } from "./gracie-form";
 import { useCompanionSelection } from "@/lib/pets/companion-selection";
 import { useCompanionPreference } from "@/lib/pets/companion-preference";
 
@@ -77,12 +78,15 @@ export function PetWorld() {
   }, [inspectorOpen]);
   const pet = save.pets.find((p) => p.id === save.selected) || save.pets[0],
     info = PETS[pet.species],
-    next = EVOLUTION[pet.stage];
+    next = nextGrowth(pet.species, pet.stage);
   const appearance = petAppearance(pet.species, pet.stage);
   const changesForm =
     next && appearance.file !== petAppearance(pet.species, pet.stage + 1).file;
   const isCompanion =
-    companion.pet.id === appearance.pet && companion.file === appearance.file;
+    companion.pet.id === appearance.pet &&
+    (pet.species === "gracie"
+      ? companion.stage === pet.stage
+      : companion.file === appearance.file);
   const ownedSpecies = new Set(save.pets.map(({ species }) => species));
   const rosterSpecies = SPECIES.filter(
     (species) => isDiscoverablePet(species) || ownedSpecies.has(species),
@@ -834,7 +838,9 @@ export function PetWorld() {
                 <span className="pet-eyebrow">
                   {l("YOUR LITTLE COMPANION", "NGƯỜI BẠN NHỎ")}
                 </span>
-                <span>0{pet.stage + 1}/03</span>
+                <span>
+                  0{pet.stage + 1}/0{info.forms.length}
+                </span>
               </div>
               <div className="resident-portrait">
                 <span className="portrait-orbit" />
@@ -866,11 +872,26 @@ export function PetWorld() {
                   max={next?.xp || Math.max(100, pet.xp)}
                   aria-label={l("Evolution experience", "Kinh nghiệm tiến hóa")}
                 />
-                <div className="evolution-steps">
-                  <span>○ {info.forms[0]}</span>
-                  <span>◐ {info.forms[1]}</span>
-                  <span>● {info.forms[2]}</span>
-                </div>
+                {pet.species === "gracie" ? (
+                  <ol className="evolution-line">
+                    {info.forms.map((form, i) => (
+                      <li
+                        key={form}
+                        aria-current={i === pet.stage ? "step" : undefined}
+                        data-grown={i <= pet.stage || undefined}
+                      >
+                        <GracieForm index={i} />
+                        <span>{form}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <div className="evolution-steps">
+                    <span>○ {info.forms[0]}</span>
+                    <span>◐ {info.forms[1]}</span>
+                    <span>● {info.forms[2]}</span>
+                  </div>
+                )}
               </div>
               {next ? (
                 <div className="evolution-next">
@@ -885,7 +906,7 @@ export function PetWorld() {
                       <span>→</span>
                       <PixelPet
                         species={pet.species}
-                        stage={(pet.stage + 1) as 1 | 2}
+                        stage={pet.stage + 1}
                       />
                     </div>
                   )}

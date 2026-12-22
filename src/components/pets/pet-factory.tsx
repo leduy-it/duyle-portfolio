@@ -6,7 +6,7 @@ import type { PetWorldSave } from "@/lib/pets/save";
 import { FACTORY_CAP_MS, factoryYield } from "@/lib/pets/progression";
 import { petAppearance } from "@/lib/pets/appearance";
 import { AtlasPet } from "./atlas-pet";
-import { MotionPet, motionCatalog } from "./motion-pet";
+import { MotionPet, clipsFor } from "./motion-pet";
 import "./pet-factory.css";
 
 export function PetFactory({
@@ -50,6 +50,8 @@ export function PetFactory({
   const seconds = Math.ceil((60000 - (elapsed % 60000)) / 1000);
   const rate = save.pets.reduce((sum, pet) => sum + 2 + pet.stage, 0);
   const lead = save.pets.find((p) => p.id === save.selected) || save.pets[0];
+  const foreman = petAppearance(lead.species, lead.stage);
+  const foremanClips = clipsFor(foreman.pet, foreman.file);
   const [receipt, setReceipt] = useState("");
   return (
     <section
@@ -175,14 +177,14 @@ export function PetFactory({
         </div>
         <div className="workshop-foreman">
           {!full &&
-          motionCatalog[petAppearance(lead.species, lead.stage).pet]?.carry ? (
+          foremanClips?.carry ? (
             <MotionPet
-              pet={petAppearance(lead.species, lead.stage).pet}
+              pet={foreman.pet}
               clip="carry"
             />
           ) : (
             <AtlasPet
-              {...petAppearance(lead.species, lead.stage)}
+              {...foreman}
               lane={full ? "waiting" : "running"}
               follow
             />

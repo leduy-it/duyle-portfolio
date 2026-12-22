@@ -111,14 +111,34 @@
   },
   {
     "id": "bunny",
-    "name": "Bunny",
+    "name": "Gracie",
     "file": "spritesheet.webp",
     "description": "A blue rabbit with a soft smile, a quick hop, and a little graphite laptop.",
     "stages": [
       {
-        "name": "Bunny",
-        "minLevel": 0,
-        "spritesheetPath": "spritesheet.webp"
+        "name": "Gracie",
+        "minLevel": 1,
+        "spritesheetPath": "/pets/hatch-pet-plus/bunny/spritesheet.webp"
+      },
+      {
+        "name": "Scarf Gracie",
+        "minLevel": 2,
+        "spritesheetPath": "/pets/gracie-stages/lv2/spritesheet.webp"
+      },
+      {
+        "name": "Caped Gracie",
+        "minLevel": 3,
+        "spritesheetPath": "/pets/gracie-stages/lv3/spritesheet.webp"
+      },
+      {
+        "name": "Crowned Gracie",
+        "minLevel": 4,
+        "spritesheetPath": "/pets/gracie-stages/lv4/spritesheet.webp"
+      },
+      {
+        "name": "Night-sky Gracie",
+        "minLevel": 5,
+        "spritesheetPath": "/pets/gracie-stages/lv5/spritesheet.webp"
       }
     ],
     "descriptionVi": "Th\u1ecf xanh hay c\u01b0\u1eddi, nh\u1ea3y nhanh v\u00e0 l\u00fac l\u00e0m vi\u1ec7c lu\u00f4n \u00f4m chi\u1ebfc laptop x\u00e1m nh\u1ecf.",

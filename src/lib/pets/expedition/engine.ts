@@ -1,4 +1,4 @@
-import { PETS, type Species } from "@/data/pets/catalog";
+import { PETS, topStage, type Species } from "@/data/pets/catalog";
 import {
   BOSS_GROVE,
   CAMP,
@@ -511,7 +511,7 @@ export function restoreRun(
       !record(v) ||
       v.version !== 1 ||
       v.species !== species ||
-      !finite(v.stage, 0, 2) ||
+      !finite(v.stage, 0, topStage(species)) ||
       !Number.isInteger(v.stage) ||
       typeof v.run !== "string" ||
       !v.run.length ||

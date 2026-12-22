@@ -1,10 +1,17 @@
 'use client'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import catalog from '@/data/pets/motion-catalog.json'
+import { formClips } from '@/lib/pets/appearance'
 import { AtlasPet } from './atlas-pet'
 
 type MotionClip = { file: string; frames: number; frameMs: number; direction: string; loop: boolean }
 export const motionCatalog: Record<string, Record<string, MotionClip>> = catalog
+
+/** The clips that show this form. A later Gracie has fewer; her sheet covers the other moves. */
+export function clipsFor(pet: string, file: string): Record<string, MotionClip> | undefined {
+  const { only } = formClips(file), clips = motionCatalog[pet]
+  return only && clips ? Object.fromEntries(Object.entries(clips).filter(([name]) => only.includes(name))) : clips
+}
 
 /** `root` points at another folder holding the same clips, for a levelled-up Gracie. */
 export function MotionPet({ pet, clip, still = false, root }: { pet: string; clip: string; still?: boolean; root?: string }) {
