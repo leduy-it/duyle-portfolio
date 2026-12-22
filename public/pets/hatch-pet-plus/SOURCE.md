@@ -11,3 +11,5 @@ The Rainwood, Ember Ridge, Tideline, and Saltwind wildlife packs and the correct
 Glasswake and Knotling assets come from hatch-pet-plus at a5f002d4be430a5b9a5febdb85380e8b756550a8. The six archived standalone Sprocket packs retain their original IDs.
 
 `bunny/strips/{walk-e,walk-w,rest,sleep,celebrate,carry}.webp` are Gracie's motion clips from `bunny/motion/` (revision in motion-source.json), resized to half (96x104 per frame) with a Lanczos filter; frames and timing are unchanged.
+
+`bunny/motion/sleep.webp` and `bunny/strips/sleep.webp` are no longer the upstream clip (since 2026-12-22). They are one new drawing of Gracie asleep, made with OpenAI image generation from her own idle frame, then warped slightly into eight breathing frames. Running `scripts/sync-pet-motion.mjs` would bring the old clip back, so restore these two files after a sync.
