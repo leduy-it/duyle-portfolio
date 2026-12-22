@@ -20,7 +20,7 @@ type Region = keyof typeof regions
 const notesFor = (id: string) => Object.hasOwn(fieldGuide, id)
   ? fieldGuide[id as keyof typeof fieldGuide]
   : undefined
-const featuredIds = new Set(['fennelark', 'wisp'])
+const featuredIds = new Set(['galequill', 'spindlefin'])
 const featuredPets = catalog.filter(({ id }) => featuredIds.has(id))
 const discoverablePets = catalog.filter(({ id }) => isDiscoverablePet(id))
 const browsePets = [

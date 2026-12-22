@@ -15,3 +15,7 @@ Glasswake and Knotling assets come from hatch-pet-plus at a5f002d4be430a5b9a5feb
 `bunny/motion/doze.webp`, `bunny/motion/sleep.webp` and `bunny/strips/sleep.webp` are not upstream clips (since 2026-12-22). Gracie nods off sitting up with a carrot in her arms, then sleeps on her back. Each is one new drawing made with OpenAI image generation from her own idle frame, bent as a single piece into eight frames. Running `scripts/sync-pet-motion.mjs` would remove them, so restore these files, the `doze` entries in `manifest.json` and `src/data/pets/motion-catalog.json` after a sync.
 
 Fennelark comes from hatch-pet-plus at e99120d5edeba68e9202ef247f30c02149e2298a. Tollwarden and the two-form Wisp manifest come from 2b0309890d63e35cd7a3a81299a5483a0314a97f. Wisp keeps its repaired first atlas.
+
+Galequill comes from 507e9e804376d584832df1714807b7675b42518b. The same Mossback atlas from 2c80f2aa8f38c94c69cd8e10811560dc37237685 is used in its own pack and as Grove stage 2. Nimbus's forecast-gauge work animation comes from f81c0fa2763333699fda9c7225e9973030d71e7d.
+Kiln’s redrawn jump comes from 9cab5b779a78eeed6a401e1743b4b96b2b6f5eb6.
+The Spindlefin and Loomwake atlases and their shared manifest come from b72b891ca69298812fd7688f4d29f42a1dbc482a.

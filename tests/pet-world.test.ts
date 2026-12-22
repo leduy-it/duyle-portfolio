@@ -84,8 +84,8 @@ test('archived robot variants stay in saves without appearing in new egg pools',
 
 test('regional eggs persist and discover species native to each habitat', () => {
   const regions = [
-    ['rainwood', ['mistrill', 'bramblekin', 'lumenwing', 'knotling']],
-    ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp']],
+    ['rainwood', ['mistrill', 'bramblekin', 'lumenwing', 'knotling', 'spindlefin']],
+    ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp', 'galequill']],
     ['tideline', ['reefgleam', 'aurorail', 'glasswake', 'wisp']],
     ['saltwind', ['siltpuff', 'saltorch', 'fennelark']],
   ] as const
@@ -111,6 +111,7 @@ test('regional evolution resolves the second atlas and growth can reuse the last
     reefgleam: 'stage-1.webp',
     siltpuff: 'stage-1.webp',
     wisp: 'spritesheet.webp',
+    spindlefin: 'stage-1.webp',
   } as const
   for (const species of Object.keys(evolving) as (keyof typeof evolving)[]) {
     assert.deepEqual(petAppearance(species), { pet: species, file: evolving[species] })
@@ -119,6 +120,7 @@ test('regional evolution resolves the second atlas and growth can reuse the last
   }
   assert.equal(petAppearance('lumenwing', 2).file, 'spritesheet.webp')
   assert.equal(petAppearance('fennelark', 2).file, 'spritesheet.webp')
+  assert.equal(petAppearance('galequill', 2).file, 'spritesheet.webp')
 })
 
 test('v1 migration preserves owned pets and adds Inko exactly once', () => {
