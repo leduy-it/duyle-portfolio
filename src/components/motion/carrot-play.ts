@@ -9,7 +9,7 @@
  * then slides under it. Nothing here handles events or blocks clicks: the trail owns the listeners.
  */
 
-import { eatCarrot, currentLevel, currentForm, gracieRoot } from './gracie-level'
+import { eatCarrot, currentForm, gracieRoot } from './gracie-level'
 
 type Cell = { cx: number; cy: number }
 type Carrot = Cell & { x0: number; y0: number; x: number; y: number; born: number; tilt: number; eaten: number }
@@ -33,8 +33,7 @@ const COLORS: Record<string, string> = { k: '#071013', h: '#ff6f9c', y: '#ffd54a
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
 export function createCarrotPlay(cell: number, free: (cx: number, cy: number) => boolean, onLevelUp?: (level: number) => void) {
-  // Her level now; from level 3 she glitters as she runs. A level-up shows "LV n" for a moment.
-  let level = currentLevel()
+  // A level-up shows "LV n" for a moment. In her last three forms she glitters as she runs.
   let banner: { text: string; x: number; y: number; born: number } | null = null
   let glitterAt = 0
   const carrots: Carrot[] = []
@@ -167,14 +166,13 @@ export function createCarrotPlay(cell: number, free: (cx: number, cy: number) =>
       r.target = null
       const up = eatCarrot()
       if (up) {
-        level = up
         dress()
         spray(r.x, r.y - 14, now, 'star', 14, 1.35)
         banner = { text: `LV ${up}`, x: r.x, y: r.y - 26, born: now }
         onLevelUp?.(up)
       }
     }
-    if (level >= 3 && r.path.length && now - glitterAt > 260) {
+    if (wearing >= 3 && r.path.length && now - glitterAt > 260) {
       glitterAt = now
       sparks.push({ x: r.x + (Math.random() - 0.5) * 22, y: r.y - 6 - Math.random() * 18, vx: 0, vy: -18, born: now, life: 420, kind: 'star' })
     }

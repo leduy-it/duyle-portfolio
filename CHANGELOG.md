@@ -2,6 +2,13 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.13.0 · 2026-12-22 · Gracie's wardrobe
+
+PR #43.
+
+- All five of Gracie's outfits are free to wear from the first visit. Open her chat and press "Outfits". Before, four of them stayed locked until she had eaten enough carrots.
+- The outfit you pick stays on, also after a reload or a new level. Without a pick, carrots still change her look as she levels up.
+
 ## v2.12.0 · 2026-12-22 · Gracie at work
 
 PRs #39 and #42.
