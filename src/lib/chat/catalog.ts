@@ -41,13 +41,14 @@ const allowedLinks = new Set([
   ...chatCatalog.map(card => card.href), '/', '/#terminal-chat',
   'https://www.linkedin.com/in/leduy-it/', 'https://github.com/leduy-it',
   'https://www.instagram.com/leduy.py/', 'https://t.me/leduyAI', 'https://fb.com/duyekko', 'mailto:levduyit@gmail.com',
+  'https://another.duyle.me/', 'https://doi.org/10.24311/jabes/2026.37.9.1',
 ])
 
 export function safeChatHref(value: string): string | null {
   if (allowedLinks.has(value)) return value
   try {
     const url = new URL(value)
-    if (url.origin === 'https://leduy.vercel.app') {
+    if (url.origin === 'https://duyle.me' || url.origin === 'https://leduy.vercel.app') {
       const local = url.pathname + url.search + url.hash
       if (allowedLinks.has(local)) return local
     }

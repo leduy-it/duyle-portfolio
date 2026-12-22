@@ -20,6 +20,19 @@ test('retrieval finds factual social media and technical evidence with canonical
   assert.deepEqual(lexicalRetrieve('zzzzxyznonexistent', 4), [])
 })
 
+test('common visitor questions find their note in both languages', () => {
+  const finds = (question: string, id: string) => assert.ok(lexicalRetrieve(question, 6).some(doc => doc.id === id), `${question} -> ${id}`)
+  finds('Gracie có mấy level, lên cấp kiểu gì?', 'note-gracie-levels')
+  finds('How many carrots does Gracie need to level up?', 'note-gracie-levels')
+  finds('Which project should a recruiter read first?', 'note-where-to-start')
+  finds('Nhà tuyển dụng nên bắt đầu từ đâu?', 'note-where-to-start')
+  finds('Does Michael work better alone or in a team?', 'note-working-style')
+  finds('Bài báo khoa học của Duy đăng ở đâu?', 'note-papers')
+  finds('What is another.duyle.me?', 'note-another-portfolio')
+  finds('Chat này có được lưu không?', 'note-chat-privacy')
+  assert.equal(new Set(knowledgeDocuments.map(doc => doc.id)).size, knowledgeDocuments.length)
+})
+
 test('semantic lookup uses valid precomputed vectors, caches queries, falls back on provider failure', async()=>{
   const {retrieveKnowledge}=await import('../src/lib/chat/retrieval')
   const {default:index}=await import('../src/lib/chat/embeddings.json')
