@@ -36,8 +36,9 @@ export async function retrieveKnowledge(question:string):Promise<{documents:Know
   const ranked=lexical.map(({doc,score})=>{
     const entry=valid.get(doc.id)
     const fresh=entry&&entry.hash===createHash('sha256').update(doc.text).digest('hex')
+    // A note without a current vector competes on its words alone.
     const semantic=vector&&fresh?cosine(vector,entry.vector):0
-    return {doc,score:score/max*.45+Math.max(0,semantic)*.55+(doc.cardId&&intent.has(doc.cardId)?.3:0), relevant:score>0||semantic>.3||!!(doc.cardId&&intent.has(doc.cardId))}
+    return {doc,score:(vector&&!fresh ? score/max*.85 : score/max*.45+Math.max(0,semantic)*.55)+(doc.cardId&&intent.has(doc.cardId)?.3:0), relevant:score>0||semantic>.3||!!(doc.cardId&&intent.has(doc.cardId))}
   }).filter(item=>item.relevant).sort((a,b)=>b.score-a.score)
   return {documents:ranked.slice(0,6).map(item=>item.doc),mode:vector?'hybrid':'lexical'}
 }

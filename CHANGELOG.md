@@ -2,6 +2,14 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.8.2 · 2026-12-22 · Gracie knows more
+
+PR #36.
+
+- Gracie answers more about Michael's work in both languages: where a recruiter should start, how he works, his two papers, what he did for each award, the MLOps platform and the 40% latency story.
+- She knows her own five levels, his second portfolio at another.duyle.me and whether chats are saved.
+- Replies start sooner, because the chat no longer tries a withdrawn model first.
+
 ## v2.8.1 · 2026-12-22 · Carrot nap
 
 PR #35.

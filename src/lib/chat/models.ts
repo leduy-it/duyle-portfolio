@@ -1,8 +1,9 @@
-// Live probes on 2026-09-29: Ling Flash 0.99s; Gemma 31B 1.5s (short Vietnamese prompt).
+// Checked live on 2026-12-22: every reply came from the free router, in 2.4 to 5.6 s, after the
+// named models failed. Ling Flash has been withdrawn, so the router goes first.
 export const CHAT_MODEL_CANDIDATES = [
-  'inclusionai/ling-3.0-flash-sante:free',
-  'google/gemma-4-31b-it:free',
   'openrouter/free',
+  'google/gemma-4-31b-it:free',
+  'google/gemma-4-26b-a4b-it:free',
 ] as const
 export function getModelChain(): string[] {
   const override = process.env.OPENROUTER_MODEL?.trim()
