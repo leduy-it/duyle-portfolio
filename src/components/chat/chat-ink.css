@@ -2,8 +2,8 @@
    Opacity, colour and text-shadow on a few inline spans, one transform on Gracie. Off under reduced motion. */
 .chat-ink { animation: chat-ink 560ms cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes chat-ink {
-  0% { opacity: 0; color: rgb(var(--accent)); text-shadow: 0 0 10px rgb(var(--accent) / .9); }
-  35% { opacity: 1; color: rgb(var(--accent)); text-shadow: 0 0 6px rgb(var(--accent) / .55); }
+  0% { opacity: .25; color: rgb(var(--accent)); text-shadow: 0 0 10px rgb(var(--accent) / .9); }
+  25% { opacity: 1; color: rgb(var(--accent)); text-shadow: 0 0 6px rgb(var(--accent) / .55); }
   100% { opacity: 1; color: inherit; text-shadow: 0 0 0 transparent; }
 }
 /* An empty inline (not inline-block): it can never wrap on its own, so it always sits on the caret's line. */
@@ -12,7 +12,8 @@
 .chat-writer {
   position: absolute; left: 0; top: 0; z-index: 1; width: 24px; aspect-ratio: 96 / 104;
   pointer-events: none; opacity: 0;
-  transition: transform 150ms cubic-bezier(.3, .7, .3, 1), opacity 180ms ease;
+  /* No glide: text arrives faster than one could finish, and she would cover it. */
+  transition: opacity 180ms ease;
   will-change: transform;
 }
 .chat-writer[data-placed='true'] { opacity: 1; }
@@ -31,7 +32,7 @@
 }
 .chat-writer::after { top: 38%; animation-delay: 210ms; background: rgb(var(--accent-warm, 255 153 51)); box-shadow: 0 0 4px rgb(var(--accent-warm, 255 153 51)); }
 @keyframes chat-spark {
-  0% { opacity: 0; transform: translate(4px, 0); }
+  0% { opacity: .25; transform: translate(4px, 0); }
   30% { opacity: 1; }
   100% { opacity: 0; transform: translate(-7px, -3px); }
 }

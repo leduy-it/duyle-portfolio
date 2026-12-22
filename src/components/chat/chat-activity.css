@@ -17,7 +17,7 @@
 @keyframes chat-rise { from { opacity: 0; transform: translateY(3px); } }
 
 .chat-thinking { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; animation: chat-rise 220ms ease-out both; }
-@media (max-width: 600px) { .chat-thinking { display: flex; margin-top: 4px; } }
+@media (max-width: 600px) { .chat-thinking { display: flex; margin-top: 4px; } .chat-thinking-label { display: none; } }
 .chat-thinking-label { font-weight: 600; letter-spacing: .02em; color: rgb(234 179 8); }
 .chat-ellipsis::after { content: '...'; clip-path: inset(0 100% 0 0); animation: chat-ellipsis 1.2s steps(4, jump-none) infinite; }
 @keyframes chat-ellipsis { to { clip-path: inset(0 0 0 0); } }
