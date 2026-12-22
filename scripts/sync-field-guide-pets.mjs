@@ -38,7 +38,7 @@ const packs = Object.entries(guide).filter(([id]) => ids.has(id)).map(([id, fiel
     directory,
     files,
     entry: { id, name, file, description: field.description, stages, descriptionVi: field.descriptionVi,
-      pixelArt: true, motionStyle: field.motionStyle },
+      pixelArt: field.pixelArt ?? true, motionStyle: field.motionStyle },
   }
 })
 

@@ -13,3 +13,5 @@ Glasswake and Knotling assets come from hatch-pet-plus at a5f002d4be430a5b9a5feb
 `bunny/strips/{walk-e,walk-w,rest,sleep,celebrate,carry}.webp` are Gracie's motion clips from `bunny/motion/` (revision in motion-source.json), resized to half (96x104 per frame) with a Lanczos filter; frames and timing are unchanged.
 
 `bunny/motion/doze.webp`, `bunny/motion/sleep.webp` and `bunny/strips/sleep.webp` are not upstream clips (since 2026-12-22). Gracie nods off sitting up with a carrot in her arms, then sleeps on her back. Each is one new drawing made with OpenAI image generation from her own idle frame, bent as a single piece into eight frames. Running `scripts/sync-pet-motion.mjs` would remove them, so restore these files, the `doze` entries in `manifest.json` and `src/data/pets/motion-catalog.json` after a sync.
+
+Fennelark comes from hatch-pet-plus at e99120d5edeba68e9202ef247f30c02149e2298a. Tollwarden and the two-form Wisp manifest come from 2b0309890d63e35cd7a3a81299a5483a0314a97f. Wisp keeps its repaired first atlas.

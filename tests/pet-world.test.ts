@@ -86,8 +86,8 @@ test('regional eggs persist and discover species native to each habitat', () => 
   const regions = [
     ['rainwood', ['mistrill', 'bramblekin', 'lumenwing', 'knotling']],
     ['emberridge', ['cinderfin', 'basaltuff', 'kitewisp']],
-    ['tideline', ['reefgleam', 'aurorail', 'glasswake']],
-    ['saltwind', ['siltpuff', 'saltorch']],
+    ['tideline', ['reefgleam', 'aurorail', 'glasswake', 'wisp']],
+    ['saltwind', ['siltpuff', 'saltorch', 'fennelark']],
   ] as const
   for (const [tier, natives] of regions) {
     let save = { ...createStarterSave(now), coins: 1000, eggs: [] as ReturnType<typeof createStarterSave>['eggs'] }
@@ -110,6 +110,7 @@ test('regional evolution resolves the second atlas and growth can reuse the last
     cinderfin: 'spritesheet.webp',
     reefgleam: 'stage-1.webp',
     siltpuff: 'stage-1.webp',
+    wisp: 'spritesheet.webp',
   } as const
   for (const species of Object.keys(evolving) as (keyof typeof evolving)[]) {
     assert.deepEqual(petAppearance(species), { pet: species, file: evolving[species] })
@@ -117,6 +118,7 @@ test('regional evolution resolves the second atlas and growth can reuse the last
     assert.equal(petAppearance(species, 2).file, 'stage-2.webp')
   }
   assert.equal(petAppearance('lumenwing', 2).file, 'spritesheet.webp')
+  assert.equal(petAppearance('fennelark', 2).file, 'spritesheet.webp')
 })
 
 test('v1 migration preserves owned pets and adds Inko exactly once', () => {

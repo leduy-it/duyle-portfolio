@@ -370,19 +370,6 @@
     "pixelArt": true
   },
   {
-    "id": "wisp",
-    "name": "Wisp",
-    "file": "spritesheet.webp",
-    "description": "Wisp \u2014 a Codex pet.",
-    "stages": [
-      {
-        "name": "Wisp",
-        "minLevel": 0,
-        "spritesheetPath": "spritesheet.webp"
-      }
-    ]
-  },
-  {
     "id": "mistrill",
     "name": "Mistrill",
     "file": "spritesheet.webp",
@@ -598,5 +585,42 @@
     "descriptionVi": "Knotling ch\u1ea1y l\u00fap x\u00fap b\u1eb1ng s\u00e1u ch\u00e2n nh\u1ecf v\u00e0 d\u00f9ng s\u1ee3i t\u01a1 m\u00e0u v\u1ecf c\u00e2y \u0111\u1ec3 bu\u1ed9c ch\u1ed7 tr\u00fa. N\u00f3 gi\u1eadt th\u1eed t\u1eebng n\u00fat r\u1ed3i m\u1edbi \u0111i ti\u1ebfp.",
     "pixelArt": true,
     "motionStyle": "nimble"
+  },
+  {
+    "id": "fennelark",
+    "name": "Fennelark",
+    "file": "spritesheet.webp",
+    "description": "Fennelark gathers seeds on the salt flats. It leaves a few at the entrances to Siltpuff\u2019s burrows, where they have a chance to sprout after rain.",
+    "stages": [
+      {
+        "name": "Fennelark",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      }
+    ],
+    "descriptionVi": "Fennelark nh\u1eb7t h\u1ea1t tr\u00ean ru\u1ed9ng mu\u1ed1i. N\u00f3 \u0111\u1ec3 l\u1ea1i v\u00e0i h\u1ea1t \u1edf c\u1eeda hang c\u1ee7a Siltpuff, n\u01a1i h\u1ea1t c\u00f3 th\u1ec3 n\u1ea3y m\u1ea7m sau c\u01a1n m\u01b0a.",
+    "pixelArt": true,
+    "motionStyle": "nimble"
+  },
+  {
+    "id": "wisp",
+    "name": "Wisp",
+    "file": "spritesheet.webp",
+    "description": "Wisp\u2019s flame lights the path to the tide pools. As Tollwarden, its brass reflector carries that same blue light through harbor mist, and its bells mark the way home.",
+    "stages": [
+      {
+        "name": "Wisp",
+        "minLevel": 0,
+        "spritesheetPath": "spritesheet.webp"
+      },
+      {
+        "name": "Tollwarden",
+        "minLevel": 10,
+        "spritesheetPath": "stage-2.webp"
+      }
+    ],
+    "descriptionVi": "Ng\u1ecdn l\u1eeda c\u1ee7a Wisp soi l\u1ed1i xu\u1ed1ng h\u1ed1c \u0111\u00e1 ven bi\u1ec3n. Khi th\u00e0nh Tollwarden, ch\u00f3a \u0111\u1ed3ng \u0111\u01b0a \u00e1nh xanh \u1ea5y xuy\u00ean s\u01b0\u01a1ng c\u1eeda c\u1ea3ng, c\u00f2n hai chu\u00f4ng nh\u1ecf b\u00e1o \u0111\u01b0\u1eddng v\u1ec1.",
+    "pixelArt": false,
+    "motionStyle": "float"
   }
 ]
