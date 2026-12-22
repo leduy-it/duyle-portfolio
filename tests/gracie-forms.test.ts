@@ -8,7 +8,7 @@ test('Gracie has five levels, each with its own art', () => {
   const roots = [1, 2, 3, 4, 5].map((n) => gracieRoot(n))
   assert.equal(new Set(roots).size, 5)
   assert.equal(roots[0], '/pets/hatch-pet-plus/bunny')
-  for (const root of roots) for (const file of ['spritesheet.webp', 'motion/sleep.webp'])
+  for (const root of roots) for (const file of ['spritesheet.webp', 'motion/doze.webp', 'motion/sleep.webp'])
     assert.ok(existsSync(`public${root}/${file}`), `${root}/${file}`)
 })
 

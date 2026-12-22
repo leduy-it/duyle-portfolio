@@ -37,7 +37,7 @@ const stateNames: Record<string, [string, string]> = {
   'walk-se': ['↘ Walk', '↘ Đi'], 'walk-s': ['↓ Walk', '↓ Đi'], 'walk-sw': ['↙ Walk', '↙ Đi'],
   'walk-w': ['← Walk', '← Đi'], 'walk-nw': ['↖ Walk', '↖ Đi'],
   'start-s': ['First step', 'Bước đầu'], 'stop-s': ['Slow down', 'Dừng lại'],
-  rest: ['Take a seat', 'Ngồi nghỉ'], sleep: ['Sweet dreams', 'Ngủ ngon'], carry: ['Special delivery', 'Mang quà'], celebrate: ['Celebrate', 'Ăn mừng'],
+  rest: ['Take a seat', 'Ngồi nghỉ'], doze: ['Nodding off', 'Gật gù'], sleep: ['Sweet dreams', 'Ngủ ngon'], carry: ['Special delivery', 'Mang quà'], celebrate: ['Celebrate', 'Ăn mừng'],
 }
 export function SourceGallery({ vi }: { vi: boolean }) {
   const companion = useCompanionSelection()
