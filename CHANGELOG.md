@@ -2,6 +2,14 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.10.0 · 2026-12-22 · New companions at Saltwind and Tideline
+
+PR #40.
+
+- Fennelark joins the Saltwind collection, with a quick stride and a seed-tucking work animation.
+- Wisp evolves into Tollwarden, a harbor lantern spirit with its own complete atlas. Wisp's first form keeps its repaired jump.
+- Shared links can open a particular form in the Evolution Studio. The collection has new field notes in both languages and links to the GitHub guide.
+
 ## v2.9.0 · 2026-12-22 · A roomier chat
 
 PRs #37 and #38.
