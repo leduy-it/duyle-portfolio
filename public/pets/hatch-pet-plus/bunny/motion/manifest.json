@@ -110,6 +110,13 @@
       "frameMs": 240,
       "loop": true,
       "direction": "s"
+    },
+    "ideas": {
+      "file": "ideas.webp",
+      "frames": 12,
+      "frameMs": 217,
+      "loop": true,
+      "direction": "s"
     }
   }
 }

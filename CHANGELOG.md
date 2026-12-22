@@ -2,6 +2,15 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.12.0 · 2026-12-22 · Gracie at work
+
+PRs #39 and #42.
+
+- Levels 3, 4 and 5 now have a real drawing for every move: walking both ways, waving, jumping, sulking, waiting, thinking, and turning her head toward the mouse in 16 directions. Before, one drawing was tilted and bounced.
+- While she thinks, Gracie works at her laptop in the outfit of her level. A question mark appears, then a light bulb.
+- She makes the words of each reply in one of four ways, picked at random and never the same twice in a row: a giant pencil, blue ink, a tiny forge or a vegetable patch.
+- Replies offer up to three follow-up questions, and the send button can stop a reply.
+
 ## v2.11.0 · 2026-12-22 · River dragons and ridge winds
 
 PR #41.

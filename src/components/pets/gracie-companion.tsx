@@ -21,6 +21,7 @@ import { usePetSave } from '@/lib/pets/pet-save-provider'
 import { useCompanionPreference } from '@/lib/pets/companion-preference'
 import { GracieSprite, type GraciePose } from './gracie-sprite'
 import { GracieForms } from './gracie-forms'
+import { prepareWay } from '@/lib/chat/ways'
 import { gracieRoot } from '@/components/motion/gracie-level'
 import './gracie.css'
 import { CompanionDiscovery } from './companion-discovery'
@@ -200,6 +201,7 @@ export function GracieCompanion() {
     setError('')
     setBusy(true)
     setPose('thinking')
+    prepareWay()
     controller.current = new AbortController()
     try {
       const response = await fetch('/api/chat', {
@@ -488,7 +490,7 @@ export function GracieCompanion() {
             pet={companion.pet.id}
             file={companion.file}
             stage={stage}
-            pose={dragPose || (busy ? 'thinking' : open && pose === 'idle' ? 'waiting' : pose)}
+            pose={dragPose || (busy ? (turns.at(-1)?.content ? 'waiting' : 'thinking') : open && pose === 'idle' ? 'waiting' : pose)}
             reducedMotion={prefersReducedMotion}
           />
           <span className="gracie-name">

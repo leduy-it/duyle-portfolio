@@ -32,11 +32,13 @@ export function GracieSprite({
   reducedMotion?: boolean
   className?: string
 }) {
-  // A levelled-up Gracie is a different atlas. Of the motion clips she has only her two naps so far.
+  // A levelled-up Gracie is a different atlas. Of the motion clips she has her two naps and thinking at her laptop.
   const root = useSyncExternalStore(onLevelChange, () => gracieRoot(), () => BASE)
   const levelled = pet === 'bunny' && root !== BASE
+  // Thinking: at her laptop, a question mark, then a light bulb.
+  const clip = pose === 'thinking' && pet === 'bunny' ? 'ideas' : pose
   const tags = `gracie-pet-${pet} gracie-pose-${pose}`
-  if (!reducedMotion && (pose === 'doze' || pose === 'sleep' || (pose === 'rest' && !levelled)) && motionCatalog[pet]?.[pose]) return <span className={`gracie-art ${tags} ${className}`}><MotionPet pet={pet} clip={pose} root={levelled ? root : undefined} /></span>
+  if (!reducedMotion && (pose === 'doze' || pose === 'sleep' || (pose === 'rest' && !levelled) || clip === 'ideas') && motionCatalog[pet]?.[clip]) return <span className={`gracie-art ${tags} ${className}`}><MotionPet pet={pet} clip={clip} root={levelled ? root : undefined} /></span>
   return (
     <AtlasPet
       pet={pet}

@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { readMarkdown, type TextSpan } from '@/lib/chat/markdown'
+import { currentWay } from '@/lib/chat/ways'
 import { cardsFromReply, safeChatHref, type ChatCard } from '@/lib/chat/catalog'
 import './rich-message.css'
 import './chat-ink.css'
@@ -49,7 +50,8 @@ function useInk(length: number, writing: boolean) {
 function GracieWriter({ anchor, writing }: { anchor: RefObject<HTMLSpanElement | null>; writing: boolean }) {
   const self = useRef<HTMLSpanElement>(null)
   const [present, setPresent] = useState(writing)
-  if (writing && !present) setPresent(true)
+  const [way, setWay] = useState(currentWay)
+  if (writing && !present) { setPresent(true); setWay(currentWay()) }
   useEffect(() => {
     if (writing || !present) return
     const timer = window.setTimeout(() => setPresent(false), FLOURISH_MS)
@@ -61,14 +63,15 @@ function GracieWriter({ anchor, writing }: { anchor: RefObject<HTMLSpanElement |
     const host = node?.offsetParent as HTMLElement | null
     if (!node || !mark || !host || !writing) return
     const box = host.getBoundingClientRect(), caret = mark.getBoundingClientRect()
-    const width = node.offsetWidth, height = node.offsetHeight
+    const width = node.offsetWidth
     const x = Math.min(caret.right - box.left + 3, host.clientWidth - width)
-    const y = caret.top - box.top + caret.height / 2 - height / 2 - 1
+    // Her ears stay below the line above. Under her there is no text yet.
+    const y = caret.top - box.top - 2
     node.style.transform = `translate3d(${Math.max(0, x).toFixed(1)}px, ${y.toFixed(1)}px, 0)`
     node.dataset.placed = 'true'
   })
   if (!present) return null
-  return <span ref={self} className="chat-writer" data-state={writing ? 'writing' : 'done'} aria-hidden="true"><i /></span>
+  return <span ref={self} className="chat-writer" data-way={way} data-state={writing ? 'writing' : 'done'} aria-hidden="true"><i /></span>
 }
 
 export function ChatReplyText({ text, sources, onNavigate, trailing, writing = false, still = false }: {

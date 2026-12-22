@@ -10,7 +10,7 @@
 .chat-ink-anchor { display: inline; }
 
 .chat-writer {
-  position: absolute; left: 0; top: 0; z-index: 1; width: 24px; aspect-ratio: 96 / 104;
+  position: absolute; left: 0; top: 0; z-index: 1; width: 34px; aspect-ratio: 96 / 104;
   pointer-events: none; opacity: 0;
   /* No glide: text arrives faster than one could finish, and she would cover it. */
   transition: opacity 180ms ease;
@@ -19,23 +19,21 @@
 .chat-writer[data-placed='true'] { opacity: 1; }
 .chat-writer i {
   position: absolute; inset: 0;
-  background: url('/pets/hatch-pet-plus/bunny/strips/writing.webp') no-repeat 0 0 / 600% 100%;
+  background: no-repeat 0 0 / 600% 100%;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / .4));
-  animation: chat-writer-strip 840ms steps(6) infinite;
+  animation: chat-writer-strip 1020ms steps(6) infinite;
 }
+/* A different way of making words for each reply. */
+.chat-writer[data-way='pencil'] i { background-image: url('/pets/hatch-pet-plus/bunny/strips/make-pencil.webp'); }
+.chat-writer[data-way='brush'] i { background-image: url('/pets/hatch-pet-plus/bunny/strips/make-brush.webp'); }
+.chat-writer[data-way='forge'] i { background-image: url('/pets/hatch-pet-plus/bunny/strips/make-forge.webp'); }
+.chat-writer[data-way='garden'] i { background-image: url('/pets/hatch-pet-plus/bunny/strips/make-garden.webp'); }
 @keyframes chat-writer-strip { from { background-position-x: 0; } to { background-position-x: 120%; } }
-/* Pen sparks: two pixels flying from her pen back toward the caret. */
 .chat-writer::before, .chat-writer::after {
-  content: ''; position: absolute; left: 1px; top: 55%; width: 2px; height: 2px;
+  content: ''; position: absolute; left: 1px; top: 55%; width: 2px; height: 2px; opacity: 0;
   background: rgb(var(--accent)); box-shadow: 0 0 4px rgb(var(--accent));
-  animation: chat-spark 420ms ease-out infinite;
 }
-.chat-writer::after { top: 38%; animation-delay: 210ms; background: rgb(var(--accent-warm, 255 153 51)); box-shadow: 0 0 4px rgb(var(--accent-warm, 255 153 51)); }
-@keyframes chat-spark {
-  0% { opacity: .25; transform: translate(4px, 0); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-7px, -3px); }
-}
+.chat-writer::after { top: 38%; background: rgb(var(--accent-warm, 255 153 51)); box-shadow: 0 0 4px rgb(var(--accent-warm, 255 153 51)); }
 /* Sign-off: a small hop and a burst, then she leaves. */
 .chat-writer[data-state='done'] { opacity: 0; transition: opacity 260ms ease 460ms; }
 .chat-writer[data-state='done'] i { animation: chat-writer-hop 460ms cubic-bezier(.3, .7, .3, 1) both; background-position-x: 0; }

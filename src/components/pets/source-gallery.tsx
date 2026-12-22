@@ -33,6 +33,7 @@ const stateNames: Record<string, [string, string]> = {
   idle: ['Idle', 'Thảnh thơi'], 'running-right': ['Scamper →', 'Chạy →'], 'running-left': ['← Scamper', '← Chạy'],
   waving: ['Say hello', 'Chào bạn'], jumping: ['Little jump', 'Nhảy vui'], failed: ['Oops', 'Úi chà'],
   waiting: ['Hang out', 'Đợi chút'], running: ['At work', 'Làm việc'], review: ['Curious', 'Tò mò'],
+  ideas: ['Idea', 'Nảy ý tưởng'],
   'walk-n': ['↑ Walk', '↑ Đi'], 'walk-ne': ['↗ Walk', '↗ Đi'], 'walk-e': ['→ Walk', '→ Đi'],
   'walk-se': ['↘ Walk', '↘ Đi'], 'walk-s': ['↓ Walk', '↓ Đi'], 'walk-sw': ['↙ Walk', '↙ Đi'],
   'walk-w': ['← Walk', '← Đi'], 'walk-nw': ['↖ Walk', '↖ Đi'],

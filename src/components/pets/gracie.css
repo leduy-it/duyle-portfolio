@@ -644,3 +644,6 @@
 .gracie-chat-log .chat-cards { display:flex; flex-direction:column; }
 .gracie-chat-log .chat-card p { white-space:normal; }
 @media(max-width:480px) { .gracie-return-hint { width:200px; bottom:125px; } }
+
+/* Her question mark and light bulb appear where the hide button sits, so it steps aside while she thinks. */
+.gracie-launcher-row:has(.gracie-pose-thinking) .gracie-hide:not(:focus-visible) { opacity: 0; pointer-events: none; }
