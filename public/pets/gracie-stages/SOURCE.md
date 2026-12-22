@@ -6,12 +6,13 @@ Each folder here is one later form: a whole 8x11 atlas in the hatch-pet format (
 
 | Folder | Form | Atlas |
 | --- | --- | --- |
-| `lv2` | Red knitted scarf, pink flower pin | Every pose drawn by the hatch-pet evolution pipeline |
-| `lv3` | Violet cape with gold stars | One whole drawing, bent as a single piece into every row |
-| `lv4` | Gold crown, gold ear tips | Same as level 3 |
-| `lv5` | Night-sky cape with a crescent moon | Same as level 3 |
+| `lv2` | Red knitted scarf, pink flower pin | Every pose drawn by the hatch-pet evolution pipeline, laptop row redrawn |
+| `lv3` | Violet cape with gold stars | Every pose drawn |
+| `lv4` | Gold crown, gold ear tips | Every pose drawn |
+| `lv5` | Night-sky cape with a crescent moon | Every pose drawn |
+
+Levels 3 to 5 come from six pose sheets per level, twelve drawings each: level 2 gives the pose, the level's own portrait gives the character. A few standing frames are reused where level 1 repeats them too, so nothing jumps between moves.
 
 - `motion/doze.webp` and `motion/sleep.webp`: that form nodding off with a carrot, then asleep on her back. One drawing each, in eight frames.
 - `forms.webp`: the first idle frame of all five forms, for the picker.
-
-Levels 3 to 5 breathe, hop, lean and tilt, but do not yet move their arms. Their pipeline atlases can replace `spritesheet.webp` without a code change.
+- `motion/ideas.webp`: thinking at her laptop, twelve frames made from that level's laptop row, with a question mark and then a light bulb drawn into them.

@@ -8,6 +8,7 @@ import { trackAction } from '@/lib/tracking/action-client'
 import { chatTrackingPayload, trackingHeaders } from '@/lib/tracking/chat-client'
 import { createPortal } from 'react-dom'
 import { ChatReplyText, ChatReplyCards } from '@/components/chat/rich-message'
+import { prepareWay } from '@/lib/chat/ways'
 import { ChatGracie } from '@/components/chat/chat-gracie'
 import { readChatSession, saveChatSession } from '@/lib/chat/session'
 import './terminal-window.css'
@@ -360,6 +361,7 @@ export function TerminalChat() {
     // system prompt for the model.
 
     setBusy(true)
+    prepareWay()
     const replyTime = getCurrentTime()
     setMessages((prev) => [...prev, { time: replyTime, text: '', streaming: true }])
 
