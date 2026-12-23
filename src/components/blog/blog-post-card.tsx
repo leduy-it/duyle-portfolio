@@ -5,23 +5,10 @@ import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
 import { useLocale } from '@/lib/i18n'
 import { pickLocalized } from '@/lib/i18n'
-
-interface BlogPost {
-  title: string
-  title_vi?: string
-  slug: string
-  date: string
-  excerpt: string
-  excerpt_vi?: string
-  image?: string
-  imageAlt?: string
-  imageAlt_vi?: string
-  tags?: string[]
-  readingMinutes?: number
-}
+import type { BlogPostSummary } from './types'
 
 interface BlogPostCardProps {
-  post: BlogPost
+  post: BlogPostSummary
 }
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const
@@ -33,6 +20,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
   const title = pickLocalized(post as unknown as Record<string, unknown>, 'title', locale)
   const excerpt = pickLocalized(post as unknown as Record<string, unknown>, 'excerpt', locale)
   const imageAlt = pickLocalized(post as unknown as Record<string, unknown>, 'imageAlt', locale) || title
+  const reader = (locale === 'vi' && post.reader_vi) || post.reader_en
   const visibleTags = post.tags?.slice(0, 3) ?? []
 
   return (
@@ -41,7 +29,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
       className="group block h-full"
     >
       <motion.article
-        className="blog-card relative flex h-full flex-col overflow-hidden rounded-3xl border border-[rgb(var(--border)/0.6)] bg-[rgb(var(--surface-card)/0.72)] backdrop-blur-md"
+        className="blog-card relative flex h-full flex-col overflow-hidden lg:flex-row lg:items-start lg:p-5 rounded-3xl border border-[rgb(var(--border)/0.6)] bg-[rgb(var(--surface-card)/0.72)] backdrop-blur-md"
         style={{
           boxShadow: 'var(--shadow-card)',
         }}
@@ -84,9 +72,9 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
           }}
         />
 
-        {/* Cover image */}
+        {/* Cover image: the covers are drawn at 16:9, so this shape keeps their labels whole */}
         {post.image && (
-          <div className="relative aspect-[16/10] overflow-hidden border-b border-[rgb(var(--border)/0.5)]">
+          <div className="relative aspect-[16/9] overflow-hidden border-b border-[rgb(var(--border)/0.5)] lg:w-[44%] lg:shrink-0 lg:rounded-2xl lg:border">
             <motion.div
               className="absolute inset-0"
               variants={
@@ -109,15 +97,15 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
                 alt={imageAlt}
                 fill
                 className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1023px) 100vw, 420px"
               />
             </motion.div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgb(var(--surface-card))] via-transparent to-transparent opacity-60" />
+            <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-[rgb(var(--surface-card))] via-transparent to-transparent opacity-60 dark:block lg:dark:hidden" />
           </div>
         )}
 
         {/* Content */}
-        <div className="flex flex-1 flex-col p-7 sm:p-8">
+        <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7 lg:self-stretch lg:py-1 lg:pl-7 lg:pr-3">
           {/* Meta row */}
           <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-xs text-[rgb(var(--text-muted))]">
             {post.readingMinutes ? (
@@ -126,7 +114,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
           </div>
 
           {/* Title */}
-          <h3 className="mb-3 text-xl font-semibold leading-snug text-[rgb(var(--text-primary))] transition-colors duration-200 group-hover:text-[rgb(var(--accent))] sm:text-2xl">
+          <h3 className="mb-3 text-xl font-semibold leading-snug text-[rgb(var(--text-primary))] transition-colors duration-200 group-hover:text-[rgb(var(--accent))] sm:text-2xl lg:text-xl">
             {title}
           </h3>
 
@@ -145,9 +133,16 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
           )}
 
           {/* Excerpt */}
-          <p className="measure mb-6 flex-1 text-sm leading-relaxed text-[rgb(var(--text-secondary))] sm:text-base">
+          <p className="measure mb-5 flex-1 text-sm leading-relaxed text-[rgb(var(--text-secondary))] sm:text-base lg:text-[0.9375rem]">
             {excerpt}
           </p>
+
+          {/* Who the post is for: the quickest way to choose */}
+          {reader ? (
+            <p className="measure mb-5 border-l-2 border-[rgb(var(--accent)/0.5)] pl-3 text-sm leading-relaxed text-[rgb(var(--text-primary))]">
+              {reader}
+            </p>
+          ) : null}
 
           {/* CTA */}
           <div className="flex justify-end">

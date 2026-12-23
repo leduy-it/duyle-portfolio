@@ -1,0 +1,133 @@
+/* The reading column of a blog post. Phones first; sizes are in rem so they follow the site scale. */
+.post-body {
+  --post-gutter: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  color: rgb(var(--text-secondary));
+  overflow-wrap: break-word;
+}
+/* Text keeps a comfortable line; figures, tables and code may use the whole column. */
+.post-body > :is(p, h2, h3, ul, ol, blockquote) { max-width: 68ch; }
+.post-body > p { margin: 0 0 1.25em; text-wrap: pretty; }
+.post-body > :first-child { margin-top: 0; }
+
+.post-body > h2 {
+  margin: 3rem 0 1rem;
+  padding-left: 0.875rem;
+  border-left: 2px solid rgb(var(--accent));
+  color: rgb(var(--text-primary));
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.post-body > h3 {
+  margin: 2rem 0 0.75rem;
+  color: rgb(var(--text-primary));
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.post-body > :is(ul, ol) { margin: 0 0 1.5em; padding-left: 1.5rem; }
+.post-body > ul { list-style: disc; }
+.post-body > ol { list-style: decimal; padding-left: 2rem; }
+.post-body > :is(ul, ol) > li { margin-bottom: 0.625em; padding-left: 0.25rem; }
+.post-body > :is(ul, ol) > li::marker { color: rgb(var(--accent)); }
+
+.post-body > blockquote {
+  margin: 1.75rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid rgb(var(--border-muted));
+  font-style: italic;
+}
+
+.post-inline-code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3rem;
+  background: rgb(var(--surface-overlay));
+  color: rgb(var(--text-primary));
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.post-inline-strong { color: rgb(var(--text-primary)); font-weight: 600; }
+.post-inline-link { color: rgb(var(--accent)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.post-inline-link:hover { color: rgb(var(--accent-hover)); text-decoration-thickness: 2px; }
+.post-ref { color: rgb(var(--accent)); padding: 0.35em 0.1em; font-size: 0.875em; text-decoration: none; }
+.post-ref:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.post-body :is(a, [tabindex]):focus-visible, .post-contents :is(a, summary):focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 0.25rem; }
+
+/* Tables and code scroll inside their own box. The page never grows wider. */
+.post-scroll {
+  margin: 1.75rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid rgb(var(--border));
+  border-radius: 0.75rem;
+  letter-spacing: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border-muted)) transparent;
+  /* A soft edge shows on the side that still has something to scroll to. */
+  background:
+    linear-gradient(to right, rgb(var(--surface-card)) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, rgb(var(--surface-card)) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, rgb(var(--accent) / 0.2), transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(var(--accent) / 0.2), transparent) right / 0.75rem 100% no-repeat scroll,
+    rgb(var(--surface-card));
+}
+.post-scroll table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.post-scroll :is(th, td) { padding: 0.625rem 0.75rem; text-align: left; vertical-align: top; box-sizing: content-box; }
+.post-scroll th { color: rgb(var(--text-primary)); font-weight: 600; border-bottom: 1px solid rgb(var(--border-muted)); }
+.post-scroll tr + tr > td { border-top: 1px solid rgb(var(--border) / 0.7); }
+.post-scroll td:first-child { color: rgb(var(--text-primary)); }
+.post-scroll pre { width: max-content; min-width: 100%; margin: 0; padding: 1rem; font: inherit; font-size: 0.8125rem; line-height: 1.65; color: rgb(var(--text-primary)); tab-size: 2; }
+
+/* On a phone a figure uses the full width of the screen, so its labels are as large as they can be. */
+.post-figure {
+  margin: 2rem calc(-1 * var(--post-gutter));
+  border-block: 1px solid rgb(var(--border));
+  background: rgb(var(--surface-card));
+  letter-spacing: 0;
+}
+/* 2:1 holds the space while the file loads, then the figure's own shape is used. */
+.post-figure img { display: block; width: 100%; height: auto; aspect-ratio: auto 2 / 1; background: rgb(8 14 22); }
+.post-figure figcaption { padding: 0.875rem var(--post-gutter) 1rem; }
+.post-figure-read { font-size: 0.9375rem; line-height: 1.6; color: rgb(var(--text-secondary)); max-width: 68ch; }
+.post-figure-read b { color: rgb(var(--text-primary)); font-weight: 600; }
+.post-figure-source { font-size: 0.75rem; line-height: 1.6; color: rgb(var(--text-muted)); max-width: 80ch; }
+.post-figure-read + .post-figure-source { margin-top: 0.5rem; }
+
+.post-view { margin: 3rem 0; padding: 1.5rem 0; border-block: 1px solid rgb(var(--border)); }
+.post-view blockquote { margin: 0; max-width: 60ch; color: rgb(var(--text-primary)); font-size: 1.125rem; line-height: 1.7; text-wrap: pretty; }
+
+.post-references { margin-top: 3rem; }
+.post-references li { scroll-margin-top: 6rem; border-radius: 0.375rem; }
+.post-references li:target { background: rgb(var(--accent) / 0.1); box-shadow: 0 0 0 0.5rem rgb(var(--accent) / 0.1); }
+
+/* Contents: one closed line on a phone, an open list on wider screens. */
+.post-contents { margin-bottom: 2.5rem; border-block: 1px solid rgb(var(--border)); font-size: 0.875rem; line-height: 1.5; }
+.post-contents summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; cursor: pointer; list-style: none; color: rgb(var(--text-primary)); }
+.post-contents summary::-webkit-details-marker { display: none; }
+.post-contents summary::after { content: '+'; color: rgb(var(--accent)); font-size: 1.125rem; }
+.post-contents details[open] > summary::after { content: '−'; }
+.post-contents ol { padding-bottom: 0.5rem; }
+.post-contents li a { display: flex; gap: 0.75rem; padding: 0.7rem 0; color: rgb(var(--text-secondary)); }
+.post-contents li a:hover { color: rgb(var(--accent)); }
+.post-contents li a > span:first-child { color: rgb(var(--text-muted)); }
+.post-contents-wide { display: none; }
+
+@media (min-width: 768px) {
+  .post-body { font-size: 1.0625rem; }
+  .post-body > h2 { margin-top: 3.5rem; font-size: 1.75rem; }
+  .post-body > h3 { font-size: 1.25rem; }
+  .post-figure { margin: 2.5rem 0; border: 1px solid rgb(var(--border)); border-radius: 1rem; overflow: hidden; }
+  .post-view blockquote { font-size: 1.25rem; }
+  .post-contents { padding-block: 1.25rem; }
+  .post-contents details { display: none; }
+  .post-contents-wide { display: block; }
+  .post-contents ol { padding: 0.5rem 0 0; columns: 2; column-gap: 2rem; }
+  .post-contents li { break-inside: avoid; }
+  .post-contents li a { padding: 0.35rem 0; }
+}
