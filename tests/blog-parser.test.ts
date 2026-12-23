@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import test from 'node:test'
-import { parseInline, parsePost, plainText, safeHref, type Block, type Inline } from '../src/components/blog/parse-post'
+import { parseInline, parsePost, plainText, safeHref, viewPosition, type Block, type Inline } from '../src/components/blog/parse-post'
 import type { BlogPost } from '../src/components/blog/types'
 import posts from '../src/data/blog-posts.json'
 import { FIXTURE_POST } from './fixtures/blog-post'
@@ -101,6 +101,16 @@ test('anchors are read and unknown ones stay text', () => {
 
 test('Windows line ends and extra blank lines change nothing', () => {
   assert.deepEqual(parsePost('a\r\n\r\n\r\n- b\r\n- c\r\n'), parsePost('a\n\n- b\n- c'))
+})
+
+test('the view sits before the middle section, or before the references in a short post', () => {
+  const post = (sections: number, end = '\n\n[[REFERENCES]]') => parsePost('intro' + Array.from({ length: sections }, (_, i) => `\n\n## ${i + 1}\n\ntext`).join('') + end)
+  const heading = (sections: number) => {
+    const block = post(sections)[viewPosition(post(sections))]
+    return block.kind === 'h2' ? plainText(block.content) : block.kind
+  }
+  assert.deepEqual([2, 3, 4, 5, 6, 8].map(heading), ['references', 'references', '3', '3', '4', '5'])
+  assert.equal(viewPosition(post(1, '')), 3)
 })
 
 test('the fixture uses every kind of block', () => {

@@ -77,8 +77,11 @@
     linear-gradient(to left, rgb(var(--accent) / 0.2), transparent) right / 0.75rem 100% no-repeat scroll,
     rgb(var(--surface-card));
 }
-.post-scroll table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
-.post-scroll :is(th, td) { padding: 0.625rem 0.75rem; text-align: left; vertical-align: top; box-sizing: content-box; }
+.post-scroll table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.post-scroll :is(th, td) { padding: 0.625rem 0.5rem; text-align: left; vertical-align: top; box-sizing: content-box; }
+.post-scroll :is(th, td):first-child { padding-left: 0.75rem; }
+/* A name such as `close_price` is never cut in the middle. */
+.post-scroll td .post-inline-code { overflow-wrap: normal; }
 .post-scroll th { color: rgb(var(--text-primary)); font-weight: 600; border-bottom: 1px solid rgb(var(--border-muted)); }
 .post-scroll tr + tr > td { border-top: 1px solid rgb(var(--border) / 0.7); }
 .post-scroll td:first-child { color: rgb(var(--text-primary)); }
@@ -126,6 +129,8 @@
   .post-body > h2 { margin-top: 3.5rem; font-size: 1.75rem; }
   .post-body > h3 { font-size: 1.25rem; }
   .post-figure { margin: 2.5rem 0; border: 1px solid rgb(var(--border)); border-radius: 1rem; overflow: hidden; }
+  .post-scroll table { font-size: 0.875rem; }
+  .post-scroll :is(th, td) { padding-inline: 0.75rem; }
   .post-view blockquote { font-size: 1.25rem; }
   .post-contents { padding-block: 1.25rem; }
   .post-contents details { display: none; }

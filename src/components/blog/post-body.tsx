@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic'
 import type { Locale } from '@/lib/i18n'
 import type { LocaleKey } from '@/data/i18n-strings'
-import { parseInline, plainText, safeHref, type Block, type Inline } from './parse-post'
+import { parseInline, plainText, safeHref, viewPosition, type Block, type Inline } from './parse-post'
 import { PostInline } from './post-inline'
 import type { BlogPost, ChartMeta, Reference } from './types'
 
@@ -17,11 +17,10 @@ interface Props {
   t: Translate
 }
 
-/** The text of a post, block by block. His view comes just before the references, or last without them. */
+/** The text of a post, block by block, with the author's view between two of them. */
 export function PostBody({ post, blocks, locale, t }: Props) {
   const view = (locale === 'vi' && post.view_vi) || post.view_en
-  const referencesAt = blocks.findIndex((block) => block.kind === 'references')
-  const viewAt = referencesAt < 0 ? blocks.length : referencesAt
+  const viewAt = viewPosition(blocks)
   const viewNode = view ? <PostView key="view" text={view} label={t('blog.view')} index={viewAt} /> : null
 
   return (
@@ -72,8 +71,10 @@ function renderBlock(block: Block, key: number, reveal: Reveal, { post, locale, 
 }
 
 function PostTable({ head, rows, label, reveal }: { head: Inline[][]; rows: Inline[][][]; label: string; reveal: Reveal }) {
-  // Each column is at least as wide as its text, up to 16 characters. Long text wraps, numbers stay whole.
-  const widths = head.map((cell, column) => Math.min(16, Math.max(...[cell, ...rows.map((row) => row[column])].map((content) => plainText(content).length))))
+  // Each column is at least as wide as its text, up to a limit. With three or more columns the limit is lower,
+  // so the last one is still in view on a phone. Long text wraps and short numbers stay whole.
+  const limit = head.length > 2 ? 10 : 14
+  const widths = head.map((cell, column) => Math.min(limit, Math.max(...[cell, ...rows.map((row) => row[column])].map((content) => plainText(content).length))))
   return (
     <div className="post-scroll" role="region" aria-label={`${label}: ${head.map(plainText).filter(Boolean).join(', ')}`} tabIndex={0} {...reveal}>
       <table>

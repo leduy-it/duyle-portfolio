@@ -129,6 +129,18 @@ export function plainText(content: Inline[]): string {
     .trim()
 }
 
+/**
+ * Where the author's view is shown as a pull quote: before the middle `##` heading.
+ * Posts often end on the same thought, so a quote at the end would say it twice in a row.
+ * A post with fewer than four sections shows it before the references, or last.
+ */
+export function viewPosition(blocks: Block[]): number {
+  const sections = blocks.flatMap((block, index) => (block.kind === 'h2' ? [index] : []))
+  if (sections.length >= 4) return sections[Math.floor(sections.length / 2)]
+  const references = blocks.findIndex((block) => block.kind === 'references')
+  return references < 0 ? blocks.length : references
+}
+
 /** Splits a table row. A bar inside `code` or written `\|` stays in its cell. */
 function cells(line: string): string[] {
   const row = line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '')

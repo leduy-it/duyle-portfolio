@@ -27,7 +27,7 @@ Fields without a language suffix are English, and `_vi` holds the Vietnamese. Fi
 | `excerpt`*, `excerpt_vi` | One or two sentences for the list and search results |
 | `reader_en`, `reader_vi` | One sentence: who it is for and what they will be able to do. Shown under the title and in the list |
 | `key_takeaways_en`, `key_takeaways_vi` | Three actions or rules, at most 22 words each. Shown before the text |
-| `view_en`, `view_vi` | Your view in two or three sentences. Shown as a quote just before the references |
+| `view_en`, `view_vi` | Your view in two or three sentences. Shown as a pull quote before the middle `##` heading, or before the references when there are fewer than four |
 | `content`*, `content_vi` | The text, in the format below |
 | `charts` | One entry per figure, see "Figures" |
 | `references` | The sources, in the order they are numbered |

@@ -344,7 +344,7 @@ export function BlogPostView({ post, prevPost, nextPost }: Props) {
                     }}
                   >
                     <span className="text-xs uppercase tracking-wider">{t('blog.prev')}</span>
-                    <span className="line-clamp-2 text-xs leading-snug text-[rgb(var(--text-secondary))] group-hover:text-[rgb(var(--accent))]">
+                    <span className="line-clamp-4 text-xs leading-snug text-[rgb(var(--text-secondary))] group-hover:text-[rgb(var(--accent))]">
                       {pickLocalized(prevPost as unknown as Record<string, unknown>, 'title', locale)}
                     </span>
                   </motion.div>
@@ -369,7 +369,7 @@ export function BlogPostView({ post, prevPost, nextPost }: Props) {
                     }}
                   >
                     <span className="text-xs uppercase tracking-wider">{t('blog.next')}</span>
-                    <span className="line-clamp-2 text-xs leading-snug text-[rgb(var(--text-secondary))] group-hover:text-[rgb(var(--accent))]">
+                    <span className="line-clamp-4 text-xs leading-snug text-[rgb(var(--text-secondary))] group-hover:text-[rgb(var(--accent))]">
                       {pickLocalized(nextPost as unknown as Record<string, unknown>, 'title', locale)}
                     </span>
                   </motion.div>
