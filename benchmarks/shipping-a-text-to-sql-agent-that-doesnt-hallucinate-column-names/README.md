@@ -60,8 +60,8 @@ Number of faults each check stops on its own.
 
 ## Limits
 
-- I chose the faults. The counts show what a check can see. They are not the rate at which any model makes these mistakes.
-- I also wrote the rules and the correct queries, so zero false alarms says little about other schemas.
+- The faults were chosen by hand. The counts show what a check can see. They are not the rate at which any model makes these mistakes.
+- The same hand wrote the rules and the correct queries, so zero false alarms says little about other schemas.
 - The schema is small and clean, with every key declared. A real one is not.
 - SQLite is lenient. Other databases reject some of these queries, for example a name in double quotes that does not exist.
 - The result check needs someone, or something, to state the expected shape for each question.
