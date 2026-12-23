@@ -1,0 +1,26 @@
+.growtrics-scenes { display: grid; gap: 22px; justify-items: center; }
+.growtrics-scenes figure { display: grid; justify-items: center; margin: 0; }
+.pixel-scene {
+  display: block;
+  width: 288px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 24px;
+  background: #0b1520;
+  box-shadow: 0 0 0 1px rgb(var(--border)), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  image-rendering: pixelated;
+}
+.pixel-scene[data-scene='talotrace'] { border-radius: 20px; }
+.scene-toggle {
+  display: block;
+  min-height: 44px;
+  margin: 4px 0 -12px;
+  padding: 0 24px;
+  font: 500 13px/1 var(--font-mono, ui-monospace, monospace);
+  color: rgb(var(--text-secondary));
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.scene-toggle:hover { color: rgb(var(--text-primary)); }
+@media (prefers-reduced-motion: reduce) { .scene-toggle { display: none; } }

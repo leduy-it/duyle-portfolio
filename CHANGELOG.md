@@ -2,6 +2,13 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.15.0 · 2026-12-23 · Two stories in pixels
+
+- The Growtrics card on the experience page now tells the work in two live pixel scenes, drawn by hand in code.
+- Growtrics: Duy photographs an exam page. It is read line by line, a wrong answer is crossed out, five question cards join the syllabus, and a lesson shows the slope and points back to the card it quotes. Gracie follows along in the outfit you picked.
+- Talotrace: three testers walk through the same shop on a phone, a tablet and a browser. One finds a total charged twice, the report reaches Gracie, she sends a patch, and the run repeats until all three are green.
+- One scene plays at a time, a button pauses both, and with reduced motion they stay finished pictures.
+
 ## v2.14.0 · 2026-12-22 · Gracie's full evolution
 
 - The Evolution Studio on the pets page now shows all five of Gracie's forms. Before, it listed only the first one. Preview any of them, then set it as your companion: she wears it on every page.
