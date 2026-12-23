@@ -1,0 +1,963 @@
+{
+  "machine": "arm64, macOS 27.0",
+  "table": [
+    {
+      "language_correction": false,
+      "damage": "clean",
+      "step": 0,
+      "pages": 12,
+      "letter_error": [
+        0.1,
+        0.0,
+        0.2
+      ],
+      "mark_error": [
+        0.6,
+        0.2,
+        1.0
+      ],
+      "full_cer": [
+        0.2,
+        0.1,
+        0.4
+      ],
+      "marks_scored": 1208,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 7,
+      "mark_lost": 0
+    },
+    {
+      "language_correction": false,
+      "damage": "blur",
+      "step": 2,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mark_error": [
+        4.0,
+        2.1,
+        5.7
+      ],
+      "full_cer": [
+        0.9,
+        0.5,
+        1.4
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 48,
+      "mark_lost": 15
+    },
+    {
+      "language_correction": false,
+      "damage": "blur",
+      "step": 3,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        7.8,
+        4.1,
+        11.9
+      ],
+      "full_cer": [
+        1.9,
+        1.0,
+        3.1
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 95,
+      "mark_lost": 12
+    },
+    {
+      "language_correction": false,
+      "damage": "blur",
+      "step": 4,
+      "pages": 12,
+      "letter_error": [
+        0.2,
+        0.1,
+        0.4
+      ],
+      "mark_error": [
+        14.3,
+        9.3,
+        20.1
+      ],
+      "full_cer": [
+        3.6,
+        2.4,
+        5.0
+      ],
+      "marks_scored": 1209,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 173,
+      "mark_lost": 23
+    },
+    {
+      "language_correction": false,
+      "damage": "blur",
+      "step": 5,
+      "pages": 12,
+      "letter_error": [
+        1.2,
+        0.6,
+        1.9
+      ],
+      "mark_error": [
+        19.6,
+        14.9,
+        25.0
+      ],
+      "full_cer": [
+        5.9,
+        4.4,
+        7.5
+      ],
+      "marks_scored": 1191,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 233,
+      "mark_lost": 38
+    },
+    {
+      "language_correction": false,
+      "damage": "blur",
+      "step": 6,
+      "pages": 12,
+      "letter_error": [
+        20.6,
+        7.4,
+        37.4
+      ],
+      "mark_error": [
+        32.0,
+        23.4,
+        44.3
+      ],
+      "full_cer": [
+        26.4,
+        13.6,
+        41.7
+      ],
+      "marks_scored": 933,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 299,
+      "mark_lost": 102
+    },
+    {
+      "language_correction": false,
+      "damage": "resolution",
+      "step": 150,
+      "pages": 12,
+      "letter_error": [
+        0.1,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        0.7,
+        0.2,
+        1.4
+      ],
+      "full_cer": [
+        0.2,
+        0.1,
+        0.4
+      ],
+      "marks_scored": 1211,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 9,
+      "mark_lost": 3
+    },
+    {
+      "language_correction": false,
+      "damage": "resolution",
+      "step": 100,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mark_error": [
+        2.3,
+        1.1,
+        3.6
+      ],
+      "full_cer": [
+        0.5,
+        0.3,
+        0.9
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 28,
+      "mark_lost": 7
+    },
+    {
+      "language_correction": false,
+      "damage": "resolution",
+      "step": 75,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        7.6,
+        4.7,
+        10.4
+      ],
+      "full_cer": [
+        1.8,
+        1.2,
+        2.5
+      ],
+      "marks_scored": 1211,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 92,
+      "mark_lost": 25
+    },
+    {
+      "language_correction": false,
+      "damage": "resolution",
+      "step": 60,
+      "pages": 12,
+      "letter_error": [
+        0.1,
+        0.0,
+        0.2
+      ],
+      "mark_error": [
+        12.6,
+        7.9,
+        18.2
+      ],
+      "full_cer": [
+        3.1,
+        1.9,
+        4.5
+      ],
+      "marks_scored": 1210,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 153,
+      "mark_lost": 25
+    },
+    {
+      "language_correction": false,
+      "damage": "resolution",
+      "step": 50,
+      "pages": 12,
+      "letter_error": [
+        0.9,
+        0.4,
+        1.4
+      ],
+      "mark_error": [
+        17.3,
+        11.4,
+        23.5
+      ],
+      "full_cer": [
+        5.0,
+        3.3,
+        7.0
+      ],
+      "marks_scored": 1194,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 207,
+      "mark_lost": 34
+    },
+    {
+      "language_correction": false,
+      "damage": "noise",
+      "step": 40,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        1.0,
+        0.4,
+        1.6
+      ],
+      "full_cer": [
+        0.3,
+        0.1,
+        0.4
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 12,
+      "mark_lost": 2
+    },
+    {
+      "language_correction": false,
+      "damage": "noise",
+      "step": 80,
+      "pages": 12,
+      "letter_error": [
+        0.1,
+        0.0,
+        0.2
+      ],
+      "mark_error": [
+        4.4,
+        2.6,
+        6.2
+      ],
+      "full_cer": [
+        1.2,
+        0.8,
+        1.6
+      ],
+      "marks_scored": 1209,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 53,
+      "mark_lost": 19
+    },
+    {
+      "language_correction": false,
+      "damage": "noise",
+      "step": 120,
+      "pages": 12,
+      "letter_error": [
+        0.5,
+        0.3,
+        0.7
+      ],
+      "mark_error": [
+        13.4,
+        10.4,
+        16.4
+      ],
+      "full_cer": [
+        3.8,
+        2.9,
+        4.6
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 163,
+      "mark_lost": 40
+    },
+    {
+      "language_correction": false,
+      "damage": "noise",
+      "step": 160,
+      "pages": 12,
+      "letter_error": [
+        3.0,
+        1.7,
+        4.3
+      ],
+      "mark_error": [
+        26.0,
+        19.9,
+        32.0
+      ],
+      "full_cer": [
+        9.3,
+        6.9,
+        12.1
+      ],
+      "marks_scored": 1194,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 311,
+      "mark_lost": 95
+    },
+    {
+      "language_correction": false,
+      "damage": "noise",
+      "step": 200,
+      "pages": 12,
+      "letter_error": [
+        12.5,
+        5.4,
+        21.1
+      ],
+      "mark_error": [
+        40.2,
+        33.0,
+        48.7
+      ],
+      "full_cer": [
+        21.4,
+        13.4,
+        30.3
+      ],
+      "marks_scored": 1087,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 437,
+      "mark_lost": 172
+    },
+    {
+      "language_correction": true,
+      "damage": "clean",
+      "step": 0,
+      "pages": 12,
+      "letter_error": [
+        0.2,
+        0.0,
+        0.4
+      ],
+      "mark_error": [
+        0.6,
+        0.2,
+        1.0
+      ],
+      "full_cer": [
+        0.3,
+        0.1,
+        0.5
+      ],
+      "marks_scored": 1208,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 7,
+      "mark_lost": 0
+    },
+    {
+      "language_correction": true,
+      "damage": "blur",
+      "step": 2,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mark_error": [
+        4.0,
+        2.1,
+        5.8
+      ],
+      "full_cer": [
+        0.9,
+        0.5,
+        1.4
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 48,
+      "mark_lost": 15
+    },
+    {
+      "language_correction": true,
+      "damage": "blur",
+      "step": 3,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        7.8,
+        4.1,
+        12.4
+      ],
+      "full_cer": [
+        1.9,
+        1.0,
+        2.9
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 95,
+      "mark_lost": 12
+    },
+    {
+      "language_correction": true,
+      "damage": "blur",
+      "step": 4,
+      "pages": 12,
+      "letter_error": [
+        0.2,
+        0.1,
+        0.4
+      ],
+      "mark_error": [
+        14.3,
+        9.1,
+        19.9
+      ],
+      "full_cer": [
+        3.6,
+        2.4,
+        5.0
+      ],
+      "marks_scored": 1209,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 173,
+      "mark_lost": 23
+    },
+    {
+      "language_correction": true,
+      "damage": "blur",
+      "step": 5,
+      "pages": 12,
+      "letter_error": [
+        1.1,
+        0.5,
+        1.8
+      ],
+      "mark_error": [
+        19.7,
+        14.8,
+        24.9
+      ],
+      "full_cer": [
+        5.9,
+        4.5,
+        7.5
+      ],
+      "marks_scored": 1194,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 235,
+      "mark_lost": 39
+    },
+    {
+      "language_correction": true,
+      "damage": "blur",
+      "step": 6,
+      "pages": 12,
+      "letter_error": [
+        20.4,
+        7.6,
+        37.6
+      ],
+      "mark_error": [
+        32.3,
+        22.7,
+        44.3
+      ],
+      "full_cer": [
+        26.3,
+        13.4,
+        42.1
+      ],
+      "marks_scored": 939,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 303,
+      "mark_lost": 103
+    },
+    {
+      "language_correction": true,
+      "damage": "resolution",
+      "step": 150,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        0.7,
+        0.2,
+        1.3
+      ],
+      "full_cer": [
+        0.2,
+        0.1,
+        0.4
+      ],
+      "marks_scored": 1211,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 9,
+      "mark_lost": 3
+    },
+    {
+      "language_correction": true,
+      "damage": "resolution",
+      "step": 100,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mark_error": [
+        2.4,
+        1.1,
+        3.7
+      ],
+      "full_cer": [
+        0.6,
+        0.3,
+        0.9
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 29,
+      "mark_lost": 7
+    },
+    {
+      "language_correction": true,
+      "damage": "resolution",
+      "step": 75,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        7.6,
+        4.7,
+        10.4
+      ],
+      "full_cer": [
+        1.8,
+        1.2,
+        2.5
+      ],
+      "marks_scored": 1211,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 92,
+      "mark_lost": 25
+    },
+    {
+      "language_correction": true,
+      "damage": "resolution",
+      "step": 60,
+      "pages": 12,
+      "letter_error": [
+        0.1,
+        0.0,
+        0.2
+      ],
+      "mark_error": [
+        12.6,
+        7.8,
+        18.0
+      ],
+      "full_cer": [
+        3.1,
+        1.9,
+        4.5
+      ],
+      "marks_scored": 1210,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 153,
+      "mark_lost": 25
+    },
+    {
+      "language_correction": true,
+      "damage": "resolution",
+      "step": 50,
+      "pages": 12,
+      "letter_error": [
+        0.9,
+        0.4,
+        1.4
+      ],
+      "mark_error": [
+        17.4,
+        11.9,
+        23.6
+      ],
+      "full_cer": [
+        5.0,
+        3.3,
+        6.9
+      ],
+      "marks_scored": 1195,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 208,
+      "mark_lost": 34
+    },
+    {
+      "language_correction": true,
+      "damage": "noise",
+      "step": 40,
+      "pages": 12,
+      "letter_error": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "mark_error": [
+        1.0,
+        0.4,
+        1.6
+      ],
+      "full_cer": [
+        0.3,
+        0.1,
+        0.4
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 12,
+      "mark_lost": 2
+    },
+    {
+      "language_correction": true,
+      "damage": "noise",
+      "step": 80,
+      "pages": 12,
+      "letter_error": [
+        0.1,
+        0.0,
+        0.3
+      ],
+      "mark_error": [
+        4.4,
+        2.5,
+        6.2
+      ],
+      "full_cer": [
+        1.2,
+        0.8,
+        1.6
+      ],
+      "marks_scored": 1209,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 53,
+      "mark_lost": 19
+    },
+    {
+      "language_correction": true,
+      "damage": "noise",
+      "step": 120,
+      "pages": 12,
+      "letter_error": [
+        0.5,
+        0.3,
+        0.6
+      ],
+      "mark_error": [
+        13.4,
+        10.5,
+        16.3
+      ],
+      "full_cer": [
+        3.7,
+        3.0,
+        4.6
+      ],
+      "marks_scored": 1212,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 163,
+      "mark_lost": 40
+    },
+    {
+      "language_correction": true,
+      "damage": "noise",
+      "step": 160,
+      "pages": 12,
+      "letter_error": [
+        3.0,
+        1.8,
+        4.3
+      ],
+      "mark_error": [
+        26.1,
+        20.3,
+        32.5
+      ],
+      "full_cer": [
+        9.3,
+        6.7,
+        12.0
+      ],
+      "marks_scored": 1195,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 312,
+      "mark_lost": 95
+    },
+    {
+      "language_correction": true,
+      "damage": "noise",
+      "step": 200,
+      "pages": 12,
+      "letter_error": [
+        11.8,
+        5.1,
+        19.4
+      ],
+      "mark_error": [
+        40.3,
+        32.9,
+        49.0
+      ],
+      "full_cer": [
+        20.9,
+        13.1,
+        29.9
+      ],
+      "marks_scored": 1094,
+      "marked_in_truth": 1212,
+      "chars": 5096,
+      "mark_errors": 441,
+      "mark_lost": 177
+    }
+  ],
+  "most_common_mark_errors": {
+    "without_correction": [
+      [
+        "đ→d",
+        114
+      ],
+      [
+        "ồ→ỗ",
+        98
+      ],
+      [
+        "ư→u",
+        89
+      ],
+      [
+        "ả→á",
+        75
+      ],
+      [
+        "ấ→ầ",
+        53
+      ],
+      [
+        "ạ→a",
+        50
+      ],
+      [
+        "ế→ê",
+        49
+      ],
+      [
+        "ế→ề",
+        41
+      ],
+      [
+        "ơ→o",
+        40
+      ],
+      [
+        "ả→à",
+        40
+      ],
+      [
+        "ể→ề",
+        40
+      ],
+      [
+        "ổ→ố",
+        40
+      ],
+      [
+        "ì→i",
+        39
+      ],
+      [
+        "ề→ê",
+        37
+      ],
+      [
+        "ệ→ê",
+        35
+      ]
+    ],
+    "with_correction": [
+      [
+        "đ→d",
+        115
+      ],
+      [
+        "ồ→ỗ",
+        98
+      ],
+      [
+        "ư→u",
+        90
+      ],
+      [
+        "ả→á",
+        75
+      ],
+      [
+        "ấ→ầ",
+        53
+      ],
+      [
+        "ạ→a",
+        51
+      ],
+      [
+        "ế→ê",
+        49
+      ],
+      [
+        "ơ→o",
+        41
+      ],
+      [
+        "ế→ề",
+        41
+      ],
+      [
+        "ả→à",
+        40
+      ],
+      [
+        "ổ→ố",
+        40
+      ],
+      [
+        "ể→ề",
+        39
+      ],
+      [
+        "ì→i",
+        39
+      ],
+      [
+        "ề→ê",
+        37
+      ],
+      [
+        "ệ→ê",
+        35
+      ]
+    ]
+  }
+}
