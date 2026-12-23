@@ -26,6 +26,8 @@ export function px(c: Ctx, x: number, y: number, w: number, h: number, fill: str
 }
 /** A panel with its corner pixels cut. */
 export function box(c: Ctx, x: number, y: number, w: number, h: number, fill: string, cut = 2, alpha = 1) {
+  // Rounded once, so the three strips always meet.
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h)
   px(c, x + cut, y, w - 2 * cut, cut, fill, alpha)
   px(c, x, y + cut, w, h - 2 * cut, fill, alpha)
   px(c, x + cut, y + h - cut, w - 2 * cut, cut, fill, alpha)

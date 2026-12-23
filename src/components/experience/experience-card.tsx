@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { OrgLogo, TalotraceNote, MascotTag } from './org-logo'
-import { GrowtricsScenes } from './scenes/pixel-scene'
+import { GrowtricsScenes, ScenesToggle } from './scenes/pixel-scene'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -563,7 +563,7 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
   const scenes = entry.slug === 'growtrics'
   const missionsToShow = locale === 'vi' && entry.missions_vi ? entry.missions_vi : entry.missions
 
-  return (
+  const card = (
     <MotionLink
       href={`/experience/${entry.slug}`}
       aria-label={`View experience entry ${entry.id} — ${title} at ${entry.company}`}
@@ -601,7 +601,7 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
       <div className={`relative grid gap-0 ${scenes ? 'lg:grid-cols-[352px_minmax(0,1fr)]' : 'lg:grid-cols-[260px_minmax(0,1fr)]'}`}>
         <div className={`flex flex-col items-center justify-center border-b border-[rgb(var(--border)/0.85)] px-6 py-8 lg:border-b-0 lg:border-r ${scenes ? 'lg:px-8 lg:py-9' : 'lg:px-10 lg:py-10'}`}>
           {scenes ? (
-            <GrowtricsScenes vi={locale === 'vi'}><MascotTag id={entry.slug} vi={locale === 'vi'} /></GrowtricsScenes>
+            <GrowtricsScenes vi={locale === 'vi'} />
           ) : shouldReduceMotion ? (
             <ExperienceLogo entry={entry} title={title} size="featured" />
           ) : (
@@ -676,6 +676,13 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
       </div>
       <CornerCrosshairs />
     </MotionLink>
+  )
+  if (!scenes) return card
+  return (
+    <div>
+      {card}
+      <ScenesToggle vi={locale === 'vi'} />
+    </div>
   )
 }
 
