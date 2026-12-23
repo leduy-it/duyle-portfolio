@@ -118,8 +118,11 @@
 .post-contents li a > span:first-child { color: rgb(var(--text-muted)); }
 .post-contents-wide { display: none; }
 
+/* The page padding grows here, so the figures reach the edge of the screen with it. */
+@media (min-width: 640px) { .post-body { --post-gutter: 2rem; } }
+
 @media (min-width: 768px) {
-  .post-body { font-size: 1.0625rem; }
+  .post-body { --post-gutter: 1.25rem; font-size: 1.0625rem; }
   .post-body > h2 { margin-top: 3.5rem; font-size: 1.75rem; }
   .post-body > h3 { font-size: 1.25rem; }
   .post-figure { margin: 2.5rem 0; border: 1px solid rgb(var(--border)); border-radius: 1rem; overflow: hidden; }
