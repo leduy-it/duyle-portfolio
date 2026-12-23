@@ -1,0 +1,13 @@
+.growtrics-scenes { display: grid; gap: 22px; justify-items: center; }
+.growtrics-scenes figure { display: grid; justify-items: center; margin: 0; }
+.pixel-scene {
+  display: block;
+  width: 288px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 24px;
+  background: #0b1520;
+  box-shadow: 0 0 0 1px rgb(var(--border)), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  image-rendering: pixelated;
+}
+.pixel-scene[data-scene='talotrace'] { border-radius: 20px; }

@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { OrgLogo, TalotraceNote, MascotTag } from './org-logo'
+import { GrowtricsScenes } from './scenes/pixel-scene'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -559,6 +560,7 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
   const { locale, t } = useLocale()
   const shouldReduceMotion = useReducedMotion()
   const title = pickLocalized(entry as unknown as Record<string, unknown>, 'title', locale)
+  const scenes = entry.slug === 'growtrics'
   const missionsToShow = locale === 'vi' && entry.missions_vi ? entry.missions_vi : entry.missions
 
   return (
@@ -596,9 +598,11 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
         </div>
       </div>
 
-      <div className="relative grid gap-0 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <div className="flex flex-col items-center justify-center border-b border-[rgb(var(--border)/0.85)] px-6 py-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
-          {shouldReduceMotion ? (
+      <div className={`relative grid gap-0 ${scenes ? 'lg:grid-cols-[352px_minmax(0,1fr)]' : 'lg:grid-cols-[260px_minmax(0,1fr)]'}`}>
+        <div className={`flex flex-col items-center justify-center border-b border-[rgb(var(--border)/0.85)] px-6 py-8 lg:border-b-0 lg:border-r ${scenes ? 'lg:px-8 lg:py-9' : 'lg:px-10 lg:py-10'}`}>
+          {scenes ? (
+            <GrowtricsScenes vi={locale === 'vi'}><MascotTag id={entry.slug} vi={locale === 'vi'} /></GrowtricsScenes>
+          ) : shouldReduceMotion ? (
             <ExperienceLogo entry={entry} title={title} size="featured" />
           ) : (
             <motion.div
@@ -608,7 +612,7 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
               <ExperienceLogo entry={entry} title={title} size="featured" />
             </motion.div>
           )}
-          <MascotTag id={entry.slug} vi={locale === 'vi'} />
+          {scenes ? null : <MascotTag id={entry.slug} vi={locale === 'vi'} />}
         </div>
 
         <div className="flex flex-col px-6 py-7 sm:px-8 sm:py-8">
@@ -629,6 +633,11 @@ function FeaturedCard({ entry }: { entry: ExperienceEntry }) {
           {missionsToShow.length > 0 ? (
             <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-[rgb(var(--text-secondary))]">
               {missionsToShow[0]}
+            </p>
+          ) : null}
+          {scenes && missionsToShow[2] ? (
+            <p className="mt-3 hidden max-w-2xl font-mono text-sm leading-relaxed text-[rgb(var(--text-secondary))] lg:block">
+              {missionsToShow[2]}
             </p>
           ) : null}
 
