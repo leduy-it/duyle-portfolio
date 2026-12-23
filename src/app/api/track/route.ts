@@ -3,7 +3,7 @@ import crypto from 'node:crypto'
 import { sameOrigin } from '@/lib/server/redis'
 import { isBotUA } from '@/lib/tracking/bot-filter'
 import { appendEvent, getSalt, hashIdentity, rateLimitOk, TrackEvent } from '@/lib/tracking/store'
-import { isAdminRequest } from '@/lib/tracking/admin-auth'
+import { isOwnerRequest } from '@/lib/tracking/admin-auth'
 import { lifeHighlights, lifeStories } from '@/data/life-stories'
 
 export const runtime = 'nodejs'
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     if (!sameOrigin(req)) return NextResponse.json({ error: 'invalid_origin' }, { status: 403 })
     if (Number(req.headers.get('content-length')) > 4096)
       return NextResponse.json({ error: 'too_large' }, { status: 413 })
-    if (req.headers.get('x-admin-self') === '1' && (await isAdminRequest())) {
+    if (req.headers.get('x-admin-self') === '1' && (await isOwnerRequest())) {
       return NextResponse.json({ ok: true, skipped: 'admin' })
     }
 

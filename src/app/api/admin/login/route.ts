@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { adminConfigured, buildAdminCookie, passphraseMatches } from '@/lib/tracking/admin-auth'
+import { adminConfigured, buildAdminCookie, roleFor } from '@/lib/tracking/admin-auth'
 import { allowRequest, requestIdentity, sameOrigin, redisConfigured } from '@/lib/server/redis'
 export const runtime = 'nodejs'
 export async function POST(req: NextRequest) {
@@ -19,10 +19,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: 'bad_request' }, { status: 400 })
     const body = JSON.parse(raw),
       provided = typeof body?.passphrase === 'string' ? body.passphrase : ''
-    if (!passphraseMatches(provided))
+    const role = roleFor(provided)
+    if (!role)
       return NextResponse.json({ ok: false, error: 'wrong_passphrase' }, { status: 401 })
-    const cookie = buildAdminCookie(),
-      res = NextResponse.json({ ok: true })
+    const cookie = buildAdminCookie(role),
+      res = NextResponse.json({ ok: true, role })
     res.cookies.set(cookie.name, cookie.value, {
       httpOnly: true,
       sameSite: 'lax',

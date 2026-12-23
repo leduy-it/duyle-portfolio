@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { isAdminRequest } from '@/lib/tracking/admin-auth'
+import { isOwnerRequest } from '@/lib/tracking/admin-auth'
 import { buildSummary, RangeKey } from '@/lib/tracking/aggregate'
 
 export const runtime = 'nodejs'
@@ -10,7 +10,7 @@ function parseRange(input: string | null): RangeKey {
 }
 
 export async function GET(req: NextRequest) {
-  if (!(await isAdminRequest())) {
+  if (!(await isOwnerRequest())) {
     return NextResponse.json({ error: 'Not Found' }, { status: 404 })
   }
   try {

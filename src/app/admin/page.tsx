@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { isAdminRequest } from '@/lib/tracking/admin-auth'
+import { adminRole } from '@/lib/tracking/admin-auth'
 import { buildSummary } from '@/lib/tracking/aggregate'
 import { AdminDashboard } from './dashboard'
 import { readEventPage, trackingStorageKind } from '@/lib/tracking/store'
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 }
 
 export default async function AdminPage() {
-  if (!(await isAdminRequest())) {
+  const role = await adminRole()
+  if (!role) {
     notFound()
   }
   const result = await Promise.all([buildSummary({ range: '7d' }), readEventPage(1, 50)]).catch(
@@ -44,6 +45,7 @@ export default async function AdminPage() {
       initialSummary={result[0]}
       initialEventPage={result[1]}
       storageKind={trackingStorageKind()}
+      canReadConversations={role === 'admin'}
     />
   )
 }
