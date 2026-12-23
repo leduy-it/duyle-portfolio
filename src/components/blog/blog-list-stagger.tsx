@@ -2,31 +2,17 @@
 
 import BlogPostCard from '@/components/blog/blog-post-card'
 import { useLocale } from '@/lib/i18n'
-
-interface BlogPost {
-  title: string
-  title_vi?: string
-  slug: string
-  date: string
-  excerpt: string
-  excerpt_vi?: string
-  image?: string
-  imageAlt?: string
-  imageAlt_vi?: string
-  tags?: string[]
-  readingMinutes?: number
-}
+import type { BlogPostSummary } from './types'
 
 interface BlogListStaggerProps {
-  posts: BlogPost[]
+  posts: BlogPostSummary[]
 }
-
 
 export default function BlogListStagger({ posts }: BlogListStaggerProps) {
   const { locale } = useLocale()
 
   return (
-    <div className="relative mx-auto max-w-[1080px] space-y-14 md:space-y-20">
+    <div className="relative mx-auto max-w-[1080px] space-y-10 md:space-y-12">
       <div className="pointer-events-none absolute bottom-12 left-[11px] top-5 hidden w-px bg-[rgb(var(--border))] md:block" aria-hidden="true" />
       {posts.map((post, index) => (
         <div
