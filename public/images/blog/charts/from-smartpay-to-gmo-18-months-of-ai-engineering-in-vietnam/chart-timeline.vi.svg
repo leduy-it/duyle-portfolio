@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="title">Hai công việc AI engineer, từ tháng 3/2024 đến tháng 11/2025</title>
+  <desc id="desc">SmartPay, tháng 3 đến tháng 8/2024: phát hiện gian lận và đọc hợp đồng. GMO-Z.com RUNSYSTEM, tháng 8/2024 đến tháng 11/2025: OCR tiếng Việt và tiếng Nhật, bóc tách tài liệu và Text-to-SQL.</desc>
+  <rect width="720" height="360" fill="#080e16"/>
+  <line x1="36" y1="24" x2="36" y2="312" stroke="#404e5e" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <text x="36" y="344" font-size="22" font-weight="400" fill="#c4ccd6" text-anchor="start">T1/2024</text>
+  <line x1="198" y1="24" x2="198" y2="312" stroke="#404e5e" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <text x="198" y="344" font-size="22" font-weight="400" fill="#c4ccd6" text-anchor="middle">T7</text>
+  <line x1="360" y1="24" x2="360" y2="312" stroke="#404e5e" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <text x="360" y="344" font-size="22" font-weight="400" fill="#c4ccd6" text-anchor="middle">T1/2025</text>
+  <line x1="522" y1="24" x2="522" y2="312" stroke="#404e5e" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <text x="522" y="344" font-size="22" font-weight="400" fill="#c4ccd6" text-anchor="middle">T7</text>
+  <rect x="258" y="58" width="420" height="56" fill="#080e16"/>
+  <rect x="86" y="20" width="140" height="34" fill="#080e16"/>
+  <rect x="222" y="140" width="340" height="36" fill="#080e16"/>
+  <rect x="222" y="234" width="460" height="58" fill="#080e16"/>
+  <text x="90" y="46" font-size="28" font-weight="700" fill="#ff9933" text-anchor="start">SmartPay</text>
+  <rect x="90" y="60" width="162" height="44" rx="6" fill="#ff9933"/>
+  <text x="171" y="90" font-size="22" font-weight="700" fill="#080e16" text-anchor="middle">T3 – T8</text>
+  <text x="266" y="78" font-size="22" font-weight="400" fill="#e8eaed" text-anchor="start">Fraud detection real-time,</text>
+  <text x="266" y="106" font-size="22" font-weight="400" fill="#e8eaed" text-anchor="start">đọc hợp đồng merchant</text>
+  <text x="225" y="168" font-size="28" font-weight="700" fill="#66fcf1" text-anchor="start">GMO-Z.com RUNSYSTEM</text>
+  <rect x="225" y="182" width="432" height="44" rx="6" fill="#66fcf1"/>
+  <text x="441" y="212" font-size="22" font-weight="700" fill="#080e16" text-anchor="middle">T8/2024 – T11/2025</text>
+  <text x="225" y="256" font-size="22" font-weight="400" fill="#e8eaed" text-anchor="start">OCR tiếng Việt và tiếng Nhật,</text>
+  <text x="225" y="284" font-size="22" font-weight="400" fill="#e8eaed" text-anchor="start">bóc tách tài liệu, Text-to-SQL</text>
+</svg>
