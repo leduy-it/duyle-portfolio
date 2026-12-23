@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+<title id="t">Một câu hỏi, bốn lựa chọn mà câu query phải làm đúng</title>
+<desc id="d">Câu hỏi nói giá đóng cửa: cột đúng là close_price, dễ nhầm sang last_price. Mỗi ngân hàng: giá trị lọc là Banking, không phải Banks. Quý trước: từ 1/10 đến 31/12, không phải 90 phiên cuối. Câu hỏi không nói cách nối bảng giá với bảng công ty: đúng là join theo ticker, sai là quên join.</desc>
+<rect width="720" height="360" fill="#081a22"/>
+<g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<text x="24" y="36" font-size="20" fill="#b4ccc9" font-weight="500" text-anchor="start">Câu hỏi nói</text>
+<text x="224" y="36" font-size="22" fill="#5fd9c4" font-weight="700" text-anchor="start">Đúng</text>
+<text x="470" y="36" font-size="22" fill="#ff8f7d" font-weight="700" text-anchor="start">Dễ nhầm</text>
+<text x="24" y="95" font-size="24" fill="#f2f6f1" font-weight="700" text-anchor="start">giá đóng cửa</text>
+<rect x="224" y="56" width="228" height="60" rx="8" fill="#0f3a38" stroke="#5fd9c4" stroke-width="2"/>
+<path d="M238 87l6 7l11 -14" fill="none" stroke="#5fd9c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="94" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">close_price</text>
+<rect x="470" y="56" width="226" height="60" rx="8" fill="#2c1719" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M484 79l14 14m0 -14l-14 14" fill="none" stroke="#ff8f7d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="510" y="94" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">last_price</text>
+<text x="24" y="170" font-size="24" fill="#f2f6f1" font-weight="700" text-anchor="start">mỗi ngân hàng</text>
+<rect x="224" y="131" width="228" height="60" rx="8" fill="#0f3a38" stroke="#5fd9c4" stroke-width="2"/>
+<path d="M238 162l6 7l11 -14" fill="none" stroke="#5fd9c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="169" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'Banking'</text>
+<rect x="470" y="131" width="226" height="60" rx="8" fill="#2c1719" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M484 154l14 14m0 -14l-14 14" fill="none" stroke="#ff8f7d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="510" y="169" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'Banks'</text>
+<text x="24" y="245" font-size="24" fill="#f2f6f1" font-weight="700" text-anchor="start">quý trước</text>
+<rect x="224" y="206" width="228" height="60" rx="8" fill="#0f3a38" stroke="#5fd9c4" stroke-width="2"/>
+<path d="M238 237l6 7l11 -14" fill="none" stroke="#5fd9c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="244" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start">1/10 đến 31/12</text>
+<rect x="470" y="206" width="226" height="60" rx="8" fill="#2c1719" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M484 229l14 14m0 -14l-14 14" fill="none" stroke="#ff8f7d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="510" y="244" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start">90 phiên cuối</text>
+<text x="24" y="320" font-size="24" fill="#f0b46e" font-weight="700" text-anchor="start">(không ai nói)</text>
+<rect x="224" y="281" width="228" height="60" rx="8" fill="#0f3a38" stroke="#5fd9c4" stroke-width="2"/>
+<path d="M238 312l6 7l11 -14" fill="none" stroke="#5fd9c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="319" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start">join theo ticker</text>
+<rect x="470" y="281" width="226" height="60" rx="8" fill="#2c1719" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M484 304l14 14m0 -14l-14 14" fill="none" stroke="#ff8f7d" stroke-width="3.5" stroke-linecap="round"/>
+<text x="510" y="319" font-size="22" fill="#f2f6f1" font-weight="600" text-anchor="start">quên join</text>
+</g>
+</svg>
