@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 810" role="img" aria-labelledby="t" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Tỷ lệ chữ cái sai và dấu sai khi ảnh mờ dần, độ phân giải giảm dần và nhiễu tăng dần. Cả ba trường hợp dấu đều sai trước.</title>
+  <rect width="720" height="810" rx="16" fill="#0b141d"/>
+  <path d="M32 46H76" stroke="#ff9933" stroke-width="6"/><text x="88" y="55" font-size="26" font-weight="700" fill="#ff9933">Dấu sai</text>
+  <path d="M340 46H384" stroke="#66fcf1" stroke-width="4" stroke-dasharray="9 6"/><text x="396" y="55" font-size="26" font-weight="700" fill="#66fcf1">Chữ cái sai</text>
+  <text x="32" y="114" font-size="26" fill="#e8eaed">Mờ</text>
+  <path d="M92 278H576" stroke="#2a3a4a" stroke-width="2"/>
+  <text x="80" y="286" font-size="22" text-anchor="end" fill="#c4ccd6">0%</text>
+  <path d="M92 211H576" stroke="#2a3a4a" stroke-width="2"/>
+  <path d="M92 145H576" stroke="#2a3a4a" stroke-width="2"/>
+  <text x="80" y="153" font-size="22" text-anchor="end" fill="#c4ccd6">40%</text>
+  <polyline points="92,277.7 189,278.0 286,278.0 382,277.3 479,274.0 576,209.3" fill="none" stroke="#66fcf1" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>
+  <circle cx="576" cy="209.3" r="7" fill="#66fcf1"/><text x="592" y="218" font-size="26" font-weight="700" fill="#66fcf1">20.6%</text>
+  <polyline points="92,276.0 189,264.7 286,252.0 382,230.3 479,212.7 576,171.3" fill="none" stroke="#ff9933" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="576" cy="171.3" r="7" fill="#ff9933"/><text x="592" y="180" font-size="26" font-weight="700" fill="#ff9933">32.0%</text>
+  <text x="32" y="340" font-size="26" fill="#e8eaed">Độ phân giải thấp</text>
+  <path d="M92 504H576" stroke="#2a3a4a" stroke-width="2"/>
+  <text x="80" y="512" font-size="22" text-anchor="end" fill="#c4ccd6">0%</text>
+  <path d="M92 437H576" stroke="#2a3a4a" stroke-width="2"/>
+  <path d="M92 371H576" stroke="#2a3a4a" stroke-width="2"/>
+  <text x="80" y="379" font-size="22" text-anchor="end" fill="#c4ccd6">40%</text>
+  <polyline points="92,503.7 189,503.7 286,504.0 382,504.0 479,503.7 576,501.0" fill="none" stroke="#66fcf1" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>
+  <circle cx="576" cy="501.0" r="7" fill="#66fcf1"/><text x="592" y="510" font-size="26" font-weight="700" fill="#66fcf1">0.9%</text>
+  <polyline points="92,502.0 189,501.7 286,496.3 382,478.7 479,462.0 576,446.3" fill="none" stroke="#ff9933" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="576" cy="446.3" r="7" fill="#ff9933"/><text x="592" y="455" font-size="26" font-weight="700" fill="#ff9933">17.3%</text>
+  <text x="32" y="566" font-size="26" fill="#e8eaed">Nhiễu</text>
+  <path d="M92 730H576" stroke="#2a3a4a" stroke-width="2"/>
+  <text x="80" y="738" font-size="22" text-anchor="end" fill="#c4ccd6">0%</text>
+  <path d="M92 663H576" stroke="#2a3a4a" stroke-width="2"/>
+  <path d="M92 597H576" stroke="#2a3a4a" stroke-width="2"/>
+  <text x="80" y="605" font-size="22" text-anchor="end" fill="#c4ccd6">40%</text>
+  <polyline points="92,729.7 189,730.0 286,729.7 382,728.3 479,720.0 576,688.3" fill="none" stroke="#66fcf1" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>
+  <circle cx="576" cy="688.3" r="7" fill="#66fcf1"/><text x="592" y="697" font-size="26" font-weight="700" fill="#66fcf1">12.5%</text>
+  <polyline points="92,728.0 189,726.7 286,715.3 382,685.3 479,643.3 576,596.0" fill="none" stroke="#ff9933" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="576" cy="596.0" r="7" fill="#ff9933"/><text x="592" y="605" font-size="26" font-weight="700" fill="#ff9933">40.2%</text>
+  <text x="334" y="782" font-size="24" text-anchor="middle" fill="#c4ccd6">trang sạch → scan tệ nhất</text>
+</svg>

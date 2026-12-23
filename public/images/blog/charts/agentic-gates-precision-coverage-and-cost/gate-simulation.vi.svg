@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+<title id="t">Mô phỏng: siết cổng thì precision tăng và hàng chờ duyệt dài ra</title>
+<desc id="d">Mô phỏng tổng hợp, tính trên 1.000 câu ứng viên. Nới: xuất bản 849, trong đó 81 câu sai, giữ lại 151, precision 90 phần trăm. Vừa: xuất bản 704, trong đó 32 câu sai, giữ lại 296, precision 95 phần trăm. Chặt: xuất bản 487, trong đó 8 câu sai, giữ lại 513, precision 98 phần trăm.</desc>
+<rect width="720" height="360" fill="#081a22"/>
+<g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3a1a1c"/><rect width="4" height="8" fill="#ff8f7d"/></pattern></defs>
+<text x="24" y="34" font-size="20" fill="#b4ccc9" font-weight="500" text-anchor="start">Mô phỏng</text><text x="136" y="34" font-size="22" fill="#5fd9c4" font-weight="700" text-anchor="start">Xuất bản</text><text x="576" y="34" font-size="22" fill="#f0b46e" font-weight="700" text-anchor="end">Giữ lại</text><text x="696" y="34" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="end">Precision</text>
+<text x="24" y="87" font-size="24" fill="#f2f6f1" font-weight="700" text-anchor="start">Nới</text>
+<rect x="136" y="54" width="337.9" height="48" fill="#5fd9c4"/><rect x="473.9" y="54" width="35.5" height="48" fill="url(#h)"/>
+<rect x="512.4" y="55.5" width="62.1" height="45" fill="#33291b" stroke="#f0b46e" stroke-width="3"/>
+<text x="148" y="87" font-size="24" fill="#06231f" font-weight="700" text-anchor="start">849</text>
+<text x="696" y="88" font-size="30" fill="#f2f6f1" font-weight="700" text-anchor="end">90%</text>
+<text x="136" y="130" font-size="20" fill="#b4ccc9" font-weight="500" text-anchor="start">81 câu sai lọt ra, 151 câu chờ duyệt</text>
+<text x="24" y="189" font-size="24" fill="#f2f6f1" font-weight="700" text-anchor="start">Vừa</text>
+<rect x="136" y="156" width="296.0" height="48" fill="#5fd9c4"/><rect x="432.0" y="156" width="14.0" height="48" fill="url(#h)"/>
+<rect x="449.0" y="157.5" width="125.5" height="45" fill="#33291b" stroke="#f0b46e" stroke-width="3"/>
+<text x="148" y="189" font-size="24" fill="#06231f" font-weight="700" text-anchor="start">704</text>
+<text x="696" y="190" font-size="30" fill="#f2f6f1" font-weight="700" text-anchor="end">95%</text>
+<text x="136" y="232" font-size="20" fill="#b4ccc9" font-weight="500" text-anchor="start">32 câu sai lọt ra, 296 câu chờ duyệt</text>
+<text x="24" y="291" font-size="24" fill="#f2f6f1" font-weight="700" text-anchor="start">Chặt</text>
+<rect x="136" y="258" width="210.9" height="48" fill="#5fd9c4"/><rect x="346.9" y="258" width="3.5" height="48" fill="url(#h)"/>
+<rect x="353.5" y="259.5" width="221.0" height="45" fill="#33291b" stroke="#f0b46e" stroke-width="3"/>
+<text x="148" y="291" font-size="24" fill="#06231f" font-weight="700" text-anchor="start">487</text>
+<text x="696" y="292" font-size="30" fill="#f2f6f1" font-weight="700" text-anchor="end">98%</text>
+<text x="136" y="334" font-size="20" fill="#b4ccc9" font-weight="500" text-anchor="start">8 câu sai lọt ra, 513 câu chờ duyệt</text>
+</g>
+</svg>

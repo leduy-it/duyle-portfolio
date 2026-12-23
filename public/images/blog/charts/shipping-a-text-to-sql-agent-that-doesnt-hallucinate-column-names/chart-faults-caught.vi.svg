@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
+<title id="t">Lỗi nào bị chặn, và chặn bởi cái gì</title>
+<desc id="d">Tên bịa: 129 lỗi, 129 bị kiểm tra tên chặn, 0 bị ba quy tắc chặn, 0 lọt. Nhầm bảng: 116 lỗi, 110 bị kiểm tra tên chặn, 4 bị ba quy tắc chặn, 2 lọt. Join sai: 37 lỗi, 0 bị kiểm tra tên chặn, 37 bị ba quy tắc chặn, 0 lọt. Nhầm cột: 64 lỗi, 0 bị kiểm tra tên chặn, 32 bị ba quy tắc chặn, 32 lọt. Giá trị sai: 18 lỗi, 0 bị kiểm tra tên chặn, 5 bị ba quy tắc chặn, 13 lọt. Sai ý hỏi: 24 lỗi, 0 bị kiểm tra tên chặn, 0 bị ba quy tắc chặn, 24 lọt.</desc>
+<rect width="720" height="360" fill="#081a22"/>
+<g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<text x="204" y="34" font-size="22" fill="#5fd9c4" font-weight="700" text-anchor="start">Kiểm tra tên</text>
+<text x="596" y="34" font-size="22" fill="#f0b46e" font-weight="700" text-anchor="end">Quy tắc thêm</text>
+<text x="696" y="34" font-size="22" fill="#ff8f7d" font-weight="700" text-anchor="end">Lọt</text>
+<text x="24" y="79" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="start">Tên bịa</text>
+<rect x="205" y="53" width="390" height="36" fill="none" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="204" y="52" width="392.0" height="38" fill="#5fd9c4"/>
+<text x="216" y="79" font-size="22" fill="#06231f" font-weight="700" text-anchor="start">129</text>
+<text x="696" y="81" font-size="28" fill="#b4ccc9" font-weight="700" text-anchor="end">0</text>
+<text x="24" y="130" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="start">Nhầm bảng</text>
+<rect x="205" y="104" width="390" height="36" fill="none" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="204" y="103" width="371.7" height="38" fill="#5fd9c4"/>
+<rect x="575.7" y="103" width="13.5" height="38" fill="#f0b46e"/>
+<text x="216" y="130" font-size="22" fill="#06231f" font-weight="700" text-anchor="start">110</text>
+<text x="696" y="132" font-size="28" fill="#f2f6f1" font-weight="700" text-anchor="end">2</text>
+<text x="24" y="181" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="start">Join sai</text>
+<rect x="205" y="155" width="390" height="36" fill="none" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="204.0" y="154" width="392.0" height="38" fill="#f0b46e"/>
+<text x="216.0" y="181" font-size="22" fill="#2b1a05" font-weight="700" text-anchor="start">37</text>
+<text x="696" y="183" font-size="28" fill="#b4ccc9" font-weight="700" text-anchor="end">0</text>
+<text x="24" y="232" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="start">Nhầm cột</text>
+<rect x="205" y="206" width="390" height="36" fill="none" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="204.0" y="205" width="196.0" height="38" fill="#f0b46e"/>
+<text x="216.0" y="232" font-size="22" fill="#2b1a05" font-weight="700" text-anchor="start">32</text>
+<text x="696" y="234" font-size="28" fill="#f2f6f1" font-weight="700" text-anchor="end">32</text>
+<text x="24" y="283" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="start">Giá trị sai</text>
+<rect x="205" y="257" width="390" height="36" fill="none" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="204.0" y="256" width="108.9" height="38" fill="#f0b46e"/>
+<text x="216.0" y="283" font-size="22" fill="#2b1a05" font-weight="700" text-anchor="start">5</text>
+<text x="696" y="285" font-size="28" fill="#f2f6f1" font-weight="700" text-anchor="end">13</text>
+<text x="24" y="334" font-size="22" fill="#f2f6f1" font-weight="700" text-anchor="start">Sai ý hỏi</text>
+<rect x="205" y="308" width="390" height="36" fill="none" stroke="#ff8f7d" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="696" y="336" font-size="28" fill="#f2f6f1" font-weight="700" text-anchor="end">24</text>
+</g>
+</svg>

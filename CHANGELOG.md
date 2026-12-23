@@ -2,6 +2,14 @@
 
 Each entry is a release checkpoint: a tag on the deployed merge commit and a GitHub Release with the same notes. See `AGENTS.md`.
 
+## v2.16.0 · 2026-12-23 · Five posts, rewritten to be used
+
+- All five posts are rewritten in English and Vietnamese. Each says who it is for, opens with three takeaways and ends with something to try tomorrow. They are a quarter to a half shorter than before.
+- Four posts now rest on something you can check. Small tests for OCR marks, Text-to-SQL faults, latency and publishing gates are in `benchmarks/`, with scripts, raw results and limits.
+- Illustrative charts without a source are gone. The new figures are drawn for a phone, come in both languages and carry a line on how to read them.
+- The reading page shows lists, tables, code, links and sources properly, with contents at the top and a smaller, calmer text size.
+- Two claims are corrected: what Spider and BIRD measure, and the number of months in the career post title.
+
 ## v2.15.0 · 2026-12-23 · Two stories in pixels
 
 - The Growtrics card on the experience page now tells the work in two live pixel scenes, drawn by hand in code.

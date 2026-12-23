@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="title">Six layers of a machine learning system</title>
+  <desc id="desc">A concept drawing of six stacked layers. Only the model layer is what a demo shows. Each other layer carries one question its owner should be able to answer.</desc>
+  <rect width="720" height="360" fill="#080e16"/>
+  <rect x="24" y="14" width="672" height="50" rx="6" fill="#121a24" stroke="#66fcf1" stroke-width="1.5"/>
+  <text x="44" y="48" font-size="26" font-weight="700" fill="#66fcf1" text-anchor="start">Monitoring</text>
+  <text x="270" y="48" font-size="24" font-weight="400" fill="#e8eaed" text-anchor="start">Who finds out first?</text>
+  <rect x="24" y="70" width="672" height="50" rx="6" fill="#121a24" stroke="#66fcf1" stroke-width="1.5"/>
+  <text x="44" y="104" font-size="26" font-weight="700" fill="#66fcf1" text-anchor="start">Serving</text>
+  <text x="270" y="104" font-size="24" font-weight="400" fill="#e8eaed" text-anchor="start">Can we roll it back?</text>
+  <rect x="24" y="126" width="672" height="50" rx="6" fill="#121a24" stroke="#66fcf1" stroke-width="1.5"/>
+  <text x="44" y="160" font-size="26" font-weight="700" fill="#66fcf1" text-anchor="start">Evaluation</text>
+  <text x="270" y="160" font-size="24" font-weight="400" fill="#e8eaed" text-anchor="start">Which group does it fail?</text>
+  <rect x="24" y="182" width="672" height="50" rx="6" fill="#ff9933"/>
+  <text x="44" y="216" font-size="26" font-weight="700" fill="#080e16" text-anchor="start">Model</text>
+  <text x="270" y="216" font-size="24" font-weight="600" fill="#080e16" text-anchor="start">What the demo shows</text>
+  <rect x="24" y="238" width="672" height="50" rx="6" fill="#121a24" stroke="#66fcf1" stroke-width="1.5"/>
+  <text x="44" y="272" font-size="26" font-weight="700" fill="#66fcf1" text-anchor="start">Training</text>
+  <text x="270" y="272" font-size="24" font-weight="400" fill="#e8eaed" text-anchor="start">Can we run it again?</text>
+  <rect x="24" y="294" width="672" height="50" rx="6" fill="#121a24" stroke="#66fcf1" stroke-width="1.5"/>
+  <text x="44" y="328" font-size="26" font-weight="700" fill="#66fcf1" text-anchor="start">Data</text>
+  <text x="270" y="328" font-size="24" font-weight="400" fill="#e8eaed" text-anchor="start">Is it clean and current?</text>
+</svg>
