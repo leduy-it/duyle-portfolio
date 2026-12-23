@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { isAdminRequest } from '@/lib/tracking/admin-auth'
+import { isOwnerRequest } from '@/lib/tracking/admin-auth'
 import { readEventPage } from '@/lib/tracking/store'
 
 export const runtime = 'nodejs'
 
 export async function GET(req: NextRequest) {
-  if (!(await isAdminRequest())) {
+  if (!(await isOwnerRequest())) {
     return NextResponse.json({ error: 'Not Found' }, { status: 404 })
   }
   try {

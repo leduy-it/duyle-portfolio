@@ -153,11 +153,12 @@ function Section({
 
 interface Props {
   storageKind: string
+  canReadConversations: boolean
   initialSummary: Summary
   initialEventPage: { events: TrackEvent[]; total: number; page: number; hasNext: boolean; anchor: number }
 }
 
-export function AdminDashboard({ initialSummary, initialEventPage, storageKind }: Props) {
+export function AdminDashboard({ initialSummary, initialEventPage, storageKind, canReadConversations }: Props) {
   const router = useRouter()
   const [summary, setSummary] = useState<Summary>(initialSummary)
   const [eventPage, setEventPage] = useState(initialEventPage)
@@ -528,7 +529,16 @@ export function AdminDashboard({ initialSummary, initialEventPage, storageKind }
         </>
       )}
 
-      <ConversationBrowser />
+      {canReadConversations ? (
+        <ConversationBrowser />
+      ) : (
+        <Section title="conversations">
+          <p className="text-sm leading-relaxed text-[rgb(var(--text-secondary))]">
+            What visitors wrote stays locked here. Sign out, then sign in with the owner&apos;s
+            passphrase to read it.
+          </p>
+        </Section>
+      )}
       <Section
         title="event history"
         right={<span className="text-[10px] text-[rgb(var(--text-muted))]">50 records per page · newest first</span>}

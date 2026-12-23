@@ -1,12 +1,12 @@
 import { getSalt, hashIdentity, type TrackEvent } from './store'
-import { isAdminRequest } from './admin-auth'
+import { isOwnerRequest } from './admin-auth'
 import { requestIdentity } from '@/lib/server/redis'
 import { isBotUA } from './bot-filter'
 
 /** The same pseudonymous identity as page analytics; no raw IP is persisted. */
 export async function trackingContext(request: Request): Promise<TrackEvent | null> {
   if ((request.headers.get('dnt') === '1' || request.headers.get('x-portfolio-dnt') === '1') || isBotUA(request.headers.get('user-agent'))) return null
-  if (request.headers.get('x-admin-self') === '1' && await isAdminRequest()) return null
+  if (request.headers.get('x-admin-self') === '1' && await isOwnerRequest()) return null
   const salt = await getSalt()
   const ua = request.headers.get('user-agent')?.slice(0, 512) || null
   const sid = request.headers.get('cookie')?.split(';').map(value => value.trim()).find(value => value.startsWith('pf_sid='))?.slice(7)

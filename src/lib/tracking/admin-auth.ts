@@ -38,40 +38,67 @@ export function passphraseMatches(provided: string) {
     timingSafeEqualStr(provided, getAdminPassphrase())
   )
 }
+/** "admin" sees everything. "counts" sees the numbers, never what visitors wrote. */
+export type AdminRole = 'admin' | 'counts'
+/** The owner's own name opens the counts. It is no secret and is not meant to be one. */
+export function isCountsWord(provided: string) {
+  const letters = provided
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/đ/g, 'd')
+    .replace(/[^a-z]/g, '')
+  return provided.length <= 40 && /^(?:leduy|duyle){1,2}$/.test(letters)
+}
+export function roleFor(provided: string): AdminRole | null {
+  if (passphraseMatches(provided)) return 'admin'
+  return adminConfigured() && isCountsWord(provided) ? 'counts' : null
+}
 function sign(payload: string) {
   return crypto.createHmac('sha256', getAdminSecret()).update(payload).digest('base64url')
 }
-export function buildAdminCookie() {
+export function buildAdminCookie(role: AdminRole = 'admin') {
   if (!adminConfigured()) throw Error('admin_unconfigured')
   const expiry = Math.floor(Date.now() / 1000) + TTL_SECONDS,
-    payload = `admin|${expiry}`
+    payload = `${role}|${expiry}`
   return {
     name: COOKIE_NAME,
     value: `${payload}|${sign(payload)}`,
     maxAge: TTL_SECONDS,
   }
 }
-export function verifyAdminCookieValue(value: string | undefined) {
-  if (!value || value.length > 200 || !adminConfigured()) return false
+export function adminCookieRole(value: string | undefined): AdminRole | null {
+  if (!value || value.length > 200 || !adminConfigured()) return null
   const [role, expiryStr, sig, ...extra] = value.split('|')
   if (
     extra.length ||
-    role !== 'admin' ||
+    (role !== 'admin' && role !== 'counts') ||
     !/^\d{10,11}$/.test(expiryStr || '') ||
     !/^[A-Za-z0-9_-]{43}$/.test(sig || '')
   )
-    return false
+    return null
   const expiry = Number(expiryStr),
     now = Math.floor(Date.now() / 1000)
-  if (expiry <= now || expiry > now + TTL_SECONDS + 60) return false
+  if (expiry <= now || expiry > now + TTL_SECONDS + 60) return null
   try {
-    return constantEqual(sign(`${role}|${expiryStr}`), sig)
+    return constantEqual(sign(`${role}|${expiryStr}`), sig) ? role : null
   } catch {
-    return false
+    return null
   }
 }
-export async function isAdminRequest() {
+/** Only the full passphrase counts here. */
+export function verifyAdminCookieValue(value: string | undefined) {
+  return adminCookieRole(value) === 'admin'
+}
+export async function adminRole() {
   const store = await cookies()
-  return verifyAdminCookieValue(store.get(COOKIE_NAME)?.value)
+  return adminCookieRole(store.get(COOKIE_NAME)?.value)
+}
+/** The full passphrase. Anything that shows what visitors wrote asks for this. */
+export async function isAdminRequest() {
+  return (await adminRole()) === 'admin'
+}
+/** Either way in. Enough for counts, and for leaving the owner's own visits out. */
+export async function isOwnerRequest() {
+  return (await adminRole()) !== null
 }
 export const ADMIN_COOKIE_NAME = COOKIE_NAME
